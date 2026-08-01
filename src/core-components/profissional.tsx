@@ -32,9 +32,10 @@ export default function Profissional() {
                 <br />
                 <Text variant="body-sm">Tecnologias:</Text>
                 <div className="flex gap-3 py-2 items-center">
-                    <Button variant="primary" size="small">ServiceNow</Button>
+                    <Button variant="primary" size="small">Bootstrap</Button>
                     <Button variant="primary" size="small">JavaScript</Button>
                     <Button variant="primary" size="small">Angular.js</Button>
+                    <Button variant="primary" size="small">ServiceNow</Button>
                 </div>
             </div>
         </section>

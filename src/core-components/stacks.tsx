@@ -7,6 +7,7 @@ import { SiDotnet } from "react-icons/si";
 import { FaPython } from "react-icons/fa";
 import { FaNodeJs } from "react-icons/fa"
 import { SiFlask } from "react-icons/si";
+import { SiExpress } from "react-icons/si";
 /* Front-end */
 import { FaHtml5 } from "react-icons/fa";
 import { IoLogoCss3 } from "react-icons/io";
@@ -14,10 +15,14 @@ import { IoLogoJavascript } from "react-icons/io5";
 import { SiTypescript } from "react-icons/si";
 import { FaReact } from "react-icons/fa";
 import { RiTailwindCssFill } from "react-icons/ri";
+import { FaAngular } from "react-icons/fa6";
+import { FaBootstrap } from "react-icons/fa";
 /* Banco de Dados */
 import { GrMysql } from "react-icons/gr";
 import { DiMsqlServer } from "react-icons/di";
 import { SiSqlite } from "react-icons/si";
+import { BiLogoMongodb } from "react-icons/bi";
+import { SiPostgresql } from "react-icons/si";
 /* Nuvem e DevOps */
 import { FaAws } from "react-icons/fa";
 import { FaDocker } from "react-icons/fa";
@@ -27,6 +32,7 @@ import { SiRender } from "react-icons/si";
 /* APIs e Versionamento */
 import { FaGitAlt } from "react-icons/fa6";
 import { SiSwagger } from "react-icons/si";
+import { SiScalar } from "react-icons/si";
 import { SiPostman } from "react-icons/si";
 /* Outros */
 import { FaFigma } from "react-icons/fa";
@@ -60,6 +66,9 @@ export default function Stacks() {
                             <Button variant="secondary" icon={SiDotnet}>DotNet</Button>
                             <Button variant="secondary" icon={FaNodeJs}>Node.js</Button>
                         </div>
+                        <div className="flex gap-3 items center">
+                            <Button variant="secondary" icon={SiExpress}>ExpressJS</Button>
+                        </div>
                     </div>
 
                     {/* Front-end */}
@@ -70,12 +79,16 @@ export default function Stacks() {
                         <Button variant="secondary" icon={IoLogoCss3}>CSS3</Button>
                         </div>
                         <div className="flex gap-3 items-center">
+                        <Button variant="secondary" icon={RiTailwindCssFill}>Tailwind CSS</Button>
+                        <Button variant="secondary" icon={FaBootstrap}>Bootstrap</Button>
+                        </div>
+                        <div className="flex gap-3 items-center">
                         <Button variant="secondary" icon={IoLogoJavascript}>JavaScript</Button>
                         <Button variant="secondary" icon={SiTypescript}>TypeScript</Button>
                         </div>
                         <div className="flex gap-3 items-center">
-                        <Button variant="secondary" icon={RiTailwindCssFill}>Tailwind CSS</Button>
                         <Button variant="secondary" icon={FaReact}>React.js</Button>
+                        <Button variant="secondary" icon={FaAngular}>AngularJS</Button>
                         </div>
                     </div>
 
@@ -87,7 +100,11 @@ export default function Stacks() {
                         <Button variant="secondary" icon={DiMsqlServer}>SQL Server</Button>
                         </div>
                         <div className="flex gap-3 items-center">
+                        <Button variant="secondary" icon={SiPostgresql}>PostgreSQL</Button>
                         <Button variant="secondary" icon={SiSqlite}>SQLite</Button>
+                        </div>
+                        <div className="flex gap-3 items-center">
+                        <Button variant="secondary" icon={BiLogoMongodb}>MongoDB</Button>
                         </div>
                     </div>
 
@@ -115,6 +132,7 @@ export default function Stacks() {
                         <Button variant="secondary" icon={SiSwagger}>Swagger</Button>
                         </div>
                         <div className="flex gap-3 items-center">
+                        <Button variant="secondary" icon={SiScalar}>Scalar</Button>
                         <Button variant="secondary" icon={SiPostman}>Postman</Button>
                         </div>
                     </div>
