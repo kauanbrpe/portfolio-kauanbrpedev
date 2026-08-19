@@ -15,8 +15,8 @@ export default function Links() {
                 </Text>
 
                 <div className="px-4 gap-6 flex flex-wrap justify-center items-center">
-                    <a href="https://www.instagram.com/kauanbrpe.dev/" target="_blank" rel="noopener noreferrer" className="m-2">
-                        <Button variant="primary" size="medium" icon={FaInstagram}>@kauanbrpe.dev</Button>
+                    <a href="https://www.instagram.com/dev.kauanbrpe/" target="_blank" rel="noopener noreferrer" className="m-2">
+                        <Button variant="primary" size="medium" icon={FaInstagram}>@dev.kauanbrpe</Button>
                     </a>
 
                     <a href="https://github.com/kauanbrpe" target="_blank" rel="noopener noreferrer" className="m-2">
@@ -27,8 +27,8 @@ export default function Links() {
                         <Button variant="primary" size="medium" icon={FaLinkedinIn}>/kauanbrpe</Button>
                     </a>
 
-                    <a href="mailto:kauanbrpe.dev@hotmail.com" className="m-2">
-                        <Button variant="primary" size="medium" icon={MdEmail}>kauanbrpe.dev@hotmail.com</Button>
+                    <a href="mailto:dev@kauanbrpe.com.br" className="m-2">
+                        <Button variant="primary" size="medium" icon={MdEmail}>dev@kauanbrpe.com.br</Button>
                     </a>
 
                     <a href="https://lattes.cnpq.br/6860961717611650" target="_blank" rel="noopener noreferrer" className="m-2">
