@@ -1,7 +1,7 @@
 import React from "react";
 import {cva, type VariantProps} from "class-variance-authority";
 
-export const textVariants = cva("font-sans text-white", {
+const textVariants = cva("font-sans text-white", {
     variants: {
         variant: {
             "body-sm": "text-sm leading-5 font-normal",
