@@ -107,22 +107,47 @@ export default function Projects() {
                     </p>
                 </Project>
 
-                {/* Homenagem ao Padre Romeu, ao lado do RomeuConnect */}
-                <figure className="reveal flex flex-col items-center justify-center py-6 text-center">
-                    <img
-                        src={imgPadreRomeu}
-                        alt="Kauan, ainda criança, abraçado com Padre Romeu"
-                        width={294}
-                        height={294}
-                        loading="lazy"
-                        className="h-auto w-full max-w-64 rounded-2xl lg:max-w-72"
-                    />
-                    <blockquote className="mt-6 max-w-sm text-lg italic leading-8">
+                <Project
+                    title="Tech Voz"
+                    subtitle="Lógica de programação para crianças"
+                    logo={<span aria-hidden="true" className="text-5xl font-bold tracking-tight text-[#3b2400] sm:text-6xl">Tech Voz</span>}
+                    logoBackground="bg-[#ffc24b]"
+                    result="Experiência Extensionista I - Centro Universitário Tiradentes de Pernambuco"
+                >
+                    <p>
+                        O Tech Voz consiste no ensino de lógica de programação para crianças de 8 a 10 anos, residentes no bairro
+                        de Sítio Novo, em Olinda, e atendidas pela ONG Nossa Voz, situada no mesmo bairro.
+                    </p>
+                    <p>
+                        A lógica é a base de qualquer programa: organizar as ideias, dividir um problema em partes menores e
+                        definir, passo a passo, como chegar à solução. Aprendida ainda na infância, ela estimula o raciocínio, a
+                        criatividade e a autonomia, habilidades que servem para a escola e para a vida, dentro e fora da
+                        tecnologia.
+                    </p>
+                    <p>
+                        Ao levar esse ensino às crianças da comunidade, o projeto une a universidade ao trabalho social da ONG,
+                        aproxima os pequenos da computação desde cedo e usa a tecnologia como ferramenta de inclusão.
+                    </p>
+                </Project>
+            </div>
+
+            {/* Homenagem ao Padre Romeu, que dá nome às Obras Sociais do RomeuConnect */}
+            <figure className="reveal mt-10 flex flex-col items-center justify-center gap-6 text-center sm:flex-row sm:gap-8 sm:text-left md:mt-14">
+                <img
+                    src={imgPadreRomeu}
+                    alt="Kauan, ainda criança, abraçado com Padre Romeu"
+                    width={294}
+                    height={294}
+                    loading="lazy"
+                    className="h-52 w-52 shrink-0 rounded-2xl"
+                />
+                <div className="max-w-md">
+                    <blockquote className="text-lg italic leading-8 md:text-xl md:leading-9">
                         A Torre é minha vida; se eu sair daqui um dia, que eu saia sem falar mais
                     </blockquote>
                     <figcaption className="mt-2 text-sm text-muted">Romeu da Fonte</figcaption>
-                </figure>
-            </div>
+                </div>
+            </figure>
         </Section>
     );
 }
