@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 
 /** Tempo com o logo na tela: o suficiente para ver a animação, sem fazer esperar. */
 const DURACAO = 1100;
+/** Menos de 1 segundo depois do clique: passando disso, o Safari bloqueia a nova aba. */
+const DURACAO_NOVA_ABA = 900;
 
 // O código de cada página só é baixado na primeira vez que ela é aberta
 export const carregarApresentacao = () => import("../core-components/apresentacao");
@@ -17,12 +19,14 @@ export interface Transicao {
     /** De onde o clique partiu: a cortina abre a partir desse ponto. */
     x: number;
     y: number;
+    /** Vai abrir outro site em uma nova aba, e a cortina avisa. */
+    novaAba?: boolean;
 }
 
 /**
  * Página atual do site. Links com `data-transicao` trocam de página sem
- * recarregar, com a animação do logo no meio. Se o link é de outro site, a
- * animação aparece antes de sair.
+ * recarregar, com a animação do logo no meio. Se o link é de outro site, ele
+ * abre em uma nova aba depois da animação.
  */
 export function useRota() {
     const [caminho, setCaminho] = useState(location.pathname);
@@ -36,22 +40,29 @@ export function useRota() {
             // A janela de "Ler mais" ficaria por cima da cortina
             document.querySelector<HTMLDialogElement>("dialog[open]")?.close();
             const { origin, pathname } = new URL(href);
-            const outroSite = origin !== location.origin;
+            const novaAba = origin !== location.origin;
             const semAnimacao = matchMedia("(prefers-reduced-motion: reduce)").matches;
-            if (!semAnimacao) setTransicao({ fase: "entra", x, y });
+            if (!semAnimacao) setTransicao({ fase: "entra", x, y, novaAba });
             try {
                 await Promise.all([
-                    outroSite || carregarPagina(pathname),
-                    new Promise((resolve) => setTimeout(resolve, semAnimacao ? 0 : DURACAO)),
+                    novaAba || carregarPagina(pathname),
+                    new Promise((resolve) => setTimeout(resolve, semAnimacao ? 0 : novaAba ? DURACAO_NOVA_ABA : DURACAO)),
                 ]);
             } catch {
                 // Sem conexão ou site atualizado no meio da visita: abre do jeito normal
                 location.assign(href);
                 return;
             }
-            if (outroSite) {
-                // A cortina fica na tela até o outro site carregar
-                location.assign(href);
+            if (novaAba) {
+                const aba = window.open(href, "_blank");
+                if (!aba) {
+                    // Nova aba bloqueada pelo navegador: abre nesta, e a cortina fica até o outro site carregar
+                    location.assign(href);
+                    return;
+                }
+                aba.opener = null;
+                if (!semAnimacao) setTransicao({ fase: "sai", x, y, novaAba });
+                ocupado = false;
                 return;
             }
             history.pushState(null, "", href);

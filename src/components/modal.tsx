@@ -8,13 +8,11 @@ interface ModalProps {
     ref: RefObject<HTMLDialogElement | null>;
     /** Id do título, lido por leitores de tela ao abrir. */
     labelledBy: string;
-    /** Barra fixa no topo, ao lado do X: não rola com o conteúdo. */
-    toolbar?: ReactNode;
     children: ReactNode;
 }
 
 /** Janela sobre a página. Fecha no X, com Esc ou clicando fora. */
-export default function Modal({ ref, labelledBy, toolbar, children }: ModalProps) {
+export default function Modal({ ref, labelledBy, children }: ModalProps) {
     const { language } = useLanguage();
     const close = () => ref.current?.close();
 
@@ -39,7 +37,6 @@ export default function Modal({ ref, labelledBy, toolbar, children }: ModalProps
                         <path d="M6 6l12 12M18 6L6 18" />
                     </svg>
                 </button>
-                {toolbar && <div className="shrink-0 border-b border-line py-3 pl-5 pr-17 sm:pl-10">{toolbar}</div>}
                 <div className="overflow-y-auto overscroll-contain">{children}</div>
             </div>
         </dialog>
