@@ -9,7 +9,7 @@ import recomendacoes from "../assets/images/lis-recomendacoes.webp";
 import squad from "../assets/images/lis-squad.webp";
 import type { Apresentacao } from "./apresentacoes";
 
-const EQUIPE = "Aniele Rodrigues da Silva, Kauan Henrique Silva de Lima, Letícia Guedes Felix, Rafael Demetrio Nicandido, Samuel Souza da Silva, Silas Jose Gomes, Thaís Karol Lima dos Santos, Vitoria Celeste da Silva";
+const EQUIPE = "Aniele Rodrigues da Silva, Kauan Henrique Silva de Lima, Letícia Guedes Felix, Rafael Demetrio Nicandido, Samuel Souza da Silva, Silas Jose Gomes, Thaís Karol Lima dos Santos, Vitória Celeste da Silva";
 
 const PROTOTIPO = "https://www.figma.com/proto/toQzfLh2ksor9fki07mFX9/LÍS---Kickoff-2025.1?node-id=0-1";
 
@@ -144,7 +144,7 @@ export const LIS: Apresentacao = {
                     titulo: "Squad 26",
                     imagem: { ...FOTOS.squad, alt: "Os oito integrantes do squad sentados em volta de uma mesa com notebooks, de camiseta do Embarque Digital", credito: "Acervo do squad", legenda: [
                         { nome: "À esquerda, do mais perto para o mais longe", texto: "Samuel, Letícia, Rafael e Kauan" },
-                        { nome: "À direita, do mais perto para o mais longe", texto: "Aniele, Thaís, Vitoria e Silas" },
+                        { nome: "À direita, do mais perto para o mais longe", texto: "Aniele, Thaís, Vitória e Silas" },
                     ] },
                 },
             ],
@@ -237,7 +237,7 @@ export const LIS: Apresentacao = {
                     titulo: "Squad 26",
                     imagem: { ...FOTOS.squad, alt: "The eight squad members sitting around a table with laptops, wearing Embarque Digital T-shirts", credito: "Squad's collection", legenda: [
                         { nome: "On the left, from nearest to farthest", texto: "Samuel, Letícia, Rafael and Kauan" },
-                        { nome: "On the right, from nearest to farthest", texto: "Aniele, Thaís, Vitoria and Silas" },
+                        { nome: "On the right, from nearest to farthest", texto: "Aniele, Thaís, Vitória and Silas" },
                     ] },
                 },
             ],
@@ -330,7 +330,7 @@ export const LIS: Apresentacao = {
                     titulo: "Squad 26",
                     imagem: { ...FOTOS.squad, alt: "Los ocho integrantes del squad sentados alrededor de una mesa con laptops, con camisetas de Embarque Digital", credito: "Archivo del squad", legenda: [
                         { nome: "A la izquierda, del más cercano al más lejano", texto: "Samuel, Letícia, Rafael y Kauan" },
-                        { nome: "A la derecha, del más cercano al más lejano", texto: "Aniele, Thaís, Vitoria y Silas" },
+                        { nome: "A la derecha, del más cercano al más lejano", texto: "Aniele, Thaís, Vitória y Silas" },
                     ] },
                 },
             ],
