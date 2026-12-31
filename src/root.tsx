@@ -1,20 +1,24 @@
 import { lazy, Suspense } from "react";
 import App from "./App";
 import Cortina from "./components/cortina";
-import { carregarApresentacao, useRota } from "./hooks/use-rota";
+import { carregarApresentacao, carregarCurriculo, useRota } from "./hooks/use-rota";
 
-// Só baixa a página do projeto quando ela é aberta
 const Apresentacao = lazy(carregarApresentacao);
+const Curriculo = lazy(carregarCurriculo);
 
-const PROJETOS = ["romeuconnect"];
+const PROJETOS = ["lis", "controldesk", "romeuconnect"];
 
 export default function Root() {
     const { caminho, transicao, encerrar } = useRota();
     const slug = caminho.match(/^\/projetos\/([\w-]+)\/?$/)?.[1];
 
+    let pagina = <App />;
+    if (slug && PROJETOS.includes(slug)) pagina = <Apresentacao slug={slug} />;
+    else if (/^\/curriculo\/?$/.test(caminho)) pagina = <Curriculo />;
+
     return (
         <>
-            {slug && PROJETOS.includes(slug) ? <Suspense><Apresentacao slug={slug} /></Suspense> : <App />}
+            <Suspense>{pagina}</Suspense>
             {transicao && <Cortina transicao={transicao} onFim={encerrar} />}
         </>
     );

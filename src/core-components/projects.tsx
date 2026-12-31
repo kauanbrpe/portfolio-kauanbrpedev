@@ -246,7 +246,7 @@ export default function Projects() {
                     title="LÍS"
                     logo={<img src={logoLis} alt={t.lis.logoAlt} loading="lazy" className="h-full w-auto sm:h-auto sm:w-32" />}
                     logoBackground="bg-[#6b1f3d]"
-                    url="https://www.behance.net/gallery/228664279/LIS-Kickoff-20251-UNIT-Pernambuco-Porto-Digital"
+                    url="/projetos/lis"
                     text={t.lis}
                 />
 
@@ -254,7 +254,7 @@ export default function Projects() {
                     title="ControlDesk"
                     logo={<img src={logoControlDesk} alt={t.controldesk.logoAlt} loading="lazy" className="w-52 sm:w-full" />}
                     logoBackground="bg-[#e9eff4]"
-                    url="https://www.behance.net/gallery/241011133/ControlDesk-RiseUp-20252-EDX-UNIT-PE-PD"
+                    url="/projetos/controldesk"
                     text={t.controldesk}
                 />
 

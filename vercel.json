@@ -1,3 +1,6 @@
 {
-  "rewrites": [{ "source": "/projetos/:slug", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/projetos/:slug", "destination": "/index.html" },
+    { "source": "/curriculo", "destination": "/index.html" }
+  ]
 }

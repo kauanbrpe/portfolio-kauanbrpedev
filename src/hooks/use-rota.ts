@@ -3,8 +3,14 @@ import { useEffect, useState } from "react";
 /** Tempo com o logo na tela: o suficiente para ver a animação, sem fazer esperar. */
 const DURACAO = 1100;
 
-/** Baixa o código da página de projeto (só na primeira vez que ela é aberta). */
+// O código de cada página só é baixado na primeira vez que ela é aberta
 export const carregarApresentacao = () => import("../core-components/apresentacao");
+export const carregarCurriculo = () => import("../core-components/curriculo");
+
+function carregarPagina(caminho: string) {
+    if (caminho.startsWith("/projetos/")) return carregarApresentacao();
+    if (caminho.startsWith("/curriculo")) return carregarCurriculo();
+}
 
 export interface Transicao {
     fase: "entra" | "sai";
@@ -15,7 +21,8 @@ export interface Transicao {
 
 /**
  * Página atual do site. Links com `data-transicao` trocam de página sem
- * recarregar, com a animação do logo no meio.
+ * recarregar, com a animação do logo no meio. Se o link é de outro site, a
+ * animação aparece antes de sair.
  */
 export function useRota() {
     const [caminho, setCaminho] = useState(location.pathname);
@@ -28,15 +35,22 @@ export function useRota() {
             ocupado = true;
             // A janela de "Ler mais" ficaria por cima da cortina
             document.querySelector<HTMLDialogElement>("dialog[open]")?.close();
+            const { origin, pathname } = new URL(href);
+            const outroSite = origin !== location.origin;
             const semAnimacao = matchMedia("(prefers-reduced-motion: reduce)").matches;
             if (!semAnimacao) setTransicao({ fase: "entra", x, y });
             try {
                 await Promise.all([
-                    carregarApresentacao(),
+                    outroSite || carregarPagina(pathname),
                     new Promise((resolve) => setTimeout(resolve, semAnimacao ? 0 : DURACAO)),
                 ]);
             } catch {
                 // Sem conexão ou site atualizado no meio da visita: abre do jeito normal
+                location.assign(href);
+                return;
+            }
+            if (outroSite) {
+                // A cortina fica na tela até o outro site carregar
                 location.assign(href);
                 return;
             }
@@ -66,12 +80,20 @@ export function useRota() {
             setCaminho(location.pathname);
         }
 
+        function onPageShow(event: PageTransitionEvent) {
+            // Ao voltar de outro site, o navegador pode devolver a página como estava: com a cortina na frente
+            if (!event.persisted) return;
+            ocupado = false;
+            setTransicao(null);
+        }
 
         document.addEventListener("click", onClick);
         window.addEventListener("popstate", onPopState);
+        window.addEventListener("pageshow", onPageShow);
         return () => {
             document.removeEventListener("click", onClick);
             window.removeEventListener("popstate", onPopState);
+            window.removeEventListener("pageshow", onPageShow);
         };
     }, []);
 

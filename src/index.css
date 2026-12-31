@@ -54,6 +54,69 @@
     --bloco: #0a6090;
 }
 
+[data-apresentacao="lis"] {
+    --page: #fff8f9;
+    --surface: #ffffff;
+    --line: #ecd3d9;
+    --ink: #4a1a29;
+    --muted: #7d4a59;
+    --accent: #a8375a;
+    --titulo: #9e435b;
+    --bloco: #9e435b;
+    --painel: #9e435b;
+    font-family: "Montserrat", var(--font-sans);
+}
+
+:root[data-theme="dark"] [data-apresentacao="lis"] {
+    --page: #1b0c12;
+    --surface: #29131b;
+    --line: #4d2633;
+    --ink: #fbe9ee;
+    --muted: #d3a9b5;
+    --accent: #f58fae;
+    --titulo: #f6b3c5;
+    --bloco: #87374d;
+    --painel: #87374d;
+}
+
+/* Títulos como nos slides da LÍS: maiúsculos e inclinados */
+[data-apresentacao="lis"] h2 {
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+[data-apresentacao="controldesk"] {
+    --page: #f5f6f8;
+    --surface: #ffffff;
+    --line: #d3dae6;
+    --ink: #14213a;
+    --muted: #4c5a75;
+    --accent: #004aad;
+    --titulo: #004aad;
+    --bloco: #004aad;
+    --painel: #e9eff4;
+    font-family: "Roboto", var(--font-sans);
+}
+
+:root[data-theme="dark"] [data-apresentacao="controldesk"] {
+    --page: #0a1120;
+    --surface: #121c31;
+    --line: #283756;
+    --ink: #e6ecf8;
+    --muted: #a5b3cf;
+    --accent: #7db2ff;
+    --titulo: #8fbcff;
+    --bloco: #0b4aa0;
+}
+
+[data-apresentacao="controldesk"] :is(h1, h2) {
+    font-family: "League Spartan", "Roboto", var(--font-sans);
+}
+
+[data-apresentacao="controldesk"] h2 {
+    text-transform: uppercase;
+}
+
 @theme inline {
     --color-page: var(--page);
     --color-surface: var(--surface);
@@ -64,6 +127,7 @@
     --color-on-accent: var(--on-accent);
     --color-titulo: var(--titulo);
     --color-bloco: var(--bloco);
+    --color-painel: var(--painel);
 
     --font-sans: "Montserrat", sans-serif;
 }

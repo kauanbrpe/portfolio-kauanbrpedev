@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { CiFileOn } from "react-icons/ci";
 import imgKauan from "../assets/images/1768418275548.jpg";
 import BinaryRain from "../components/binary-rain";
@@ -7,7 +6,6 @@ import Text from "../components/text";
 import { useLanguage } from "../hooks/use-language";
 import { useTypewriter } from "../hooks/use-typewriter";
 import { calcularIdade } from "../utils/calcular-idade";
-import Curriculo from "./curriculo";
 
 const NOME = "Kauan Lima";
 
@@ -43,7 +41,6 @@ const TEXTOS = {
 
 export default function Hero() {
     const t = TEXTOS[useLanguage().language];
-    const curriculo = useRef<HTMLDialogElement>(null);
     const typed = useTypewriter(NOME);
 
     return (
@@ -74,7 +71,7 @@ export default function Hero() {
 
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
                         <Button href="#contato">{t.contato}</Button>
-                        <Button variant="secondary" icon={CiFileOn} aria-haspopup="dialog" onClick={() => curriculo.current?.showModal()}>{t.curriculo}</Button>
+                        <Button variant="secondary" icon={CiFileOn} href="/curriculo" data-transicao>{t.curriculo}</Button>
                     </div>
 
                     <Text as="p" variant="body-sm-italic" className="mx-auto mt-8 max-w-md text-muted md:mx-0">
@@ -90,8 +87,6 @@ export default function Hero() {
                     className="mx-auto h-auto w-full max-w-72 rounded-3xl border border-line md:w-72 lg:w-88 lg:max-w-none"
                 />
             </div>
-
-            <Curriculo ref={curriculo} />
         </section>
     );
 }

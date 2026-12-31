@@ -9,6 +9,8 @@ import painel from "../assets/images/romeuconnect-painel.webp";
 import siteObras from "../assets/images/romeuconnect-site.webp";
 import voluntarios from "../assets/images/romeuconnect-voluntarios.webp";
 import type { Translated } from "../hooks/use-language";
+import { CONTROLDESK } from "./apresentacao-controldesk";
+import { LIS } from "./apresentacao-lis";
 
 /*
  * Apresentações dos projetos, abertas em /projetos/<slug>. Todas usam a mesma
@@ -34,20 +36,31 @@ export interface Slide {
     imagem?: Imagem;
     texto?: string[];
     /** Vários cartões lado a lado, cada um com o seu título. */
-    blocos?: { titulo: string; texto: string }[];
+    blocos?: { titulo: string; texto?: string; itens?: string[]; foto?: string }[];
+    /** Lista com um nome em destaque, logo abaixo do texto. */
+    itens?: { nome: string; texto: string }[];
+    /** Cartões numerados, na ordem. */
+    passos?: string[];
+    /** Barras com a porcentagem de cada resposta. */
+    graficos?: { pergunta: string; respostas: { nome: string; valor: number }[] }[];
+    tabela?: { colunas: string[]; linhas: { nome: string; celulas: (string | boolean)[] }[]; nota?: string };
     tecnologias?: Tecnologia[];
 }
 
 interface Conteudo {
     subtitulo: string;
     ficha: { nome: string; texto: string }[];
+    links?: { nome: string; url: string }[];
     slides: Slide[];
     fim: { titulo: string; texto: string };
 }
 
 export interface Apresentacao {
     nome: string;
-    ilustracao: { src: string; largura: number; altura: number };
+    /** Famílias no formato do Google Fonts; o nome de cada uma fica no index.css. */
+    fonte: string;
+    /** Com `painel`, a imagem é um logo e fica no centro de um painel colorido. */
+    ilustracao: { src: string; largura: number; altura: number; painel?: boolean };
     conteudo: Translated<Conteudo>;
 }
 
@@ -75,8 +88,11 @@ const tecnologias = (t: Record<"linguagens" | "ia" | "bancos" | "estilo" | "exec
 ];
 
 export const APRESENTACOES: Record<string, Apresentacao> = {
+    lis: LIS,
+    controldesk: CONTROLDESK,
     romeuconnect: {
         nome: "RomeuConnect",
+        fonte: "Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600",
         ilustracao: { src: ilustracaoPadre, largura: 843, altura: 1086 },
         conteudo: {
             pt: {
