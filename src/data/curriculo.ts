@@ -79,6 +79,7 @@ export const SECOES: { titulo: string; itens: Item[] }[] = [
                 titulo: "Tech Voz",
                 local: "Centro Universitário Tiradentes de Pernambuco",
                 detalhe: "Experiência Extensionista I",
+                periodo: "Mar de 2026 - Jun de 2026",
                 descricao:
                     "Ensino de lógica de programação para crianças de 8 a 10 anos, residentes no bairro de Sítio Novo, em Olinda, e atendidas pela ONG Nossa Voz.",
             },
@@ -86,6 +87,7 @@ export const SECOES: { titulo: string; itens: Item[] }[] = [
                 titulo: "RomeuConnect",
                 local: "Centro Universitário Tiradentes de Pernambuco",
                 detalhe: "Experiência Extensionista II",
+                periodo: "Ago de 2026 - Dez de 2026",
                 descricao:
                     "Desenvolvimento do sistema das Obras Sociais Padre Romeu da Fonte, ONG sem fins lucrativos do bairro da Torre, no Recife, para otimizar os processos da instituição e ampliar o alcance de suas ações.",
             },
