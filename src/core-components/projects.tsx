@@ -269,6 +269,7 @@ export default function Projects() {
                     title="RomeuConnect"
                     logo={<img src={logoObrasSociais} alt={t.romeuconnect.logoAlt} width={880} height={980} loading="lazy" className="h-full w-auto sm:h-auto sm:w-full" />}
                     logoBackground="bg-[#f5f5f5]"
+                    url="/projetos/romeuconnect"
                     footer={
                         <figure className="mb-5 flex items-center gap-4 border-t border-line pt-4">
                             <img

@@ -20,7 +20,11 @@ const isLanguage = (value: string | null): value is Language => value !== null &
 /** ?lang=en ou ?lang=es no endereço, depois a última escolha; sem nenhum dos dois, português. */
 function initialLanguage(): Language {
     const fromUrl = new URLSearchParams(location.search).get("lang");
-    if (isLanguage(fromUrl)) return fromUrl;
+    if (isLanguage(fromUrl)) {
+        // Guarda para o idioma continuar o mesmo entre as páginas do site
+        save(fromUrl);
+        return fromUrl;
+    }
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (isLanguage(saved)) return saved;
@@ -46,14 +50,18 @@ function subscribe(listener: () => void) {
     };
 }
 
-function setLanguage(language: Language) {
-    current = language;
-    apply(language);
+function save(language: Language) {
     try {
         localStorage.setItem(STORAGE_KEY, language);
     } catch {
         // sem armazenamento, a escolha vale só para esta visita
     }
+}
+
+function setLanguage(language: Language) {
+    current = language;
+    apply(language);
+    save(language);
     // O ?lang= do link já cumpriu seu papel; se ficasse, desfaria a escolha ao recarregar
     const url = new URL(location.href);
     if (url.searchParams.has("lang")) {

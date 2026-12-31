@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Header from "./core-components/header.tsx";
 import Hero from "./core-components/hero.tsx";
 import About from "./core-components/about.tsx";
@@ -9,6 +10,11 @@ import Links from "./core-components/links.tsx";
 import Baseboard from "./core-components/baseboard.tsx";
 
 export default function App() {
+    // O navegador procura o #trecho antes de o React montar a página; ao voltar de um projeto, é preciso ir até ele
+    useEffect(() => {
+        if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    }, []);
+
     return (
         <>
             <Header />

@@ -28,6 +28,32 @@
     --rain: #3fe0c0;
 }
 
+/* Páginas dos projetos: cada uma troca as cores do site pelas do seu slide */
+[data-apresentacao] {
+    font-family: "Poppins", var(--font-sans);
+}
+
+[data-apresentacao="romeuconnect"] {
+    --page: #f5f5f5;
+    --line: #d5d9e4;
+    --ink: #1f2a7c;
+    --muted: #4a5388;
+    --accent: #0a6a9f;
+    --titulo: #1f2a7c;
+    --bloco: #0a6a9f;
+}
+
+:root[data-theme="dark"] [data-apresentacao="romeuconnect"] {
+    --page: #0b1022;
+    --surface: #141b33;
+    --line: #2a345a;
+    --ink: #e8ebfa;
+    --muted: #a9b2d6;
+    --accent: #5cc0f0;
+    --titulo: #b9c4ff;
+    --bloco: #0a6090;
+}
+
 @theme inline {
     --color-page: var(--page);
     --color-surface: var(--surface);
@@ -36,6 +62,8 @@
     --color-muted: var(--muted);
     --color-accent: var(--accent);
     --color-on-accent: var(--on-accent);
+    --color-titulo: var(--titulo);
+    --color-bloco: var(--bloco);
 
     --font-sans: "Montserrat", sans-serif;
 }
