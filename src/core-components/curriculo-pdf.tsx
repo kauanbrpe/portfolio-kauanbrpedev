@@ -2,7 +2,8 @@ import { Document, Font, Link, Page, StyleSheet, Text, View } from "@react-pdf/r
 import montserrat400 from "@fontsource/montserrat/files/montserrat-latin-400-normal.woff?url";
 import montserrat400Italic from "@fontsource/montserrat/files/montserrat-latin-400-italic.woff?url";
 import montserrat700 from "@fontsource/montserrat/files/montserrat-latin-700-normal.woff?url";
-import { CONTATOS, OBJETIVO, PESSOA, SECOES, TECNOLOGIAS } from "../data/curriculo";
+import { CURRICULO, NOME } from "../data/curriculo";
+import type { Language } from "../hooks/use-language";
 
 Font.register({
     family: "Montserrat",
@@ -27,53 +28,63 @@ const s = StyleSheet.create({
     secao: { marginTop: 7 },
     titulo: { fontSize: 10.5, fontWeight: 700, color: ACCENT, textTransform: "uppercase", borderBottom: "1 solid #d3dcd9", paddingBottom: 1, marginBottom: 4 },
     item: { marginBottom: 5 },
-    itemTitulo: { fontSize: 9.3 },
+    itemTitulo: { fontSize: 9.3, flex: 1 },
+    linha: { flexDirection: "row", justifyContent: "space-between", gap: 12 },
+    topico: { flexDirection: "row", marginTop: 1 },
+    marcador: { width: 10, color: ACCENT },
+    topicoTexto: { flex: 1 },
     negrito: { fontWeight: 700 },
     italico: { fontStyle: "italic" },
-    apoio: { fontSize: 7.5, color: MUTED },
+    apoio: { fontSize: 7.5, color: MUTED, flexShrink: 0 },
 });
 
-export default function CurriculoPdf() {
+export default function CurriculoPdf({ language }: { language: Language }) {
+    const { cargo, contatos, secoes, papel, datasADireita } = CURRICULO[language];
+
     return (
-        <Document title={`Currículo - ${PESSOA.nome}`} author={PESSOA.nome} language="pt-BR">
-            <Page size="A4" style={s.page}>
-                <Text style={s.nome}>{PESSOA.nome}</Text>
-                <Text style={s.cargo}>{PESSOA.cargo}</Text>
+        <Document title={`${language === "pt" ? "Currículo" : "Resume"} - ${NOME}`} author={NOME} language={language === "pt" ? "pt-BR" : "en-US"}>
+            <Page size={papel} style={s.page}>
+                <Text style={s.nome}>{NOME}</Text>
+                <Text style={s.cargo}>{cargo}</Text>
                 <View style={s.contatos}>
-                    {CONTATOS.map(({ nome, texto, href }) => (
+                    {contatos.map(({ nome, texto, href }) => (
                         <Text key={nome}>
                             <Text style={s.negrito}>{nome}: </Text>
-                            <Link src={href} style={s.link}>{texto}</Link>
+                            {href ? <Link src={href} style={s.link}>{texto}</Link> : texto}
                         </Text>
                     ))}
                 </View>
 
-                <View style={s.secao}>
-                    <Text style={s.titulo}>Objetivo Profissional</Text>
-                    <Text>{OBJETIVO}</Text>
-                </View>
-
-                <View style={s.secao}>
-                    <Text style={s.titulo}>Tecnologias</Text>
-                    {TECNOLOGIAS.map(({ nome, lista }) => (
-                        <Text key={nome}><Text style={s.negrito}>{nome}: </Text>{lista}</Text>
-                    ))}
-                </View>
-
-                {SECOES.map(({ titulo, itens }) => (
+                {secoes.map(({ titulo, texto, lista, itens }) => (
                     <View key={titulo} style={s.secao}>
                         <Text style={s.titulo} minPresenceAhead={60}>{titulo}</Text>
-                        {itens.map((item) => (
-                            <View key={item.titulo} style={s.item} wrap={false}>
-                                <Text style={s.itemTitulo}>
-                                    <Text style={s.negrito}>{item.titulo}</Text> — <Text style={s.italico}>{item.local}</Text>
-                                </Text>
-                                {item.detalhe && <Text>{item.detalhe}</Text>}
-                                {item.periodo && <Text style={s.apoio}>{item.periodo}</Text>}
-                                {item.descricao && <Text style={{ marginTop: 1 }}>{item.descricao}</Text>}
-                                {item.stacks && <Text style={[s.apoio, s.italico]}>Stacks: {item.stacks}.</Text>}
-                            </View>
+                        {texto && <Text>{texto}</Text>}
+                        {lista?.map(({ nome, valores }) => (
+                            <Text key={nome}><Text style={s.negrito}>{nome}: </Text>{valores}</Text>
                         ))}
+                        {itens?.map((item) => {
+                            const periodo = item.periodo && <Text style={s.apoio}>{item.periodo}</Text>;
+                            return (
+                                <View key={item.titulo} style={s.item} wrap={false}>
+                                    <View style={s.linha}>
+                                        <Text style={s.itemTitulo}>
+                                            <Text style={s.negrito}>{item.titulo}</Text> — <Text style={s.italico}>{item.local}</Text>
+                                        </Text>
+                                        {datasADireita && periodo}
+                                    </View>
+                                    {item.detalhe && <Text>{item.detalhe}</Text>}
+                                    {!datasADireita && periodo}
+                                    {item.descricao && <Text style={{ marginTop: 1 }}>{item.descricao}</Text>}
+                                    {item.topicos?.map((topico) => (
+                                        <View key={topico} style={s.topico}>
+                                            <Text style={s.marcador}>•</Text>
+                                            <Text style={s.topicoTexto}>{topico}</Text>
+                                        </View>
+                                    ))}
+                                    {item.stacks && <Text style={[s.apoio, s.italico]}>Stacks: {item.stacks}.</Text>}
+                                </View>
+                            );
+                        })}
                     </View>
                 ))}
             </Page>

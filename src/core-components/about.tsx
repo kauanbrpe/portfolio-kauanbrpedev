@@ -1,27 +1,46 @@
 import imgKauanPequeno from "../assets/images/186141320_1210295672762325_3260778299289279910_n 1.png";
 import Section from "../components/section";
 import Text from "../components/text";
+import { useLanguage } from "../hooks/use-language";
 import { calcularIdade } from "../utils/calcular-idade";
 
+const TEXTOS = {
+    pt: {
+        titulo: "Sobre Mim",
+        paragrafos: [
+            `Padrinho da Ísis e da Maria Luiza. Tenho ${calcularIdade()} anos e faço Análise e Desenvolvimento de Sistemas pelo Centro Universitário Tiradentes pelo Programa Embarque Digital, que é um programa em parceria da Prefeitura da Cidade do Recife e o Porto Digital, e atuo como Desenvolvedor ServiceNow na Extreme Digital Experience.`,
+            "Torcedor fanático do Náutico, fã de Linkin Park. Desde pequeno, fascinado pela computação.",
+        ],
+        alt: "Kauan e o primo, crianças, ao lado do teclado do primeiro computador",
+        legenda: "Quando é desde pequeno, eu tô falando sério.",
+        detalhe: "Essa foto sou eu e meu primo, mexendo no meu primeiro computador, com 8 anos de idade, só usava para jogar.",
+    },
+    en: {
+        titulo: "About Me",
+        paragrafos: [
+            `Godfather to Ísis and Maria Luiza. I'm ${calcularIdade()} years old and I study Systems Analysis and Development at Centro Universitário Tiradentes through Embarque Digital, a program run by the City of Recife in partnership with Porto Digital. I work as a ServiceNow Developer at Extreme Digital Experience.`,
+            "Die-hard Náutico supporter and Linkin Park fan. Fascinated by computers since I was little.",
+        ],
+        alt: "Kauan and his cousin as children, next to the keyboard of his first computer",
+        legenda: "When I say since I was little, I mean it.",
+        detalhe: "That's me and my cousin on my first computer, when I was 8. I only used it to play games.",
+    },
+};
+
 export default function About() {
+    const t = TEXTOS[useLanguage().language];
+
     return (
-        <Section id="sobremim" title="Sobre Mim">
+        <Section id="sobremim" title={t.titulo}>
             <div className="grid items-start gap-10 md:grid-cols-2 md:gap-14">
                 <div className="space-y-5 text-base leading-relaxed md:text-lg">
-                    <p>
-                        Padrinho da Ísis e da Maria Luiza. Tenho {calcularIdade()} anos e faço Análise e Desenvolvimento de Sistemas pelo Centro Universitário Tiradentes pelo Programa
-                        Embarque Digital, que é um programa em parceria da Prefeitura da Cidade do Recife e o Porto Digital, e
-                        atuo como Desenvolvedor ServiceNow na Extreme Digital Experience.
-                    </p>
-                    <p>
-                        Torcedor fanático do Náutico, fã de Linkin Park. Desde pequeno, fascinado pela computação.
-                    </p>
+                    {t.paragrafos.map((texto) => <p key={texto}>{texto}</p>)}
                 </div>
 
                 <figure className="reveal">
                     <img
                         src={imgKauanPequeno}
-                        alt="Kauan e o primo, crianças, ao lado do teclado do primeiro computador"
+                        alt={t.alt}
                         width={593}
                         height={412}
                         loading="lazy"
@@ -29,10 +48,10 @@ export default function About() {
                     />
                     <figcaption className="mt-4">
                         <Text as="p" variant="body-md-bold">
-                            Quando é desde pequeno, eu tô falando sério.
+                            {t.legenda}
                         </Text>
                         <Text as="p" variant="body-sm" className="mt-1 text-muted">
-                            Essa foto sou eu e meu primo, mexendo no meu primeiro computador, com 8 anos de idade, só usava para jogar.
+                            {t.detalhe}
                         </Text>
                     </figcaption>
                 </figure>

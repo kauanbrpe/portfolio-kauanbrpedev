@@ -4,13 +4,36 @@ import imgKauan from "../assets/images/1768418275548.jpg";
 import BinaryRain from "../components/binary-rain";
 import Button from "../components/button";
 import Text from "../components/text";
+import { useLanguage } from "../hooks/use-language";
 import { useTypewriter } from "../hooks/use-typewriter";
 import { calcularIdade } from "../utils/calcular-idade";
 import Curriculo from "./curriculo";
 
 const NOME = "Kauan Lima";
 
+const TEXTOS = {
+    pt: {
+        cargo: "Dev ServiceNow - EDX",
+        curso: "ADS - UNIT",
+        bio: (idade: number) =>
+            `Tenho ${idade} anos, sou Pernambucano de Recife e sou apaixonado pela computação desde criança.`,
+        contato: "Entre em contato",
+        curriculo: "Ver meu CV",
+        citacao: "Todos nascem originais, mas muitos morrem como fotocópias - São Carlo Acutis",
+    },
+    en: {
+        cargo: "ServiceNow Dev - EDX",
+        curso: "Systems Analysis - UNIT",
+        bio: (idade: number) =>
+            `I'm ${idade} years old, from Recife, Brazil, and I've been passionate about computing since I was a kid.`,
+        contato: "Get in touch",
+        curriculo: "View my resume",
+        citacao: "All are born as originals, but many die as photocopies - Saint Carlo Acutis",
+    },
+};
+
 export default function Hero() {
+    const t = TEXTOS[useLanguage().language];
     const curriculo = useRef<HTMLDialogElement>(null);
     const typed = useTypewriter(NOME);
 
@@ -32,21 +55,21 @@ export default function Hero() {
                     </h1>
 
                     <Text as="p" variant="body-bold-title-pages" className="mt-2 text-accent">
-                        <span className="block sm:inline">Dev ServiceNow - EDX</span>
+                        <span className="block sm:inline">{t.cargo}</span>
                         <span className="hidden sm:inline"> | </span>
-                        <span className="block sm:inline">ADS - UNIT</span>
+                        <span className="block sm:inline">{t.curso}</span>
                     </Text>
                     <Text as="p" variant="body-base" className="mx-auto mt-5 max-w-md md:mx-0 md:text-lg">
-                        Tenho {calcularIdade()} anos, sou Pernambucano de Recife e sou apaixonado pela computação desde criança.
+                        {t.bio(calcularIdade())}
                     </Text>
 
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
-                        <Button href="#contato">Entre em contato</Button>
-                        <Button variant="secondary" icon={CiFileOn} aria-haspopup="dialog" onClick={() => curriculo.current?.showModal()}>Ver meu CV</Button>
+                        <Button href="#contato">{t.contato}</Button>
+                        <Button variant="secondary" icon={CiFileOn} aria-haspopup="dialog" onClick={() => curriculo.current?.showModal()}>{t.curriculo}</Button>
                     </div>
 
                     <Text as="p" variant="body-sm-italic" className="mx-auto mt-8 max-w-md text-muted md:mx-0">
-                        Todos nascem originais, mas muitos morrem como fotocópias - São Carlo Acutis
+                        {t.citacao}
                     </Text>
                 </div>
 

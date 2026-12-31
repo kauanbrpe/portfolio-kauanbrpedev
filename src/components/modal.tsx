@@ -1,4 +1,5 @@
 import type { ReactNode, RefObject } from "react";
+import { useLanguage } from "../hooks/use-language";
 
 interface ModalProps {
     /** Abra com ref.current?.showModal(). */
@@ -12,6 +13,7 @@ interface ModalProps {
 
 /** Janela sobre a página. Fecha no X, com Esc ou clicando fora. */
 export default function Modal({ ref, labelledBy, toolbar, children }: ModalProps) {
+    const { language } = useLanguage();
     const close = () => ref.current?.close();
 
     return (
@@ -28,7 +30,7 @@ export default function Modal({ ref, labelledBy, toolbar, children }: ModalProps
                 <button
                     type="button"
                     onClick={close}
-                    aria-label="Fechar"
+                    aria-label={language === "pt" ? "Fechar" : "Close"}
                     className="absolute right-3 top-3 z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface transition-colors hover:border-accent hover:text-accent"
                 >
                     <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

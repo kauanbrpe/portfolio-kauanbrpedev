@@ -1,17 +1,32 @@
 import { FaAward } from "react-icons/fa";
 import Section from "../components/section";
 import Text from "../components/text";
+import { useLanguage } from "../hooks/use-language";
 
-const AWARDS = [
-    { title: "7º lugar no Demoday do Kickoff", period: "2025.1" },
-    { title: "Aluno Destaque da Residência Tecnológica do Porto Digital", period: "2025.2" },
-];
+const TEXTOS = {
+    pt: {
+        titulo: "Condecorações",
+        itens: [
+            { title: "7º lugar no Demoday do Kickoff", period: "2025.1" },
+            { title: "Aluno Destaque da Residência Tecnológica do Porto Digital", period: "2025.2" },
+        ],
+    },
+    en: {
+        titulo: "Awards",
+        itens: [
+            { title: "7th place at the Kickoff Demoday", period: "2025.1" },
+            { title: "Outstanding Student, Porto Digital Technology Residency", period: "2025.2" },
+        ],
+    },
+};
 
 export default function Awards() {
+    const t = TEXTOS[useLanguage().language];
+
     return (
-        <Section id="awards" title="Condecorações">
+        <Section id="awards" title={t.titulo}>
             <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
-                {AWARDS.map(({ title, period }) => (
+                {t.itens.map(({ title, period }) => (
                     <li key={title} className="reveal flex gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-7">
                         <FaAward aria-hidden="true" className="h-8 w-8 shrink-0 text-accent" />
                         <div>

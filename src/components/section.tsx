@@ -13,7 +13,7 @@ export default function Section({ id, title, children }: SectionProps) {
         <section id={id} className="border-t border-line py-16 md:py-24">
             <div className="mx-auto max-w-7xl px-5 sm:px-8">
                 <Text as="h2" variant="body-bold-section" className="mb-10 md:mb-14">
-                    <DecodedText>{title}</DecodedText>
+                    <DecodedText key={title}>{title}</DecodedText>
                 </Text>
                 {children}
             </div>

@@ -8,22 +8,129 @@ import Button from "../components/button";
 import Modal from "../components/modal";
 import Section from "../components/section";
 import Text from "../components/text";
+import { useLanguage } from "../hooks/use-language";
+
+const TEXTOS = {
+    pt: {
+        titulo: "Projetos",
+        confira: "Confira o projeto",
+        lerMais: "Ler mais",
+        lerMaisSobre: "Ler mais sobre",
+        citacao: "A Torre é minha vida; se eu sair daqui um dia, que eu saia sem falar mais",
+        foto: "Kauan, ainda criança, abraçado com Padre Romeu",
+        lis: {
+            subtitle: "Saúde da Mulher",
+            logoAlt: "Logo LÍS",
+            result: "7ª colocação no Demoday do Kickoff 2025.1",
+            paragraphs: [
+                "A LÍS é um aplicativo focado no bem-estar da mulher. Ele oferece calendários detalhados para monitorar os ciclos menstrual, folicular, de ovulação e lúteo. Além disso, inclui um modo parceiro, permitindo que um amigo, um familiar ou o próprio parceiro acompanhe e compreenda o estado de sua companheira, promovendo o apoio mútuo.",
+                "Fui o responsável pelo design do projeto, fazendo o Figma, o slide e os posts da rede social.",
+                "Esse projeto foi finalista do Demoday do Kickoff 2025.1, representando, com mais dois projetos, o Centro Universitário Tiradentes - Recife. No segundo semestre de 2025, a LÍS foi uma das selecionadas para apresentar na Arena Educação no REC'n'Play 2025, o maior evento gratuito de tecnologia do Brasil.",
+            ],
+        },
+        controldesk: {
+            subtitle: "Requisição de equipamentos de TI",
+            logoAlt: "Logo ControlDesk",
+            result: "4ª colocação no SkillUp da EDX 2025.2",
+            paragraphs: [
+                "O ControlDesk é uma aplicação voltada para requisição de equipamentos de TI, feita na ServiceNow. Em vez de pedidos espalhados e sem retorno, tudo fica centralizado em um só lugar, e as automações informam ao usuário final em qual etapa está a sua solicitação, do pedido à conclusão.",
+                "Fui o responsável por toda a programação do projeto: as tabelas, que guardam e organizam os dados; os Record Producers, formulários por onde o usuário faz o pedido; e os fluxos no Flow Designer, que automatizam o andamento de cada solicitação.",
+                "Esse projeto foi um desafio proposto pela Extreme Digital Experience, pela Residência Tecnológica do Porto Digital, e me permitiu aplicar a ServiceNow na prática, da modelagem dos dados à automação do processo.",
+            ],
+        },
+        techvoz: {
+            subtitle: "Lógica de programação para crianças",
+            logoAlt: "Logo da Associação Nossa Voz em Ação",
+            result: "Experiência Extensionista I - Centro Universitário Tiradentes de Pernambuco",
+            paragraphs: [
+                "O Tech Voz consiste no ensino de lógica de programação para crianças de 8 a 10 anos, residentes no bairro de Sítio Novo, em Olinda, e atendidas pela ONG Nossa Voz, situada no mesmo bairro.",
+                "A lógica é a base de qualquer programa: organizar as ideias, dividir um problema em partes menores e definir, passo a passo, como chegar à solução. Aprendida ainda na infância, ela estimula o raciocínio, a criatividade e a autonomia, habilidades que servem para a escola e para a vida, dentro e fora da tecnologia.",
+                "Ao levar esse ensino às crianças da comunidade, o projeto une a universidade ao trabalho social da ONG, aproxima os pequenos da computação desde cedo e usa a tecnologia como ferramenta de inclusão.",
+            ],
+        },
+        romeuconnect: {
+            subtitle: "Sistema das Obras Sociais Padre Romeu da Fonte",
+            logoAlt: "Logo das Obras Sociais Padre Romeu da Fonte",
+            result: "Experiência Extensionista II - Centro Universitário Tiradentes de Pernambuco",
+            paragraphs: [
+                "O projeto consiste no desenvolvimento do Sistema das Obras Sociais Padre Romeu da Fonte, uma ONG sem fins lucrativos localizada no bairro da Torre, Zona Oeste do Recife.",
+                "Ele foi desenvolvido para modernizar e fortalecer o impacto social da instituição que orgulhosamente carrega o nome do Padre Romeu da Fonte. Reconhecido por sua profunda dedicação às causas sociais e pelo olhar atento aos mais vulneráveis, Padre Romeu deixou um legado eterno de solidariedade, fé e transformação comunitária.",
+                "Este sistema nasce com o propósito de honrar essa memória, utilizando a tecnologia como ferramenta para otimizar os processos da ONG, ampliar o alcance de suas ações e garantir que o amor ao próximo, que sempre guiou a vida do Padre Romeu, continue gerando frutos e transformando realidades.",
+            ],
+        },
+    },
+    en: {
+        titulo: "Projects",
+        confira: "View project",
+        lerMais: "Read more",
+        lerMaisSobre: "Read more about",
+        citacao: "Torre is my life; if I leave here one day, may I leave no longer speaking",
+        foto: "Kauan as a child, hugging Father Romeu",
+        lis: {
+            subtitle: "Women's Health",
+            logoAlt: "LÍS logo",
+            result: "7th place at the Kickoff Demoday 2025.1",
+            paragraphs: [
+                "LÍS is an app focused on women's well-being. It offers detailed calendars to track the menstrual, follicular, ovulation and luteal phases. It also includes a partner mode, so a friend, a relative or the partner can follow and understand how she is doing, encouraging mutual support.",
+                "I was responsible for the project's design, creating the Figma prototype, the slide deck and the social media posts.",
+                "The project was a finalist at the Kickoff Demoday 2025.1, representing Centro Universitário Tiradentes - Recife along with two other projects. In the second half of 2025, LÍS was one of the projects selected to present at the Education Arena at REC'n'Play 2025, the largest free technology event in Brazil.",
+            ],
+        },
+        controldesk: {
+            subtitle: "IT equipment requests",
+            logoAlt: "ControlDesk logo",
+            result: "4th place at EDX SkillUp 2025.2",
+            paragraphs: [
+                "ControlDesk is an application for requesting IT equipment, built on ServiceNow. Instead of scattered requests with no follow-up, everything is centralized in one place, and automations tell the end user which stage their request is at, from submission to completion.",
+                "I was responsible for all of the project's development: the tables, which store and organize the data; the Record Producers, the forms users fill in to make a request; and the Flow Designer flows, which automate the progress of each request.",
+                "The project was a challenge set by Extreme Digital Experience through the Porto Digital Technology Residency, and it let me apply ServiceNow in practice, from data modeling to process automation.",
+            ],
+        },
+        techvoz: {
+            subtitle: "Programming logic for children",
+            logoAlt: "Associação Nossa Voz em Ação logo",
+            result: "Community Outreach Project I - Centro Universitário Tiradentes de Pernambuco",
+            paragraphs: [
+                "Tech Voz teaches programming logic to children aged 8 to 10 who live in the Sítio Novo neighborhood, in Olinda, and are supported by the NGO Nossa Voz, located in the same neighborhood.",
+                "Logic is the foundation of any program: organizing ideas, breaking a problem into smaller parts and defining, step by step, how to reach the solution. Learned in childhood, it encourages reasoning, creativity and independence, skills that are useful at school and in life, inside and outside technology.",
+                "By bringing these lessons to the children of the community, the project connects the university with the NGO's social work, introduces the kids to computing early on and uses technology as a tool for inclusion.",
+            ],
+        },
+        romeuconnect: {
+            subtitle: "System for Obras Sociais Padre Romeu da Fonte",
+            logoAlt: "Obras Sociais Padre Romeu da Fonte logo",
+            result: "Community Outreach Project II - Centro Universitário Tiradentes de Pernambuco",
+            paragraphs: [
+                "The project is the development of a system for Obras Sociais Padre Romeu da Fonte, a nonprofit organization located in the Torre neighborhood, in the West Zone of Recife.",
+                "It was developed to modernize and strengthen the social impact of the institution that proudly bears the name of Father Romeu da Fonte. Known for his deep dedication to social causes and his care for the most vulnerable, Father Romeu left a lasting legacy of solidarity, faith and community transformation.",
+                "This system was created to honor that memory, using technology to streamline the NGO's processes, extend the reach of its work and ensure that the love for others that always guided Father Romeu's life keeps bearing fruit and transforming lives.",
+            ],
+        },
+    },
+};
+
+interface ProjectText {
+    subtitle: string;
+    logoAlt: string;
+    result: string;
+    paragraphs: string[];
+}
 
 interface ProjectProps {
     title: string;
-    subtitle: string;
     logo: ReactNode;
     /** Cor de fundo do logo: é a mesma nos dois temas, para o logo sempre aparecer. */
     logoBackground: string;
-    result: string;
     url?: string;
     /** Conteúdo extra no fim do cartão. */
     footer?: ReactNode;
     /** O primeiro parágrafo fica sempre visível; o texto completo abre na janela de "Ler mais". */
-    children: ReactNode;
+    text: ProjectText;
 }
 
-function Project({ title, subtitle, logo, logoBackground, result, url, footer, children }: ProjectProps) {
+function Project({ title, logo, logoBackground, url, footer, text }: ProjectProps) {
+    const t = TEXTOS[useLanguage().language];
+    const { subtitle, result, paragraphs } = text;
     const modal = useRef<HTMLDialogElement>(null);
     const titleId = useId();
 
@@ -42,19 +149,19 @@ function Project({ title, subtitle, logo, logoBackground, result, url, footer, c
                 <div className="flex min-w-0 grow flex-col p-5 sm:p-6">
                     <Text as="h3" variant="body-bold-title-pages">{title}</Text>
                     {subtitleLine}
-                    <div className="mt-4 text-[0.9375rem] leading-6 [&>p:not(:first-child)]:hidden">{children}</div>
+                    <p className="mt-4 text-[0.9375rem] leading-6">{paragraphs[0]}</p>
                     {highlight}
                     {footer}
                     <div className="mt-auto flex flex-wrap gap-2.5">
-                        {url && <Button href={url} size="small">Confira o projeto</Button>}
+                        {url && <Button href={url} size="small">{t.confira}</Button>}
                         <Button
                             variant="secondary"
                             size="small"
                             aria-haspopup="dialog"
-                            aria-label={`Ler mais sobre ${title}`}
+                            aria-label={`${t.lerMaisSobre} ${title}`}
                             onClick={() => modal.current?.showModal()}
                         >
-                            Ler mais
+                            {t.lerMais}
                         </Button>
                     </div>
                 </div>
@@ -65,10 +172,10 @@ function Project({ title, subtitle, logo, logoBackground, result, url, footer, c
                 <div className="p-5 sm:p-8">
                     <h3 id={titleId} className="text-2xl font-bold tracking-tight md:text-3xl">{title}</h3>
                     {subtitleLine}
-                    <div className="mt-5 space-y-4 leading-7">{children}</div>
+                    <div className="mt-5 space-y-4 leading-7">{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
                     {highlight}
                     {footer}
-                    {url && <Button href={url} className="w-full sm:w-auto">Confira o projeto</Button>}
+                    {url && <Button href={url} className="w-full sm:w-auto">{t.confira}</Button>}
                 </div>
             </Modal>
         </>
@@ -76,91 +183,43 @@ function Project({ title, subtitle, logo, logoBackground, result, url, footer, c
 }
 
 export default function Projects() {
+    const t = TEXTOS[useLanguage().language];
+
     return (
-        <Section id="projeto" title="Projetos">
+        <Section id="projeto" title={t.titulo}>
             <div className="grid items-start gap-6 xl:grid-cols-2">
                 <Project
                     title="LÍS"
-                    subtitle="Saúde da Mulher"
-                    logo={<img src={logoLis} alt="Logo LÍS" loading="lazy" className="h-full w-auto sm:h-auto sm:w-32" />}
+                    logo={<img src={logoLis} alt={t.lis.logoAlt} loading="lazy" className="h-full w-auto sm:h-auto sm:w-32" />}
                     logoBackground="bg-[#6b1f3d]"
-                    result="7ª colocação no Demoday do Kickoff 2025.1"
                     url="https://www.behance.net/gallery/228664279/LIS-Kickoff-20251-UNIT-Pernambuco-Porto-Digital"
-                >
-                    <p>
-                        A LÍS é um aplicativo focado no bem-estar da mulher. Ele oferece calendários detalhados para monitorar os
-                        ciclos menstrual, folicular, de ovulação e lúteo. Além disso, inclui um modo parceiro, permitindo que um
-                        amigo, um familiar ou o próprio parceiro acompanhe e compreenda o estado de sua companheira, promovendo o
-                        apoio mútuo.
-                    </p>
-                    <p>
-                        Fui o responsável pelo design do projeto, fazendo o Figma, o slide e os posts da rede social.
-                    </p>
-                    <p>
-                        Esse projeto foi finalista do Demoday do Kickoff 2025.1, representando, com mais dois projetos, o Centro
-                        Universitário Tiradentes - Recife. No segundo semestre de 2025, a LÍS foi uma das selecionadas para
-                        apresentar na Arena Educação no REC'n'Play 2025, o maior evento gratuito de tecnologia do Brasil.
-                    </p>
-                </Project>
+                    text={t.lis}
+                />
 
                 <Project
                     title="ControlDesk"
-                    subtitle="Requisição de equipamentos de TI"
-                    logo={<img src={logoControlDesk} alt="Logo ControlDesk" loading="lazy" className="w-52 sm:w-full" />}
+                    logo={<img src={logoControlDesk} alt={t.controldesk.logoAlt} loading="lazy" className="w-52 sm:w-full" />}
                     logoBackground="bg-[#e9eff4]"
-                    result="4ª colocação no SkillUp da EDX 2025.2"
                     url="https://www.behance.net/gallery/241011133/ControlDesk-RiseUp-20252-EDX-UNIT-PE-PD"
-                >
-                    <p>
-                        O ControlDesk é uma aplicação voltada para requisição de equipamentos de TI, feita na ServiceNow. Em vez de
-                        pedidos espalhados e sem retorno, tudo fica centralizado em um só lugar, e as automações informam ao
-                        usuário final em qual etapa está a sua solicitação, do pedido à conclusão.
-                    </p>
-                    <p>
-                        Fui o responsável por toda a programação do projeto: as tabelas, que guardam e organizam os dados; os Record
-                        Producers, formulários por onde o usuário faz o pedido; e os fluxos no Flow Designer, que automatizam o
-                        andamento de cada solicitação.
-                    </p>
-                    <p>
-                        Esse projeto foi um desafio proposto pela Extreme Digital Experience, pela Residência Tecnológica do Porto
-                        Digital, e me permitiu aplicar a ServiceNow na prática, da modelagem dos dados à automação do processo.
-                    </p>
-                </Project>
+                    text={t.controldesk}
+                />
 
                 <Project
                     title="Tech Voz"
-                    subtitle="Lógica de programação para crianças"
-                    logo={<img src={logoNossaVoz} alt="Logo da Associação Nossa Voz em Ação" width={866} height={354} loading="lazy" className="w-64 sm:w-full" />}
+                    logo={<img src={logoNossaVoz} alt={t.techvoz.logoAlt} width={866} height={354} loading="lazy" className="w-64 sm:w-full" />}
                     logoBackground="bg-[#051d3f]"
-                    result="Experiência Extensionista I - Centro Universitário Tiradentes de Pernambuco"
-                >
-                    <p>
-                        O Tech Voz consiste no ensino de lógica de programação para crianças de 8 a 10 anos, residentes no bairro
-                        de Sítio Novo, em Olinda, e atendidas pela ONG Nossa Voz, situada no mesmo bairro.
-                    </p>
-                    <p>
-                        A lógica é a base de qualquer programa: organizar as ideias, dividir um problema em partes menores e
-                        definir, passo a passo, como chegar à solução. Aprendida ainda na infância, ela estimula o raciocínio, a
-                        criatividade e a autonomia, habilidades que servem para a escola e para a vida, dentro e fora da
-                        tecnologia.
-                    </p>
-                    <p>
-                        Ao levar esse ensino às crianças da comunidade, o projeto une a universidade ao trabalho social da ONG,
-                        aproxima os pequenos da computação desde cedo e usa a tecnologia como ferramenta de inclusão.
-                    </p>
-                </Project>
+                    text={t.techvoz}
+                />
 
                 <Project
                     title="RomeuConnect"
-                    subtitle="Sistema das Obras Sociais Padre Romeu da Fonte"
-                    logo={<img src={logoObrasSociais} alt="Logo das Obras Sociais Padre Romeu da Fonte" width={880} height={980} loading="lazy" className="h-full w-auto sm:h-auto sm:w-full" />}
+                    logo={<img src={logoObrasSociais} alt={t.romeuconnect.logoAlt} width={880} height={980} loading="lazy" className="h-full w-auto sm:h-auto sm:w-full" />}
                     logoBackground="bg-[#f5f5f5]"
-                    result="Experiência Extensionista II - Centro Universitário Tiradentes de Pernambuco"
                     footer={
                         <figure className="mb-5 flex items-center gap-4 border-t border-line pt-4">
                             <img
                                 src={imgPadreRomeu}
-                                alt="Kauan, ainda criança, abraçado com Padre Romeu"
+                                alt={t.foto}
                                 width={294}
                                 height={294}
                                 loading="lazy"
@@ -168,29 +227,14 @@ export default function Projects() {
                             />
                             <div>
                                 <blockquote className="text-sm italic leading-6 text-balance">
-                                    A Torre é minha vida; se eu sair daqui um dia, que eu saia sem falar mais
+                                    {t.citacao}
                                 </blockquote>
                                 <figcaption className="text-xs text-muted">Romeu da Fonte</figcaption>
                             </div>
                         </figure>
                     }
-                >
-                    <p>
-                        O projeto consiste no desenvolvimento do Sistema das Obras Sociais Padre Romeu da Fonte, uma ONG sem fins
-                        lucrativos localizada no bairro da Torre, Zona Oeste do Recife.
-                    </p>
-                    <p>
-                        Ele foi desenvolvido para modernizar e fortalecer o impacto social da instituição que orgulhosamente
-                        carrega o nome do Padre Romeu da Fonte. Reconhecido por sua profunda dedicação às causas sociais e pelo
-                        olhar atento aos mais vulneráveis, Padre Romeu deixou um legado eterno de solidariedade, fé e transformação
-                        comunitária.
-                    </p>
-                    <p>
-                        Este sistema nasce com o propósito de honrar essa memória, utilizando a tecnologia como ferramenta para
-                        otimizar os processos da ONG, ampliar o alcance de suas ações e garantir que o amor ao próximo, que sempre
-                        guiou a vida do Padre Romeu, continue gerando frutos e transformando realidades.
-                    </p>
-                </Project>
+                    text={t.romeuconnect}
+                />
             </div>
         </Section>
     );

@@ -1,4 +1,5 @@
 import type { ComponentProps, FC } from "react";
+import type { Translated } from "../hooks/use-language";
 
 /* Sem ícone oficial no react-icons */
 import CSharp from "../assets/icons/icons8-c-sharp-logo.svg?react";
@@ -15,14 +16,14 @@ import { RiTailwindCssFill } from "react-icons/ri";
 import { SiDotnet, SiExpress, SiFlask, SiN8N, SiNextdotjs, SiPostgresql, SiPostman, SiRender, SiScalar, SiSqlite, SiSwagger, SiTypescript } from "react-icons/si";
 
 interface Category {
-    title: string;
+    title: Translated<string>;
     items: { name: string; icon: FC<ComponentProps<"svg">> }[];
 }
 
 /* Usadas na seção Stacks e no currículo. Mesmas categorias e ordem do README do perfil no GitHub */
 export const STACK_CATEGORIES: Category[] = [
     {
-        title: "Governança de TI",
+        title: { pt: "Governança de TI", en: "IT Governance" },
         items: [
             { name: "ServiceNow", icon: ServiceNow },
             { name: "n8n", icon: SiN8N },
@@ -31,7 +32,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: "Nuvem e DevOps",
+        title: { pt: "Nuvem e DevOps", en: "Cloud and DevOps" },
         items: [
             { name: "Docker", icon: FaDocker },
             { name: "Amazon Web Services", icon: FaAws },
@@ -40,7 +41,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: "Back-end",
+        title: { pt: "Back-end", en: "Back-end" },
         items: [
             { name: "Java", icon: FaJava },
             { name: "Python", icon: FaPython },
@@ -52,7 +53,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: "Front-end",
+        title: { pt: "Front-end", en: "Front-end" },
         items: [
             { name: "HTML5", icon: FaHtml5 },
             { name: "CSS3", icon: IoLogoCss3 },
@@ -66,7 +67,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: "Banco de Dados",
+        title: { pt: "Banco de Dados", en: "Databases" },
         items: [
             { name: "MySQL", icon: GrMysql },
             { name: "SQL Server", icon: DiMsqlServer },
@@ -76,7 +77,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: "APIs e Versionamento",
+        title: { pt: "APIs e Versionamento", en: "APIs and Version Control" },
         items: [
             { name: "Git", icon: FaGitAlt },
             { name: "Swagger", icon: SiSwagger },
@@ -85,7 +86,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: "Design e SO",
+        title: { pt: "Design e SO", en: "Design and OS" },
         items: [
             { name: "Figma", icon: FaFigma },
             { name: "Fedora", icon: FaFedora },

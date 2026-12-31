@@ -1,20 +1,29 @@
-import { useId, useState, type ReactNode, type RefObject } from "react";
+import { useId, useState, type RefObject } from "react";
 import { FaDownload } from "react-icons/fa";
 import Button from "../components/button";
 import Modal from "../components/modal";
-import { CONTATOS, OBJETIVO, PESSOA, SECOES, TECNOLOGIAS } from "../data/curriculo";
+import LanguageToggle from "../components/language-toggle";
+import { CURRICULO, NOME } from "../data/curriculo";
+import { useLanguage } from "../hooks/use-language";
 
-function Secao({ titulo, children }: { titulo: string; children: ReactNode }) {
-    return (
-        <section className="mt-9">
-            <h3 className="mb-4 border-b border-line pb-2 font-bold uppercase tracking-wide text-accent">{titulo}</h3>
-            {children}
-        </section>
-    );
-}
+const TEXTOS = {
+    pt: {
+        baixar: "Baixar em PDF",
+        gerando: "Gerando PDF...",
+        erro: "Não foi possível gerar o PDF. Verifique a conexão e tente de novo.",
+    },
+    en: {
+        baixar: "Download PDF",
+        gerando: "Creating PDF...",
+        erro: "The PDF could not be created. Check your connection and try again.",
+    },
+};
 
 /** Currículo em uma janela, com download em PDF. */
 export default function Curriculo({ ref }: { ref: RefObject<HTMLDialogElement | null> }) {
+    const { language } = useLanguage();
+    const { cargo, contatos, secoes, datasADireita } = CURRICULO[language];
+    const t = TEXTOS[language];
     const tituloId = useId();
     const [estado, setEstado] = useState<"parado" | "gerando" | "erro">("parado");
 
@@ -23,7 +32,7 @@ export default function Curriculo({ ref }: { ref: RefObject<HTMLDialogElement | 
         try {
             // Só carrega o gerador de PDF quando a pessoa pede
             const { baixarCurriculo } = await import("../utils/baixar-curriculo");
-            await baixarCurriculo();
+            await baixarCurriculo(language);
             setEstado("parado");
         } catch {
             setEstado("erro");
@@ -36,55 +45,72 @@ export default function Curriculo({ ref }: { ref: RefObject<HTMLDialogElement | 
             labelledBy={tituloId}
             toolbar={
                 <>
-                    <Button onClick={baixar} icon={FaDownload} handling={estado === "gerando"} className="h-11">
-                        {estado === "gerando" ? "Gerando PDF..." : "Baixar em PDF"}
-                    </Button>
+                    <div className="flex items-center justify-between gap-2">
+                        <Button onClick={baixar} icon={FaDownload} handling={estado === "gerando"} className="h-11 whitespace-nowrap max-[359px]:px-3 max-[359px]:text-sm">
+                            {estado === "gerando" ? t.gerando : t.baixar}
+                        </Button>
+                        <LanguageToggle />
+                    </div>
                     <p role="status" className="text-sm font-medium">
-                        {estado === "erro" && <span className="mt-2 block">Não foi possível gerar o PDF. Verifique a conexão e tente de novo.</span>}
+                        {estado === "erro" && <span className="mt-2 block">{t.erro}</span>}
                     </p>
                 </>
             }
         >
             <div className="p-5 leading-7 sm:p-10">
-                <h2 id={tituloId} className="text-3xl font-bold tracking-tight md:text-4xl">{PESSOA.nome}</h2>
-                <p className="mt-1 text-xl font-semibold text-accent">{PESSOA.cargo}</p>
+                <h2 id={tituloId} className="text-3xl font-bold tracking-tight md:text-4xl">{NOME}</h2>
+                <p className="mt-1 text-xl font-semibold text-accent">{cargo}</p>
                 <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
-                    {CONTATOS.map(({ nome, texto, href }) => (
+                    {contatos.map(({ nome, texto, href }) => (
                         <li key={nome}>
                             <strong>{nome}:</strong>{" "}
-                            <a href={href} className="inline-block py-1 text-accent underline-offset-4 hover:underline" {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}>{texto}</a>
+                            {href ? (
+                                <a href={href} className="inline-block py-1 text-accent underline-offset-4 hover:underline" {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}>{texto}</a>
+                            ) : (
+                                <span className="inline-block py-1">{texto}</span>
+                            )}
                         </li>
                     ))}
                 </ul>
 
-                <Secao titulo="Objetivo Profissional">
-                    <p>{OBJETIVO}</p>
-                </Secao>
-
-                <Secao titulo="Tecnologias">
-                    <ul className="space-y-1">
-                        {TECNOLOGIAS.map(({ nome, lista }) => (
-                            <li key={nome}><strong>{nome}:</strong> {lista}</li>
-                        ))}
-                    </ul>
-                </Secao>
-
-                {SECOES.map(({ titulo, itens }) => (
-                    <Secao key={titulo} titulo={titulo}>
-                        <div className="space-y-7">
-                            {itens.map((item) => (
-                                <div key={item.titulo}>
-                                    <h4 className="text-lg">
-                                        <strong>{item.titulo}</strong> — <em>{item.local}</em>
-                                    </h4>
-                                    {item.detalhe && <p>{item.detalhe}</p>}
-                                    {item.periodo && <p className="text-sm text-muted">{item.periodo}</p>}
-                                    {item.descricao && <p className="mt-2">{item.descricao}</p>}
-                                    {item.stacks && <p className="mt-1 text-sm italic text-muted">Stacks: {item.stacks}.</p>}
-                                </div>
-                            ))}
-                        </div>
-                    </Secao>
+                {secoes.map(({ titulo, texto, lista, itens }) => (
+                    <section key={titulo} className="mt-9">
+                        <h3 className="mb-4 border-b border-line pb-2 font-bold uppercase tracking-wide text-accent">{titulo}</h3>
+                        {texto && <p>{texto}</p>}
+                        {lista && (
+                            <ul className="space-y-1">
+                                {lista.map(({ nome, valores }) => (
+                                    <li key={nome}><strong>{nome}:</strong> {valores}</li>
+                                ))}
+                            </ul>
+                        )}
+                        {itens && (
+                            <div className="space-y-7">
+                                {itens.map((item) => {
+                                    const periodo = item.periodo && <p className="shrink-0 text-sm leading-7 text-muted">{item.periodo}</p>;
+                                    return (
+                                        <div key={item.titulo}>
+                                            <div className="sm:flex sm:justify-between sm:gap-6">
+                                                <h4 className="text-lg">
+                                                    <strong>{item.titulo}</strong> — <em>{item.local}</em>
+                                                </h4>
+                                                {datasADireita && periodo}
+                                            </div>
+                                            {item.detalhe && <p>{item.detalhe}</p>}
+                                            {!datasADireita && periodo}
+                                            {item.descricao && <p className="mt-2">{item.descricao}</p>}
+                                            {item.topicos && (
+                                                <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-accent">
+                                                    {item.topicos.map((topico) => <li key={topico}>{topico}</li>)}
+                                                </ul>
+                                            )}
+                                            {item.stacks && <p className="mt-1 text-sm italic text-muted">Stacks: {item.stacks}.</p>}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </section>
                 ))}
             </div>
         </Modal>
