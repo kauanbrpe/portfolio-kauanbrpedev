@@ -10,10 +10,4 @@ export default defineConfig({
     tailwindcss(),
     svgr(),
   ],
-  // Duas páginas: o portfólio e o currículo (/curriculo/)
-  build: {
-    rollupOptions: {
-      input: ['index.html', 'curriculo/index.html'],
-    },
-  },
 })

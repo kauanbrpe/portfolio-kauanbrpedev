@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { CiFileOn } from "react-icons/ci";
 import imgKauan from "../assets/images/1768418275548.jpg";
 import BinaryRain from "../components/binary-rain";
@@ -5,10 +6,12 @@ import Button from "../components/button";
 import Text from "../components/text";
 import { useTypewriter } from "../hooks/use-typewriter";
 import { calcularIdade } from "../utils/calcular-idade";
+import Curriculo from "./curriculo";
 
 const NOME = "Kauan Lima";
 
 export default function Hero() {
+    const curriculo = useRef<HTMLDialogElement>(null);
     const typed = useTypewriter(NOME);
 
     return (
@@ -39,7 +42,7 @@ export default function Hero() {
 
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
                         <Button href="#contato">Entre em contato</Button>
-                        <Button href="/curriculo/" variant="secondary" icon={CiFileOn}>Ver meu CV</Button>
+                        <Button variant="secondary" icon={CiFileOn} aria-haspopup="dialog" onClick={() => curriculo.current?.showModal()}>Ver meu CV</Button>
                     </div>
 
                     <Text as="p" variant="body-sm-italic" className="mx-auto mt-8 max-w-md text-muted md:mx-0">
@@ -55,6 +58,8 @@ export default function Hero() {
                     className="mx-auto h-auto w-full max-w-72 rounded-3xl border border-line md:w-72 lg:w-88 lg:max-w-none"
                 />
             </div>
+
+            <Curriculo ref={curriculo} />
         </section>
     );
 }

@@ -1,7 +1,7 @@
 import { STACK_CATEGORIES } from "./stacks";
 
 /*
- * Conteúdo do currículo. A página /curriculo e o PDF são montados a partir daqui:
+ * Conteúdo do currículo. A janela "Ver meu CV" e o PDF são montados a partir daqui:
  * basta alterar este arquivo para atualizar os dois.
  */
 interface Item {
