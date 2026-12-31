@@ -1,8 +1,10 @@
 import { CiLocationOn } from "react-icons/ci";
 import logoEmbarque from "../assets/images/embarque-digital-logo.webp";
+import logoEmbarqueBranco from "../assets/images/embarque-digital-logo-branco.webp";
 import logoPorto from "../assets/images/porto-digital-logo.webp";
 import logoPortoBranco from "../assets/images/porto-digital-logo-branco.webp";
 import logoRecife from "../assets/images/recife-logo.webp";
+import logoRecifeBranco from "../assets/images/recife-logo-branco.webp";
 import logoUnit from "../assets/images/unit-logo.webp";
 import logoUnitBranco from "../assets/images/unit-logo-branco.webp";
 import LinhaDoTempo from "../components/linha-do-tempo";
@@ -52,10 +54,11 @@ const TEXTOS = {
 export default function Academica() {
     const t = TEXTOS[useLanguage().language];
 
-    // Quem realiza o programa: Porto Digital e Secretaria de Educação do Recife
+    // Quem realiza o programa; como na logo da Unit, coloridas no tema claro e brancas no escuro
     const realizacao = (
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <img src={logoEmbarque} alt="Embarque Digital" width={304} height={113} loading="lazy" className="h-9 w-auto rounded-md" />
+            <img src={logoEmbarque} alt="Embarque Digital" width={850} height={283} loading="lazy" className="h-9 w-auto [[data-theme=dark]_&]:hidden" />
+            <img src={logoEmbarqueBranco} alt="Embarque Digital" width={850} height={283} loading="lazy" className="hidden h-9 w-auto [[data-theme=dark]_&]:block" />
             <img src={logoPorto} alt="Porto Digital" width={439} height={160} loading="lazy" className="h-9 w-auto [[data-theme=dark]_&]:hidden" />
             <img src={logoPortoBranco} alt="Porto Digital" width={440} height={160} loading="lazy" className="hidden h-9 w-auto [[data-theme=dark]_&]:block" />
             <div className="flex items-center gap-2.5">
@@ -63,7 +66,8 @@ export default function Academica() {
                     {t.secretaria[0]}
                     <strong className="block font-semibold">{t.secretaria[1]}</strong>
                 </p>
-                <img src={logoRecife} alt={t.prefeitura} width={267} height={81} loading="lazy" className="h-9 w-auto" />
+                <img src={logoRecife} alt={t.prefeitura} width={720} height={169} loading="lazy" className="h-7 w-auto [[data-theme=dark]_&]:hidden" />
+                <img src={logoRecifeBranco} alt={t.prefeitura} width={720} height={169} loading="lazy" className="hidden h-7 w-auto [[data-theme=dark]_&]:block" />
             </div>
         </div>
     );
