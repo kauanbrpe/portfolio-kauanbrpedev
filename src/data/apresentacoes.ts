@@ -101,6 +101,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     { nome: "Estudantes", texto: EQUIPE },
                     { nome: "Disciplinas", texto: "Inglês para Computação IV, Inteligência Artificial e Experiência Extensionista II" },
                     { nome: "Curso", texto: "Análise e Desenvolvimento de Sistemas (ADS), 4º período, Centro Universitário Tiradentes" },
+                    { nome: "Minha parte", texto: "estrutura do projeto, escolha das tecnologias, back-end, chatbot com IA e a ponte entre a equipe e a organização" },
                 ],
                 slides: [
                     {
@@ -175,6 +176,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     { nome: "Students", texto: EQUIPE },
                     { nome: "Courses", texto: "English for Computing IV, Artificial Intelligence and Community Outreach Project II" },
                     { nome: "Degree", texto: "Systems Analysis and Development, 4th semester, Centro Universitário Tiradentes" },
+                    { nome: "My role", texto: "project structure, choice of tech stack, back end, AI chatbot and liaison between the team and the organization" },
                 ],
                 slides: [
                     {
@@ -249,6 +251,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     { nome: "Estudiantes", texto: EQUIPE },
                     { nome: "Asignaturas", texto: "Inglés para Computación IV, Inteligencia Artificial y Experiencia de Extensión Universitaria II" },
                     { nome: "Carrera", texto: "Análisis y Desarrollo de Sistemas, 4.º semestre, Centro Universitário Tiradentes" },
+                    { nome: "Mi parte", texto: "estructura del proyecto, elección de las tecnologías, back-end, chatbot con IA y enlace entre el equipo y la organización" },
                 ],
                 slides: [
                     {
