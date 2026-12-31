@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { CiLocationOn } from "react-icons/ci";
 import { FaAngular, FaBootstrap } from "react-icons/fa";
 import { IoLogoJavascript } from "react-icons/io5";
@@ -83,14 +84,16 @@ export default function Profissional() {
                     </div>
 
                     <ol>
+                        {/* O fluxo sobe: começa no cargo mais antigo e chega ao atual */}
                         {t.cargos.map(({ titulo, periodo, descricao }, i) => (
                             <li key={titulo} className="relative pb-10 pl-9 last:pb-0">
                                 {i < t.cargos.length - 1 && (
-                                    <span aria-hidden="true" className="absolute bottom-0 left-[0.4375rem] top-2 w-0.5 bg-line" />
+                                    <span aria-hidden="true" className="flow-line flow-line-up absolute -bottom-1.5 left-[0.4375rem] top-[1.375rem] w-0.5" style={{ "--i": t.cargos.length - 2 - i } as CSSProperties} />
                                 )}
                                 <span
                                     aria-hidden="true"
-                                    className={`absolute left-0 top-1.5 h-4 w-4 rounded-full border-2 border-accent ${i === 0 ? "bg-accent" : "bg-surface"}`}
+                                    style={{ "--i": t.cargos.length - 1 - i } as CSSProperties}
+                                    className={`flow-dot absolute left-0 top-1.5 h-4 w-4 rounded-full border-2 border-accent ${i === 0 ? "bg-accent" : "bg-surface"}`}
                                 />
                                 <Text as="p" variant="body-sm-bold" className="text-accent">{periodo}</Text>
                                 <Text as="h4" variant="body-md" className="mt-1">{titulo}</Text>
