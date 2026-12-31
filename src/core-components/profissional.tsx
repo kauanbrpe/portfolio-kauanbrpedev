@@ -1,6 +1,8 @@
 import { CiLocationOn } from "react-icons/ci";
 import { FaAngular, FaBootstrap } from "react-icons/fa";
 import { IoLogoJavascript } from "react-icons/io5";
+import logoEdx from "../assets/images/edx-logo.svg";
+import logoEdxBranco from "../assets/images/edx-logo-branco.svg";
 import ServiceNow from "../assets/icons/ServiceNow_idGUxIPT8-_0.svg?react";
 import AutomationFlow from "../components/automation-flow";
 import Section from "../components/section";
@@ -37,6 +39,9 @@ export default function Profissional() {
             <article className="reveal overflow-hidden rounded-2xl border border-line bg-surface">
                 <div className="grid gap-10 p-5 sm:p-8 md:grid-cols-2 md:gap-12">
                     <div className="md:self-center">
+                        {/* Versão colorida no tema claro, branca no escuro */}
+                        <img src={logoEdx} alt="Logo da EDX" width={150} height={48} className="mb-5 h-12 w-auto [[data-theme=dark]_&]:hidden" />
+                        <img src={logoEdxBranco} alt="Logo da EDX" width={180} height={57} className="mb-5 hidden h-12 w-auto [[data-theme=dark]_&]:block" />
                         <Text as="h3" variant="body-bold-title-pages">Extreme Digital Experience</Text>
                         <p className="mt-4 flex items-center gap-3 text-muted">
                             <CiLocationOn aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
