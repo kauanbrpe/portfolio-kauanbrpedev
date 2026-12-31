@@ -14,6 +14,8 @@ interface Item {
     descricao?: string;
     topicos?: string[];
     stacks?: string;
+    /** Página do projeto no Behance. */
+    behance?: string;
 }
 
 export interface Secao {
@@ -47,6 +49,8 @@ const SITE = { texto: "dev.kauanbrpe.com.br", href: "https://dev.kauanbrpe.com.b
 const EMAIL = { texto: "dev@kauanbrpe.com.br", href: "mailto:dev@kauanbrpe.com.br" };
 const LINKEDIN = { nome: "LinkedIn", texto: "/in/kauanbrpe", href: "https://www.linkedin.com/in/kauanbrpe/" };
 const GITHUB = { nome: "GitHub", texto: "/kauanbrpe", href: "https://github.com/kauanbrpe" };
+const BEHANCE_LIS = "https://www.behance.net/gallery/228664279/LIS-Kickoff-20251-UNIT-Pernambuco-Porto-Digital";
+const BEHANCE_CONTROLDESK = "https://www.behance.net/gallery/241011133/ControlDesk-RiseUp-20252-EDX-UNIT-PE-PD";
 const TELEFONE = "tel:+5581984313288";
 
 export const CURRICULO: Translated<Curriculo> = {
@@ -75,7 +79,8 @@ export const CURRICULO: Translated<Curriculo> = {
                         titulo: "Desenvolvedor ServiceNow",
                         local: "Extreme Digital Experience",
                         periodo: "Jan de 2027 - Presente",
-                        descricao: "Efetivado como Desenvolvedor ServiceNow na mesma empresa, após o período de estágio.",
+                        descricao: 
+                            "Efetivado após o período de estágio. Faço parte do time de sustentação, atuando em três projetos nas áreas de Supplier Lifecycle Operations (SLO), Customer Service Management (CSM) e IT Service Management (ITSM), na resolução de incidentes e itens de requisição.",
                         stacks: "ServiceNow, JavaScript, AngularJS, Bootstrap",
                     },
                     {
@@ -83,7 +88,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         local: "Extreme Digital Experience",
                         periodo: "Fev de 2026 - Dez de 2026",
                         descricao:
-                            "Atuei no desenvolvimento e suporte na plataforma ServiceNow, configurando Business Rules, Client Scripts e Flow Designer. Auxiliei na automação de processos de ITSM, na criação de itens de catálogo e na sustentação de fluxos, garantindo soluções ágeis e alinhadas às melhores práticas.",
+                            "Atuei no desenvolvimento e suporte na plataforma ServiceNow, configurando Business Rules, Client Scripts e Flow Designer. Auxiliei na automação de processos de ITSM, na criação de itens de catálogo e na sustentação de fluxos, garantindo soluções ágeis e alinhadas às melhores práticas. Resolvi dezenas de incidentes e itens de requisição no time de sustentação.",
                         stacks: "ServiceNow, JavaScript, AngularJS, Bootstrap",
                     },
                 ],
@@ -98,6 +103,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         descricao:
                             "Fui o responsável pelo design de um aplicativo focado no bem-estar da mulher. Ele oferece calendários detalhados para monitorar os ciclos menstrual, folicular, de ovulação e lúteo, além de um modo parceiro, para que um amigo, um familiar ou o próprio parceiro acompanhe e compreenda o estado de sua companheira.",
                         stacks: "Figma, Design Thinking",
+                        behance: BEHANCE_LIS,
                     },
                     {
                         titulo: "ControlDesk",
@@ -106,6 +112,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         descricao:
                             "Fui o responsável por toda a programação de um sistema de requisição de equipamentos de TI na plataforma ServiceNow: tabelas, Record Producers e fluxos no Flow Designer. As automações informam ao usuário final em qual etapa está a sua solicitação.",
                         stacks: "ServiceNow, JavaScript",
+                        behance: BEHANCE_CONTROLDESK,
                     },
                     {
                         titulo: "Tech Voz",
@@ -113,7 +120,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         detalhe: "Experiência Extensionista I",
                         periodo: "Mar de 2026 - Jun de 2026",
                         descricao:
-                            "Ensino de lógica de programação para crianças de 8 a 10 anos, residentes no bairro de Sítio Novo, em Olinda, e atendidas pela ONG Nossa Voz.",
+                            "Ensino de lógica de programação para crianças de 8 a 10 anos, residentes no bairro de Sítio Novo, em Olinda, e atendidas pela ONG Nossa Voz. Fiquei responsável pela documentação e pelos arquivos do projeto, registrando as atividades de cada visita à ONG.",
                     },
                     {
                         titulo: "RomeuConnect",
@@ -121,7 +128,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         detalhe: "Experiência Extensionista II",
                         periodo: "Ago de 2026 - Dez de 2026",
                         descricao:
-                            "Desenvolvimento do sistema das Obras Sociais Padre Romeu da Fonte, ONG sem fins lucrativos do bairro da Torre, no Recife, para otimizar os processos da instituição e ampliar o alcance de suas ações.",
+                            "Sistema de gestão das Obras Sociais Padre Romeu da Fonte, ONG sem fins lucrativos do Recife. Fui o responsável pela estrutura do projeto, pela escolha das tecnologias e pela programação do back-end, além de fazer a ponte entre a equipe e a organização.",
                     },
                 ],
             },
@@ -142,6 +149,7 @@ export const CURRICULO: Translated<Curriculo> = {
                     },
                 ],
             },
+            { titulo: "Idiomas", texto: "Português (nativo), Inglês (básico a intermediário)." },
         ],
     },
     en: {
@@ -160,7 +168,7 @@ export const CURRICULO: Translated<Curriculo> = {
         secoes: [
             {
                 titulo: "Summary",
-                texto: "ServiceNow Developer with hands-on experience in Business Rules, Client Scripts, Flow Designer and ITSM process automation, plus academic projects in software development and UI design. Focused on code quality, performance and user experience, with an emphasis on teamwork, continuous learning and delivering real value through technology.",
+                texto: "ServiceNow Developer with hands-on experience supporting Supplier Lifecycle Operations (SLO), Customer Service Management (CSM) and IT Service Management (ITSM) projects, working with Business Rules, Client Scripts and Flow Designer. Background in back-end development and UI design through academic projects. Focused on code quality, performance and user experience, with an emphasis on teamwork, continuous learning and delivering real value through technology.",
             },
             {
                 titulo: "Professional Experience",
@@ -169,7 +177,11 @@ export const CURRICULO: Translated<Curriculo> = {
                         titulo: "ServiceNow Developer",
                         local: "Extreme Digital Experience, Recife, Brazil",
                         periodo: "Jan 2027 – Present",
-                        topicos: ["Hired as a permanent ServiceNow Developer after completing the internship at the same company."],
+                        topicos: [
+                            "Hired as a permanent employee after completing the internship.",
+                            "Support three projects across Supplier Lifecycle Operations, Customer Service Management and ITSM.",
+                            "Troubleshoot and resolve incidents and requested items as part of the support team.",
+                        ],
                         stacks: "ServiceNow, JavaScript, AngularJS, Bootstrap",
                     },
                     {
@@ -178,6 +190,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         periodo: "Feb 2026 – Dec 2026",
                         topicos: [
                             "Developed and supported applications on the ServiceNow platform, configuring Business Rules, Client Scripts and Flow Designer.",
+                            "Resolved dozens of incidents and requested items as part of the support team.",
                             "Helped automate ITSM processes and create service catalog items.",
                             "Supported and maintained existing flows in line with platform best practices.",
                         ],
@@ -193,7 +206,8 @@ export const CURRICULO: Translated<Curriculo> = {
                         local: "Centro Universitário Tiradentes de Pernambuco",
                         periodo: "Aug 2026 – Dec 2026",
                         topicos: [
-                            "Contributed to a management system for Obras Sociais Padre Romeu da Fonte, a nonprofit in Recife, to streamline its processes and extend the reach of its work.",
+                            "Designed the project structure, selected the tech stack and developed the back end of a management system for Obras Sociais Padre Romeu da Fonte, a nonprofit in Recife.",
+                            "Served as the liaison between the project team and the organization.",
                         ],
                     },
                     {
@@ -201,7 +215,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         local: "Centro Universitário Tiradentes de Pernambuco",
                         periodo: "Mar 2026 – Jun 2026",
                         topicos: [
-                            "Contributed to a project teaching programming logic to children aged 8 to 10 supported by the NGO Nossa Voz in Olinda, Brazil.",
+                            "Documented every on-site session and managed project files for an initiative teaching programming logic to children aged 8 to 10 at the NGO Nossa Voz in Olinda, Brazil.",
                         ],
                     },
                     {
@@ -213,6 +227,7 @@ export const CURRICULO: Translated<Curriculo> = {
                             "Automated status updates so end users know which stage their request is at.",
                         ],
                         stacks: "ServiceNow, JavaScript",
+                        behance: BEHANCE_CONTROLDESK,
                     },
                     {
                         titulo: "LÍS",
@@ -222,6 +237,7 @@ export const CURRICULO: Translated<Curriculo> = {
                             "Designed a women's health app with detailed menstrual cycle calendars and a partner mode for friends, relatives and partners.",
                         ],
                         stacks: "Figma, Design Thinking",
+                        behance: BEHANCE_LIS,
                     },
                 ],
             },
@@ -242,7 +258,16 @@ export const CURRICULO: Translated<Curriculo> = {
                     },
                 ],
             },
+            {
+                titulo: "Awards",
+                lista: [
+                    { nome: "Outstanding Student", valores: "Porto Digital Technology Residency, second half of 2025" },
+                    { nome: "4th Place, EDX SkillUp", valores: "ControlDesk, second half of 2025" },
+                    { nome: "7th Place, Kickoff Demoday", valores: "LÍS, first half of 2025" },
+                ],
+            },
             { titulo: "Technical Skills", lista: tecnologias("en") },
+            { titulo: "Languages", texto: "Portuguese (Native), English (Basic to Intermediate)" },
         ],
     },
 };

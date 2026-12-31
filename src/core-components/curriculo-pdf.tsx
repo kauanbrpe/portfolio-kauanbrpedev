@@ -20,14 +20,14 @@ const ACCENT = "#0a7866";
 const MUTED = "#4d5956";
 
 const s = StyleSheet.create({
-    page: { paddingVertical: 26, paddingHorizontal: 40, fontFamily: "Montserrat", fontSize: 8.1, lineHeight: 1.34, color: "#121716" },
+    page: { paddingVertical: 22, paddingHorizontal: 40, fontFamily: "Montserrat", fontSize: 8, lineHeight: 1.28, color: "#121716" },
     nome: { fontSize: 21, fontWeight: 700, lineHeight: 1.2 },
     cargo: { fontSize: 12, fontWeight: 700, color: ACCENT, marginBottom: 6 },
-    contatos: { flexDirection: "row", flexWrap: "wrap", columnGap: 9, rowGap: 2 },
+    contatos: { flexDirection: "row", flexWrap: "wrap", columnGap: 8, rowGap: 2 },
     link: { color: ACCENT, textDecoration: "none" },
-    secao: { marginTop: 7 },
+    secao: { marginTop: 5.5 },
     titulo: { fontSize: 10.5, fontWeight: 700, color: ACCENT, textTransform: "uppercase", borderBottom: "1 solid #d3dcd9", paddingBottom: 1, marginBottom: 4 },
-    item: { marginBottom: 5 },
+    item: { marginBottom: 3.5 },
     itemTitulo: { fontSize: 9.3, flex: 1 },
     linha: { flexDirection: "row", justifyContent: "space-between", gap: 12 },
     topico: { flexDirection: "row", marginTop: 1 },
@@ -81,7 +81,12 @@ export default function CurriculoPdf({ language }: { language: Language }) {
                                             <Text style={s.topicoTexto}>{topico}</Text>
                                         </View>
                                     ))}
-                                    {item.stacks && <Text style={[s.apoio, s.italico]}>Stacks: {item.stacks}.</Text>}
+                                    {item.stacks && (
+                                        <Text style={[s.apoio, s.italico]}>
+                                            Stacks: {item.stacks}.
+                                            {item.behance && <Link src={item.behance} style={s.link}>{language === "pt" ? "  Ver projeto no Behance" : "  View project on Behance"}</Link>}
+                                        </Text>
+                                    )}
                                 </View>
                             );
                         })}
