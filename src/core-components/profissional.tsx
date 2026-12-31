@@ -1,4 +1,7 @@
 import { CiLocationOn } from "react-icons/ci";
+import { FaAngular, FaBootstrap } from "react-icons/fa";
+import { IoLogoJavascript } from "react-icons/io5";
+import ServiceNow from "../assets/icons/ServiceNow_idGUxIPT8-_0.svg?react";
 import AutomationFlow from "../components/automation-flow";
 import Section from "../components/section";
 import Tag from "../components/tag";
@@ -21,7 +24,12 @@ const CARGOS = [
     },
 ];
 
-const TECNOLOGIAS = ["JavaScript", "AngularJS", "Bootstrap", "ServiceNow"];
+const TECNOLOGIAS = [
+    { nome: "JavaScript", icone: IoLogoJavascript },
+    { nome: "AngularJS", icone: FaAngular },
+    { nome: "Bootstrap", icone: FaBootstrap },
+    { nome: "ServiceNow", icone: ServiceNow },
+];
 
 export default function Profissional() {
     return (
@@ -34,10 +42,6 @@ export default function Profissional() {
                             <CiLocationOn aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
                             Recife, Pernambuco
                         </p>
-                        <Text as="h4" variant="body-sm-bold" className="mb-3 mt-7">Tecnologias</Text>
-                        <ul className="flex flex-wrap gap-2.5">
-                            {TECNOLOGIAS.map((nome) => <Tag key={nome}>{nome}</Tag>)}
-                        </ul>
                     </div>
 
                     <ol>
@@ -56,6 +60,14 @@ export default function Profissional() {
                             </li>
                         ))}
                     </ol>
+                </div>
+
+                <div className="flex flex-col gap-3 border-t border-line p-5 sm:px-8 md:flex-row md:items-center md:gap-6">
+                    <Text as="h4" variant="body-sm-bold">Tecnologias</Text>
+                    {/* Uma linha só; no celular, dois por linha */}
+                    <ul className="grid grid-cols-2 gap-2.5 md:flex">
+                        {TECNOLOGIAS.map(({ nome, icone }) => <Tag key={nome} icon={icone}>{nome}</Tag>)}
+                    </ul>
                 </div>
 
                 <div className="border-t border-line px-2 py-7 sm:px-8">
