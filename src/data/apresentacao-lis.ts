@@ -24,6 +24,13 @@ const FOTOS = {
     squad: { src: squad, largura: 1600, altura: 753 },
 };
 
+/** De onde vem cada dado do slide "Problema". */
+const FONTES = {
+    consulta: { nome: "Febrasgo/Datafolha, 2019", url: "https://medicinasa.com.br/estudo-da-febrasgo/" },
+    desconforto: { nome: "Ipec/Gino-Canesten", url: "https://www.ginocanesten.com.br/ppksemtabu/estatisticas-sobre-saude-intima-feminina" },
+    fertil: { nome: "Trocando Fraldas, 2021", url: "https://jornaldecampinas.com.br/55-das-brasileiras-nao-sabem-identificar-seu-periodo-fertil-aponta-estudo/" },
+};
+
 /** Recursos na ordem do slide; a coluna LÍS vem primeiro. */
 const comparativo = (recursos: string[]) => {
     const tem = [
@@ -65,9 +72,9 @@ export const LIS: Apresentacao = {
                 {
                     titulo: "Problema",
                     blocos: [
-                        { titulo: "4 milhões", texto: "de brasileiras com 16 anos ou mais nunca foram ao ginecologista." },
-                        { titulo: "45%", texto: "das brasileiras têm vergonha de falar sobre saúde íntima." },
-                        { titulo: "55%", texto: "das brasileiras não sabem identificar o seu período fértil." },
+                        { titulo: "4 milhões", texto: "de brasileiras com 16 anos ou mais nunca foram ao ginecologista.", fonte: FONTES.consulta },
+                        { titulo: "45%", texto: "das brasileiras sentem desconforto ao falar sobre saúde íntima.", fonte: FONTES.desconforto },
+                        { titulo: "55%", texto: "das brasileiras não sabem identificar o seu período fértil.", fonte: FONTES.fertil },
                     ],
                 },
                 {
@@ -155,9 +162,9 @@ export const LIS: Apresentacao = {
                 {
                     titulo: "Problem",
                     blocos: [
-                        { titulo: "4 million", texto: "Brazilian women aged 16 or older have never been to a gynecologist." },
-                        { titulo: "45%", texto: "of Brazilian women are embarrassed to talk about intimate health." },
-                        { titulo: "55%", texto: "of Brazilian women cannot identify their fertile window." },
+                        { titulo: "4 million", texto: "Brazilian women aged 16 or older have never been to a gynecologist.", fonte: FONTES.consulta },
+                        { titulo: "45%", texto: "of Brazilian women feel uncomfortable talking about intimate health.", fonte: FONTES.desconforto },
+                        { titulo: "55%", texto: "of Brazilian women cannot identify their fertile window.", fonte: FONTES.fertil },
                     ],
                 },
                 {
@@ -245,9 +252,9 @@ export const LIS: Apresentacao = {
                 {
                     titulo: "Problema",
                     blocos: [
-                        { titulo: "4 millones", texto: "de brasileñas de 16 años o más nunca han ido al ginecólogo." },
-                        { titulo: "45 %", texto: "de las brasileñas tienen vergüenza de hablar sobre salud íntima." },
-                        { titulo: "55 %", texto: "de las brasileñas no saben identificar su período fértil." },
+                        { titulo: "4 millones", texto: "de brasileñas de 16 años o más nunca han ido al ginecólogo.", fonte: FONTES.consulta },
+                        { titulo: "45 %", texto: "de las brasileñas sienten incomodidad al hablar sobre salud íntima.", fonte: FONTES.desconforto },
+                        { titulo: "55 %", texto: "de las brasileñas no saben identificar su período fértil.", fonte: FONTES.fertil },
                     ],
                 },
                 {

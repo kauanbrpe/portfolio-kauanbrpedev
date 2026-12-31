@@ -51,7 +51,7 @@ export const CONTROLDESK: Apresentacao = {
                 },
                 {
                     titulo: "Solução",
-                    blocos: [{ titulo: "Reduzir o tempo de espera do equipamento" }, { titulo: "Fluxo automático para a aprovação das solicitações" }, { titulo: "Melhorar a proatividade no trabalho" }, { titulo: "Dashboards em tempo real para acompanhamento" }],
+                    blocos: [{ titulo: "Reduzir o tempo de espera do equipamento" }, { titulo: "Fluxo automático para a aprovação das solicitações" }, { titulo: "Melhorar a proatividade no trabalho" }],
                 },
                 {
                     titulo: "Jornada do usuário",
@@ -70,7 +70,7 @@ export const CONTROLDESK: Apresentacao = {
                 },
                 {
                     titulo: "Entregas para o cliente",
-                    passos: ["Sistema automatizado com fluxo de aprovação digital", "Integração com sistemas internos", "Painel gerencial com indicadores e relatórios", "Histórico rastreável de solicitações", "Formulário padronizado para solicitação de equipamentos", "Notificações automáticas por e-mail ou sistema", "Controle de acesso por perfil de usuário", "Treinamento e material de apoio para usuários"],
+                    passos: ["Sistema automatizado com fluxo de aprovação digital", "Integração com sistemas internos", "Histórico rastreável de solicitações", "Formulário padronizado para solicitação de equipamentos", "Notificações automáticas por e-mail ou sistema", "Controle de acesso por perfil de usuário", "Treinamento e material de apoio para usuários"],
                 },
                 {
                     titulo: "Riscos e consequências",
@@ -120,7 +120,7 @@ export const CONTROLDESK: Apresentacao = {
                 },
                 {
                     titulo: "Implementações futuras",
-                    passos: ["Dashboard com indicadores de desempenho e tempo médio de atendimento", "Auditoria automatizada com trilha de aprovação e movimentação dos equipamentos", "Canal de autoatendimento com chatbot para dúvidas e acompanhamento"],
+                    passos: ["Auditoria automatizada com trilha de aprovação e movimentação dos equipamentos", "Canal de autoatendimento com chatbot para dúvidas e acompanhamento"],
                 },
             ],
             fim: { titulo: "Agradecemos!", texto: "Do pedido à conclusão, tudo em um só lugar." },
@@ -156,7 +156,7 @@ export const CONTROLDESK: Apresentacao = {
                 },
                 {
                     titulo: "Solution",
-                    blocos: [{ titulo: "Reduce the waiting time for equipment" }, { titulo: "Automated flow for request approvals" }, { titulo: "Improve proactivity at work" }, { titulo: "Real-time dashboards for tracking" }],
+                    blocos: [{ titulo: "Reduce the waiting time for equipment" }, { titulo: "Automated flow for request approvals" }, { titulo: "Improve proactivity at work" }],
                 },
                 {
                     titulo: "User journey",
@@ -175,7 +175,7 @@ export const CONTROLDESK: Apresentacao = {
                 },
                 {
                     titulo: "Client deliverables",
-                    passos: ["Automated system with a digital approval flow", "Integration with internal systems", "Management dashboard with metrics and reports", "Traceable request history", "Standardized equipment request form", "Automatic notifications by email or in the system", "Access control by user profile", "Training and support materials for users"],
+                    passos: ["Automated system with a digital approval flow", "Integration with internal systems", "Traceable request history", "Standardized equipment request form", "Automatic notifications by email or in the system", "Access control by user profile", "Training and support materials for users"],
                 },
                 {
                     titulo: "Risks and consequences",
@@ -225,7 +225,7 @@ export const CONTROLDESK: Apresentacao = {
                 },
                 {
                     titulo: "Future improvements",
-                    passos: ["Dashboard with performance metrics and average service time", "Automated auditing with an approval trail and equipment movements", "Self-service channel with a chatbot for questions and tracking"],
+                    passos: ["Automated auditing with an approval trail and equipment movements", "Self-service channel with a chatbot for questions and tracking"],
                 },
             ],
             fim: { titulo: "Thank you!", texto: "From request to completion, all in one place." },
@@ -261,7 +261,7 @@ export const CONTROLDESK: Apresentacao = {
                 },
                 {
                     titulo: "Solución",
-                    blocos: [{ titulo: "Reducir el tiempo de espera del equipo" }, { titulo: "Flujo automático para la aprobación de las solicitudes" }, { titulo: "Mejorar la proactividad en el trabajo" }, { titulo: "Dashboards en tiempo real para el seguimiento" }],
+                    blocos: [{ titulo: "Reducir el tiempo de espera del equipo" }, { titulo: "Flujo automático para la aprobación de las solicitudes" }, { titulo: "Mejorar la proactividad en el trabajo" }],
                 },
                 {
                     titulo: "Recorrido del usuario",
@@ -280,7 +280,7 @@ export const CONTROLDESK: Apresentacao = {
                 },
                 {
                     titulo: "Entregas para el cliente",
-                    passos: ["Sistema automatizado con flujo de aprobación digital", "Integración con sistemas internos", "Panel de gestión con indicadores e informes", "Historial trazable de solicitudes", "Formulario estandarizado para solicitar equipos", "Notificaciones automáticas por correo o en el sistema", "Control de acceso por perfil de usuario", "Capacitación y material de apoyo para usuarios"],
+                    passos: ["Sistema automatizado con flujo de aprobación digital", "Integración con sistemas internos", "Historial trazable de solicitudes", "Formulario estandarizado para solicitar equipos", "Notificaciones automáticas por correo o en el sistema", "Control de acceso por perfil de usuario", "Capacitación y material de apoyo para usuarios"],
                 },
                 {
                     titulo: "Riesgos y consecuencias",
@@ -330,7 +330,7 @@ export const CONTROLDESK: Apresentacao = {
                 },
                 {
                     titulo: "Implementaciones futuras",
-                    passos: ["Dashboard con indicadores de desempeño y tiempo medio de atención", "Auditoría automatizada con registro de aprobaciones y movimientos de los equipos", "Canal de autoservicio con chatbot para dudas y seguimiento"],
+                    passos: ["Auditoría automatizada con registro de aprobaciones y movimientos de los equipos", "Canal de autoservicio con chatbot para dudas y seguimiento"],
                 },
             ],
             fim: { titulo: "¡Gracias!", texto: "Del pedido a la conclusión, todo en un solo lugar." },

@@ -5,9 +5,9 @@ import { useLanguage } from "../hooks/use-language";
 import { useTituloPagina } from "../hooks/use-titulo-pagina";
 
 const TEXTOS = {
-    pt: { voltar: "Voltar aos projetos", creditos: "Créditos", sim: "Sim", nao: "Não" },
-    en: { voltar: "Back to projects", creditos: "Credits", sim: "Yes", nao: "No" },
-    es: { voltar: "Volver a los proyectos", creditos: "Créditos", sim: "Sí", nao: "No" },
+    pt: { voltar: "Voltar aos projetos", creditos: "Créditos", fonte: "Fonte", sim: "Sim", nao: "Não" },
+    en: { voltar: "Back to projects", creditos: "Credits", fonte: "Source", sim: "Yes", nao: "No" },
+    es: { voltar: "Volver a los proyectos", creditos: "Créditos", fonte: "Fuente", sim: "Sí", nao: "No" },
 };
 
 type Textos = (typeof TEXTOS)["pt"];
@@ -122,6 +122,11 @@ function Conteudo({ slide: { titulo, frase, imagem, texto, itens, passos, grafic
                                 <h3 className={`font-bold not-last:mb-2 ${/^\d/.test(bloco.titulo) ? "text-3xl" : "text-lg"}`}>{bloco.titulo}</h3>
                                 {bloco.texto && <p className="font-medium">{bloco.texto}</p>}
                                 {bloco.itens && <ul className={`list-disc space-y-2 pl-5 ${bloco.texto ? "mt-3" : ""}`}>{bloco.itens.map((item) => <li key={item}>{item}</li>)}</ul>}
+                                {bloco.fonte && (
+                                    <p className="mt-3 text-sm">
+                                        {t.fonte}: <a href={bloco.fonte.url} target="_blank" rel="noopener noreferrer" className="inline-block py-1 underline underline-offset-4 hover:no-underline">{bloco.fonte.nome}</a>
+                                    </p>
+                                )}
                             </div>
                         ))}
                     </div>

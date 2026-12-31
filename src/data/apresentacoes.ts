@@ -36,7 +36,7 @@ export interface Slide {
     imagem?: Imagem;
     texto?: string[];
     /** Vários cartões lado a lado, cada um com o seu título. */
-    blocos?: { titulo: string; texto?: string; itens?: string[]; foto?: string }[];
+    blocos?: { titulo: string; texto?: string; itens?: string[]; foto?: string; fonte?: { nome: string; url: string } }[];
     /** Lista com um nome em destaque, logo abaixo do texto. */
     itens?: { nome: string; texto: string }[];
     /** Cartões numerados, na ordem. */
