@@ -3,6 +3,7 @@ import { useEffect } from "react";
 /**
  * Leva até o #trecho do endereço ao abrir a página. O navegador procura o trecho
  * antes de o React montar a página; ao voltar de um projeto, é preciso ir até ele.
+ * Depois de chegar, o #trecho sai do endereço.
  */
 export function useTrecho() {
     useEffect(() => {
@@ -18,6 +19,7 @@ export function useTrecho() {
         document.fonts.ready.then(() => requestAnimationFrame(() => {
             if (!controle.signal.aborted) secao.scrollIntoView({ behavior: "instant" });
             parar();
+            if (location.hash === `#${secao.id}`) history.replaceState(history.state, "", location.pathname + location.search);
         }));
         return parar;
     }, []);

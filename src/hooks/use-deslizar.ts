@@ -3,7 +3,7 @@ import { useEffect } from "react";
 /** Sai devagar, ganha velocidade e freia antes de chegar. */
 const suavizar = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
-/** Faz os links para seções da página (#contato, #inicio...) deslizarem até elas. */
+/** Faz os links para seções da página (#contato, #inicio...) deslizarem até elas, sem o #trecho aparecer no endereço. */
 export function useDeslizar() {
     useEffect(() => {
         let quadro = 0;
@@ -35,18 +35,16 @@ export function useDeslizar() {
         function onClick(event: MouseEvent) {
             const link = (event.target as Element).closest('a[href^="#"]');
             if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            // Quem desativa animações no sistema continua indo direto
-            if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-            const hash = link.getAttribute("href")!;
-            const alvo = document.getElementById(hash.slice(1));
+            const alvo = document.getElementById(link.getAttribute("href")!.slice(1));
             if (!alvo) return;
 
             event.preventDefault();
-            if (location.hash !== hash) history.pushState(null, "", hash);
             // Como em um link comum, o Tab continua a partir da seção
             alvo.tabIndex = -1;
             alvo.focus({ preventScroll: true });
-            deslizar(alvo);
+            // Quem desativa animações no sistema vai direto
+            if (matchMedia("(prefers-reduced-motion: reduce)").matches) alvo.scrollIntoView({ behavior: "instant" });
+            else deslizar(alvo);
         }
 
         // Se a pessoa rolar no meio do caminho, ela assume o controle
