@@ -19,7 +19,7 @@ export default function Hero() {
             {/* Clareia ou escurece a chuva atrás do texto */}
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-page/65 md:bg-transparent md:bg-linear-to-r md:from-page/85 md:from-40% md:to-page/0 md:to-70%" />
 
-            <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 md:min-h-[calc(100svh-4rem)] md:grid-cols-[1fr_auto] md:gap-12 md:py-16">
+            <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 md:min-h-[calc(100svh-4rem)] md:grid-cols-[1fr_auto] md:gap-12 md:py-16">
                 <div className="text-center md:text-left">
                     {/* Altura fixa: digitar não move o resto da página */}
                     <h1 className="flex h-16 items-center justify-center font-bold tracking-tight md:h-24 md:justify-start">

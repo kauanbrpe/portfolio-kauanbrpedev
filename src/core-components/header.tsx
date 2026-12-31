@@ -53,7 +53,7 @@ export default function Header() {
 
     return (
         <header className="sticky top-0 z-50 border-b border-line bg-page/90 backdrop-blur-md">
-            <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-5 sm:px-8">
+            <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-5 sm:px-8">
                 <a href="#inicio" className="mr-auto flex items-center gap-2" onClick={() => setOpen(false)}>
                     <img src={logoImg} alt="" className="logo h-11 w-11" />
                     <Text variant="body-md">Kauan Lima</Text>
