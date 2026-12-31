@@ -51,6 +51,7 @@ const LINKEDIN = { nome: "LinkedIn", texto: "/in/kauanbrpe", href: "https://www.
 const GITHUB = { nome: "GitHub", texto: "/kauanbrpe", href: "https://github.com/kauanbrpe" };
 const BEHANCE_LIS = "https://www.behance.net/gallery/228664279/LIS-Kickoff-20251-UNIT-Pernambuco-Porto-Digital";
 const BEHANCE_CONTROLDESK = "https://www.behance.net/gallery/241011133/ControlDesk-RiseUp-20252-EDX-UNIT-PE-PD";
+const STACKS_ROMEUCONNECT = "Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Prisma, MongoDB, Mongoose, JWT, Zod, Vercel AI SDK";
 const TELEFONE = "tel:+5581984313288";
 
 export const CURRICULO: Translated<Curriculo> = {
@@ -88,7 +89,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         local: "Extreme Digital Experience",
                         periodo: "Fev de 2026 - Dez de 2026",
                         descricao:
-                            "Atuei no desenvolvimento e suporte na plataforma ServiceNow, configurando Business Rules, Client Scripts e Flow Designer. Auxiliei na automação de processos de ITSM, na criação de itens de catálogo e na sustentação de fluxos, garantindo soluções ágeis e alinhadas às melhores práticas. Resolvi dezenas de incidentes e itens de requisição no time de sustentação.",
+                            "Atuei no desenvolvimento e suporte na plataforma ServiceNow, configurando Business Rules, Client Scripts e Flow Designer. Auxiliei na automação de processos de ITSM, na criação de itens de catálogo e na sustentação de fluxos, garantindo soluções ágeis e alinhadas às melhores práticas. Resolvi mais de 50 incidentes, além de itens de requisição, no time de sustentação.",
                         stacks: "ServiceNow, JavaScript, AngularJS, Bootstrap",
                     },
                 ],
@@ -129,6 +130,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         periodo: "Ago de 2026 - Dez de 2026",
                         descricao:
                             "Sistema de gestão das Obras Sociais Padre Romeu da Fonte, ONG sem fins lucrativos do Recife. Fui o responsável pela estrutura do projeto, pela escolha das tecnologias e pela programação do back-end, além de fazer a ponte entre a equipe e a organização.",
+                        stacks: STACKS_ROMEUCONNECT,
                     },
                 ],
             },
@@ -190,7 +192,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         periodo: "Feb 2026 – Dec 2026",
                         topicos: [
                             "Developed and supported applications on the ServiceNow platform, configuring Business Rules, Client Scripts and Flow Designer.",
-                            "Resolved dozens of incidents and requested items as part of the support team.",
+                            "Resolved more than 50 incidents, in addition to requested items, as part of the support team.",
                             "Helped automate ITSM processes and create service catalog items.",
                             "Supported and maintained existing flows in line with platform best practices.",
                         ],
@@ -209,6 +211,7 @@ export const CURRICULO: Translated<Curriculo> = {
                             "Designed the project structure, selected the tech stack and developed the back end of a management system for Obras Sociais Padre Romeu da Fonte, a nonprofit in Recife.",
                             "Served as the liaison between the project team and the organization.",
                         ],
+                        stacks: STACKS_ROMEUCONNECT,
                     },
                     {
                         titulo: "Tech Voz",

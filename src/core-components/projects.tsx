@@ -44,6 +44,7 @@ const TEXTOS = {
             result: "Experiência Extensionista I - Centro Universitário Tiradentes de Pernambuco",
             paragraphs: [
                 "O Tech Voz consiste no ensino de lógica de programação para crianças de 8 a 10 anos, residentes no bairro de Sítio Novo, em Olinda, e atendidas pela ONG Nossa Voz, situada no mesmo bairro.",
+                "Fiquei responsável pela documentação e pelos arquivos do projeto, colocando no papel tudo o que foi feito nos dias em que fomos à ONG.",
                 "A lógica é a base de qualquer programa: organizar as ideias, dividir um problema em partes menores e definir, passo a passo, como chegar à solução. Aprendida ainda na infância, ela estimula o raciocínio, a criatividade e a autonomia, habilidades que servem para a escola e para a vida, dentro e fora da tecnologia.",
                 "Ao levar esse ensino às crianças da comunidade, o projeto une a universidade ao trabalho social da ONG, aproxima os pequenos da computação desde cedo e usa a tecnologia como ferramenta de inclusão.",
             ],
@@ -54,7 +55,8 @@ const TEXTOS = {
             result: "Experiência Extensionista II - Centro Universitário Tiradentes de Pernambuco",
             paragraphs: [
                 "O projeto consiste no desenvolvimento do Sistema das Obras Sociais Padre Romeu da Fonte, uma ONG sem fins lucrativos localizada no bairro da Torre, Zona Oeste do Recife.",
-                "Ele foi desenvolvido para modernizar e fortalecer o impacto social da instituição que orgulhosamente carrega o nome do Padre Romeu da Fonte. Reconhecido por sua profunda dedicação às causas sociais e pelo olhar atento aos mais vulneráveis, Padre Romeu deixou um legado eterno de solidariedade, fé e transformação comunitária.",
+                "Fui o responsável por toda a estrutura do projeto, pela escolha das tecnologias e pela programação do back-end, além de fazer a ponte entre os integrantes do projeto e a organização. O sistema usa Next.js, React, TypeScript e Tailwind CSS, com PostgreSQL e MongoDB como bancos de dados.",
+                "O sistema foi desenvolvido para modernizar e fortalecer o impacto social da instituição que orgulhosamente carrega o nome do Padre Romeu da Fonte. Reconhecido por sua profunda dedicação às causas sociais e pelo olhar atento aos mais vulneráveis, Padre Romeu deixou um legado eterno de solidariedade, fé e transformação comunitária.",
                 "Este sistema nasce com o propósito de honrar essa memória, utilizando a tecnologia como ferramenta para otimizar os processos da ONG, ampliar o alcance de suas ações e garantir que o amor ao próximo, que sempre guiou a vida do Padre Romeu, continue gerando frutos e transformando realidades.",
             ],
         },
@@ -92,6 +94,7 @@ const TEXTOS = {
             result: "Community Outreach Project I - Centro Universitário Tiradentes de Pernambuco",
             paragraphs: [
                 "Tech Voz teaches programming logic to children aged 8 to 10 who live in the Sítio Novo neighborhood, in Olinda, and are supported by the NGO Nossa Voz, located in the same neighborhood.",
+                "I was responsible for the project's documentation and files, recording everything that was done on the days we visited the NGO.",
                 "Logic is the foundation of any program: organizing ideas, breaking a problem into smaller parts and defining, step by step, how to reach the solution. Learned in childhood, it encourages reasoning, creativity and independence, skills that are useful at school and in life, inside and outside technology.",
                 "By bringing these lessons to the children of the community, the project connects the university with the NGO's social work, introduces the kids to computing early on and uses technology as a tool for inclusion.",
             ],
@@ -102,7 +105,8 @@ const TEXTOS = {
             result: "Community Outreach Project II - Centro Universitário Tiradentes de Pernambuco",
             paragraphs: [
                 "The project is the development of a system for Obras Sociais Padre Romeu da Fonte, a nonprofit organization located in the Torre neighborhood, in the West Zone of Recife.",
-                "It was developed to modernize and strengthen the social impact of the institution that proudly bears the name of Father Romeu da Fonte. Known for his deep dedication to social causes and his care for the most vulnerable, Father Romeu left a lasting legacy of solidarity, faith and community transformation.",
+                "I was responsible for the entire project structure, the choice of tech stack and the back-end development, and I also served as the liaison between the project team and the organization. The system uses Next.js, React, TypeScript and Tailwind CSS, with PostgreSQL and MongoDB as databases.",
+                "The system was developed to modernize and strengthen the social impact of the institution that proudly bears the name of Father Romeu da Fonte. Known for his deep dedication to social causes and his care for the most vulnerable, Father Romeu left a lasting legacy of solidarity, faith and community transformation.",
                 "This system was created to honor that memory, using technology to streamline the NGO's processes, extend the reach of its work and ensure that the love for others that always guided Father Romeu's life keeps bearing fruit and transforming lives.",
             ],
         },
