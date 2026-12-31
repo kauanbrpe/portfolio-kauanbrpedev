@@ -133,6 +133,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         descricao:
                             "Sistema de gestão das Obras Sociais Padre Romeu da Fonte, ONG sem fins lucrativos do Recife. Fui o responsável pela estrutura do projeto, pela escolha das tecnologias e pela programação do back-end, além de fazer a ponte entre a equipe e a organização. Também desenvolvi um chatbot com IA que apresenta as ações e os serviços da ONG aos assistidos.",
                         stacks: STACKS_ROMEUCONNECT,
+                        pagina: "/projetos/romeuconnect",
                     },
                 ],
             },
@@ -215,6 +216,7 @@ export const CURRICULO: Translated<Curriculo> = {
                             "Served as the liaison between the project team and the organization.",
                         ],
                         stacks: STACKS_ROMEUCONNECT,
+                        pagina: "/projetos/romeuconnect",
                     },
                     {
                         titulo: "Tech Voz",
@@ -337,6 +339,7 @@ export const CURRICULO: Translated<Curriculo> = {
                             "Fui el enlace entre el equipo del proyecto y la organización.",
                         ],
                         stacks: STACKS_ROMEUCONNECT,
+                        pagina: "/projetos/romeuconnect",
                     },
                     {
                         titulo: "Tech Voz",
