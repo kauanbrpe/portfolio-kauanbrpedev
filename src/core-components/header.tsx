@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { FaMoon, FaSun } from "react-icons/fa";
 import Text from "../components/text";
+import ThemeToggle from "../components/theme-toggle";
 import logoImg from "../assets/images/LOGOS - Projeto Santa Luzia (1)-depositphotos-bgremover.png";
-import { useTheme } from "../hooks/use-theme";
 
 const LINKS = [
     { id: "sobremim", label: "Sobre mim" },
@@ -39,7 +38,6 @@ function useActiveSection() {
 
 export default function Header() {
     const [open, setOpen] = useState(false);
-    const { theme, toggleTheme } = useTheme();
     const active = useActiveSection();
 
     useEffect(() => {
@@ -74,14 +72,7 @@ export default function Header() {
                     ))}
                 </nav>
 
-                <button
-                    type="button"
-                    onClick={toggleTheme}
-                    aria-label={theme === "dark" ? "Usar modo claro" : "Usar modo escuro"}
-                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg transition-colors hover:text-accent"
-                >
-                    {theme === "dark" ? <FaSun className="h-5 w-5" /> : <FaMoon className="h-5 w-5" />}
-                </button>
+                <ThemeToggle />
 
                 <button
                     type="button"

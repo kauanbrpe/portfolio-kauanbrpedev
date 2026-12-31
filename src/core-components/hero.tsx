@@ -1,12 +1,10 @@
-import { CiShare1 } from "react-icons/ci";
+import { CiFileOn } from "react-icons/ci";
 import imgKauan from "../assets/images/1768418275548.jpg";
 import BinaryRain from "../components/binary-rain";
 import Button from "../components/button";
 import Text from "../components/text";
 import { useTypewriter } from "../hooks/use-typewriter";
 import { calcularIdade } from "../utils/calcular-idade";
-
-const CV_URL = "https://docs.google.com/document/d/1KNPrDSo3YscS7MV94Gu_6UiMQ4OrPv24_vGh_9Sm6cw/edit?usp=sharing";
 
 const NOME = "Kauan Lima";
 
@@ -41,7 +39,7 @@ export default function Hero() {
 
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
                         <Button href="#contato">Entre em contato</Button>
-                        <Button href={CV_URL} variant="secondary" icon={CiShare1}>Ver meu CV</Button>
+                        <Button href="/curriculo/" variant="secondary" icon={CiFileOn}>Ver meu CV</Button>
                     </div>
 
                     <Text as="p" variant="body-sm-italic" className="mx-auto mt-8 max-w-md text-muted md:mx-0">
