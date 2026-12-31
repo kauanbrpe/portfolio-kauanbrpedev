@@ -35,13 +35,18 @@ export default function Profissional() {
     return (
         <Section id="experiencia" title="Experiência Profissional">
             <article className="reveal overflow-hidden rounded-2xl border border-line bg-surface">
-                <div className="grid gap-10 p-5 sm:p-8 md:grid-cols-[1fr_1.7fr] md:gap-12">
-                    <div>
+                <div className="grid gap-10 p-5 sm:p-8 md:grid-cols-2 md:gap-12">
+                    <div className="md:self-center">
                         <Text as="h3" variant="body-bold-title-pages">Extreme Digital Experience</Text>
                         <p className="mt-4 flex items-center gap-3 text-muted">
                             <CiLocationOn aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
                             Recife, Pernambuco
                         </p>
+                        <Text as="h4" variant="body-sm-bold" className="mb-3 mt-8">Tecnologias</Text>
+                        {/* Uma linha em telas largas; dois por linha nas demais */}
+                        <ul className="grid grid-cols-2 gap-2 sm:max-w-sm xl:flex xl:max-w-none xl:[&>li]:gap-2 xl:[&>li]:px-2.5">
+                            {TECNOLOGIAS.map(({ nome, icone }) => <Tag key={nome} icon={icone}>{nome}</Tag>)}
+                        </ul>
                     </div>
 
                     <ol>
@@ -60,14 +65,6 @@ export default function Profissional() {
                             </li>
                         ))}
                     </ol>
-                </div>
-
-                <div className="flex flex-col gap-3 border-t border-line p-5 sm:px-8 md:flex-row md:items-center md:gap-6">
-                    <Text as="h4" variant="body-sm-bold">Tecnologias</Text>
-                    {/* Uma linha só; no celular, dois por linha */}
-                    <ul className="grid grid-cols-2 gap-2.5 md:flex">
-                        {TECNOLOGIAS.map(({ nome, icone }) => <Tag key={nome} icon={icone}>{nome}</Tag>)}
-                    </ul>
                 </div>
 
                 <div className="border-t border-line px-2 py-7 sm:px-8">
