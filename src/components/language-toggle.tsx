@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import bandeiraBrasil from "../assets/icons/bandeira-brasil.svg";
-import bandeiraEspanha from "../assets/icons/bandeira-espanha.svg";
 import bandeiraEua from "../assets/icons/bandeira-eua.svg";
+import bandeiraMexico from "../assets/icons/bandeira-mexico.svg";
 import { useLanguage, type Language } from "../hooks/use-language";
 
 const IDIOMAS: { id: Language; nome: string; lang: string; bandeira: string }[] = [
     { id: "pt", nome: "Português", lang: "pt-BR", bandeira: bandeiraBrasil },
     { id: "en", nome: "English", lang: "en", bandeira: bandeiraEua },
-    { id: "es", nome: "Español", lang: "es", bandeira: bandeiraEspanha },
+    { id: "es", nome: "Español", lang: "es-MX", bandeira: bandeiraMexico },
 ];
 
 const ROTULOS = { pt: "Mudar idioma", en: "Change language", es: "Cambiar idioma" };

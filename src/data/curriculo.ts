@@ -5,8 +5,8 @@ import { STACK_CATEGORIES } from "./stacks";
  * Conteúdo do currículo. A janela do currículo e o PDF são montados a partir daqui:
  * basta alterar este arquivo para atualizar os dois. O inglês segue o modelo
  * americano: resumo, tópicos com verbos de ação, datas à direita e papel carta.
- * O espanhol segue o modelo do México: perfil, experiência, formação, habilidades
- * e idiomas, sem foto, idade ou estado civil, também em papel carta.
+ * O espanhol segue o modelo do México: perfil, habilidades, experiência, formação,
+ * projetos, reconhecimentos e idiomas, sem foto, idade ou estado civil, em papel carta.
  */
 interface Item {
     titulo: string;
@@ -301,6 +301,10 @@ export const CURRICULO: Translated<Curriculo> = {
                 texto: "Desarrollador ServiceNow con experiencia práctica en proyectos de Supplier Lifecycle Operations (SLO), Customer Service Management (CSM) e IT Service Management (ITSM), trabajando con Business Rules, Client Scripts y Flow Designer. Cuento con experiencia en desarrollo back-end y diseño de interfaces en proyectos académicos, con enfoque en calidad de código, trabajo en equipo y aprendizaje continuo.",
             },
             {
+                titulo: "Habilidades técnicas",
+                lista: tecnologias("es"),
+            },
+            {
                 titulo: "Experiencia laboral",
                 itens: [
                     {
@@ -325,6 +329,23 @@ export const CURRICULO: Translated<Curriculo> = {
                             "Di mantenimiento a flujos existentes conforme a las mejores prácticas de la plataforma.",
                         ],
                         stacks: "ServiceNow, JavaScript, AngularJS, Bootstrap",
+                    },
+                ],
+            },
+            {
+                titulo: "Formación académica",
+                itens: [
+                    {
+                        titulo: "Tecnólogo (similar al TSU) en Análisis y Desarrollo de Sistemas",
+                        local: "Centro Universitário Tiradentes",
+                        detalhe: "Programa Embarque Digital",
+                        periodo: "Mar 2025 – 2027 (En curso)",
+                    },
+                    {
+                        titulo: "AWS re/Start",
+                        local: "Instituto Aliança",
+                        detalhe: "Curso de extensión, Universidade Estadual do Ceará",
+                        periodo: "Ago 2025 – Dic 2025",
                     },
                 ],
             },
@@ -378,25 +399,12 @@ export const CURRICULO: Translated<Curriculo> = {
                 ],
             },
             {
-                titulo: "Formación académica",
-                itens: [
-                    {
-                        titulo: "Tecnólogo (similar al TSU) en Análisis y Desarrollo de Sistemas",
-                        local: "Centro Universitário Tiradentes",
-                        detalhe: "Programa Embarque Digital",
-                        periodo: "Mar 2025 – 2027 (En curso)",
-                    },
-                    {
-                        titulo: "AWS re/Start",
-                        local: "Instituto Aliança",
-                        detalhe: "Curso de extensión, Universidade Estadual do Ceará",
-                        periodo: "Ago 2025 – Dic 2025",
-                    },
+                titulo: "Reconocimientos",
+                lista: [
+                    { nome: "Alumno Destacado", valores: "Residencia Tecnológica de Porto Digital, segundo semestre de 2025" },
+                    { nome: "4.º lugar, SkillUp de EDX", valores: "ControlDesk, segundo semestre de 2025" },
+                    { nome: "7.º lugar, Demoday del Kickoff", valores: "LÍS, primer semestre de 2025" },
                 ],
-            },
-            {
-                titulo: "Habilidades técnicas",
-                lista: tecnologias("es"),
             },
             {
                 titulo: "Idiomas",
