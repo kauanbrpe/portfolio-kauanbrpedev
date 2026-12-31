@@ -31,9 +31,22 @@ export default function Curriculo({ ref }: { ref: RefObject<HTMLDialogElement | 
     }
 
     return (
-        <Modal ref={ref} labelledBy={tituloId}>
+        <Modal
+            ref={ref}
+            labelledBy={tituloId}
+            toolbar={
+                <>
+                    <Button onClick={baixar} icon={FaDownload} handling={estado === "gerando"} className="h-11">
+                        {estado === "gerando" ? "Gerando PDF..." : "Baixar em PDF"}
+                    </Button>
+                    <p role="status" className="text-sm font-medium">
+                        {estado === "erro" && <span className="mt-2 block">Não foi possível gerar o PDF. Verifique a conexão e tente de novo.</span>}
+                    </p>
+                </>
+            }
+        >
             <div className="p-5 leading-7 sm:p-10">
-                <h2 id={tituloId} className="pr-14 text-3xl font-bold tracking-tight md:text-4xl">{PESSOA.nome}</h2>
+                <h2 id={tituloId} className="text-3xl font-bold tracking-tight md:text-4xl">{PESSOA.nome}</h2>
                 <p className="mt-1 text-xl font-semibold text-accent">{PESSOA.cargo}</p>
                 <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
                     {CONTATOS.map(({ nome, texto, href }) => (
@@ -43,13 +56,6 @@ export default function Curriculo({ ref }: { ref: RefObject<HTMLDialogElement | 
                         </li>
                     ))}
                 </ul>
-
-                <Button onClick={baixar} icon={FaDownload} handling={estado === "gerando"} className="mt-6 w-full sm:w-auto">
-                    {estado === "gerando" ? "Gerando PDF..." : "Baixar em PDF"}
-                </Button>
-                <p role="status" className="text-sm font-medium">
-                    {estado === "erro" && "Não foi possível gerar o PDF. Verifique a conexão e tente de novo."}
-                </p>
 
                 <Secao titulo="Objetivo Profissional">
                     <p>{OBJETIVO}</p>
