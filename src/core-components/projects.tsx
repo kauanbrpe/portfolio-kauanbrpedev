@@ -20,8 +20,8 @@ interface ProjectProps {
 
 function Project({ title, subtitle, logo, logoBackground, result, url, children }: ProjectProps) {
     return (
-        <article className="reveal flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
-            <div className={`flex h-64 shrink-0 items-center justify-center p-5 ${logoBackground}`}>{logo}</div>
+        <article className="reveal flex flex-col overflow-hidden rounded-2xl border border-line bg-surface md:flex-row">
+            <div className={`flex h-64 shrink-0 items-center justify-center p-5 md:h-auto md:w-64 lg:w-80 ${logoBackground}`}>{logo}</div>
 
             <div className="flex grow flex-col p-5 sm:p-8">
                 <Text as="h3" variant="body-bold-title-pages">{title}</Text>
@@ -39,7 +39,7 @@ function Project({ title, subtitle, logo, logoBackground, result, url, children 
 export default function Projects() {
     return (
         <Section id="projeto" title="Projetos">
-            <div className="grid gap-6 lg:auto-rows-fr lg:grid-cols-2 lg:gap-8">
+            <div className="grid gap-6 lg:auto-rows-fr lg:gap-8">
                 <Project
                     title="LÍS"
                     subtitle="Saúde da Mulher"
@@ -73,20 +73,48 @@ export default function Projects() {
                     url="https://www.behance.net/gallery/241011133/ControlDesk-RiseUp-20252-EDX-UNIT-PE-PD"
                 >
                     <p>
-                        O ControlDesk é uma aplicação voltada para requisição de equipamentos de TI, feita na ServiceNow, com
-                        automações que informam ao usuário final em qual etapa está a sua solicitação. Esse projeto foi um desafio
-                        proposto pela Extreme Digital Experience, pela Residência Tecnológica do Porto Digital.
+                        O ControlDesk é uma aplicação voltada para requisição de equipamentos de TI, feita na ServiceNow. Em vez de
+                        pedidos espalhados e sem retorno, tudo fica centralizado em um só lugar, e as automações informam ao
+                        usuário final em qual etapa está a sua solicitação, do pedido à conclusão.
                     </p>
                     <p>
-                        Fui o responsável por toda a programação do projeto, desde as tabelas e Record Producers até os Flow
-                        Designers para automação da aplicação.
+                        Fui o responsável por toda a programação do projeto: as tabelas, que guardam e organizam os dados; os Record
+                        Producers, formulários por onde o usuário faz o pedido; e os fluxos no Flow Designer, que automatizam o
+                        andamento de cada solicitação.
+                    </p>
+                    <p>
+                        Esse projeto foi um desafio proposto pela Extreme Digital Experience, pela Residência Tecnológica do Porto
+                        Digital, e me permitiu aplicar a ServiceNow na prática, da modelagem dos dados à automação do processo.
+                    </p>
+                </Project>
+
+                <Project
+                    title="Tech Voz"
+                    subtitle="Lógica de programação para crianças"
+                    logo={<span aria-hidden="true" className="text-5xl font-bold tracking-tight text-[#3b2400] md:text-4xl lg:text-5xl">Tech Voz</span>}
+                    logoBackground="bg-[#ffc24b]"
+                    result="Experiência Extensionista I - Centro Universitário Tiradentes de Pernambuco"
+                >
+                    <p>
+                        O Tech Voz consiste no ensino de lógica de programação para crianças de 8 a 10 anos, residentes no bairro
+                        de Sítio Novo, em Olinda, e atendidas pela ONG Nossa Voz, situada no mesmo bairro.
+                    </p>
+                    <p>
+                        A lógica é a base de qualquer programa: organizar as ideias, dividir um problema em partes menores e
+                        definir, passo a passo, como chegar à solução. Aprendida ainda na infância, ela estimula o raciocínio, a
+                        criatividade e a autonomia, habilidades que servem para a escola e para a vida, dentro e fora da
+                        tecnologia.
+                    </p>
+                    <p>
+                        Ao levar esse ensino às crianças da comunidade, o projeto une a universidade ao trabalho social da ONG,
+                        aproxima os pequenos da computação desde cedo e usa a tecnologia como ferramenta de inclusão.
                     </p>
                 </Project>
 
                 <Project
                     title="RomeuConnect"
                     subtitle="Sistema das Obras Sociais Padre Romeu da Fonte"
-                    logo={<img src={logoObrasSociais} alt="Logo das Obras Sociais Padre Romeu da Fonte" width={880} height={980} loading="lazy" className="h-full w-auto" />}
+                    logo={<img src={logoObrasSociais} alt="Logo das Obras Sociais Padre Romeu da Fonte" width={880} height={980} loading="lazy" className="h-full w-auto md:h-auto md:w-52 lg:w-56" />}
                     logoBackground="bg-[#f5f5f5]"
                     result="Experiência Extensionista II - Centro Universitário Tiradentes de Pernambuco"
                 >
@@ -104,29 +132,6 @@ export default function Projects() {
                         Este sistema nasce com o propósito de honrar essa memória, utilizando a tecnologia como ferramenta para
                         otimizar os processos da ONG, ampliar o alcance de suas ações e garantir que o amor ao próximo, que sempre
                         guiou a vida do Padre Romeu, continue gerando frutos e transformando realidades.
-                    </p>
-                </Project>
-
-                <Project
-                    title="Tech Voz"
-                    subtitle="Lógica de programação para crianças"
-                    logo={<span aria-hidden="true" className="text-5xl font-bold tracking-tight text-[#3b2400] sm:text-6xl">Tech Voz</span>}
-                    logoBackground="bg-[#ffc24b]"
-                    result="Experiência Extensionista I - Centro Universitário Tiradentes de Pernambuco"
-                >
-                    <p>
-                        O Tech Voz consiste no ensino de lógica de programação para crianças de 8 a 10 anos, residentes no bairro
-                        de Sítio Novo, em Olinda, e atendidas pela ONG Nossa Voz, situada no mesmo bairro.
-                    </p>
-                    <p>
-                        A lógica é a base de qualquer programa: organizar as ideias, dividir um problema em partes menores e
-                        definir, passo a passo, como chegar à solução. Aprendida ainda na infância, ela estimula o raciocínio, a
-                        criatividade e a autonomia, habilidades que servem para a escola e para a vida, dentro e fora da
-                        tecnologia.
-                    </p>
-                    <p>
-                        Ao levar esse ensino às crianças da comunidade, o projeto une a universidade ao trabalho social da ONG,
-                        aproxima os pequenos da computação desde cedo e usa a tecnologia como ferramenta de inclusão.
                     </p>
                 </Project>
             </div>
