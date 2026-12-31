@@ -11,18 +11,18 @@ import jose from "../assets/images/controldesk-persona.webp";
 import registro from "../assets/images/controldesk-registro.webp";
 import type { Apresentacao } from "./apresentacoes";
 
-const EQUIPE = "Arthur Correia, Edmilson Ronaldy, Hugo Henrique, Kauan Henrique, Lucas Matheus, Lucas Silva";
+const EQUIPE = "Arthur Correia Santos, Edmilson Ronaldy Eleuterio dos Santos de Souza, Hugo Henrique da Silva Santos, Kauan Henrique Silva de Lima, Lucas Antônio da Silva, Lucas Matheus de Lima Borba";
 
 /** Na ordem do slide. */
 const SQUAD = {
     titulo: "Squad 3",
     pessoas: [
-        { nome: "Kauan Henrique", foto: kauan },
-        { nome: "Arthur Correia", foto: arthur },
+        { nome: "Kauan Lima", foto: kauan },
+        { nome: "Arthur Santos", foto: arthur },
         { nome: "Lucas Silva", foto: lucasSilva },
-        { nome: "Edmilson Ronaldy", foto: edmilson },
-        { nome: "Hugo Henrique", foto: hugo },
-        { nome: "Lucas Matheus", foto: lucasMatheus },
+        { nome: "Edmilson Souza", foto: edmilson },
+        { nome: "Hugo Santos", foto: hugo },
+        { nome: "Lucas Borba", foto: lucasMatheus },
     ],
 };
 
