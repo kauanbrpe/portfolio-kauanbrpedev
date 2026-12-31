@@ -102,8 +102,7 @@ export default function Projects() {
                                 className="h-44 w-44 shrink-0 rounded-2xl"
                             />
                             <div>
-                                <Text as="h4" variant="body-md">Meu Padre é Romeu</Text>
-                                <blockquote className="mt-2 italic leading-7">
+                                <blockquote className="italic leading-7">
                                     A Torre é minha vida; se eu sair daqui um dia, que eu saia sem falar mais
                                 </blockquote>
                                 <figcaption className="mt-1 text-sm text-muted">Romeu da Fonte</figcaption>
