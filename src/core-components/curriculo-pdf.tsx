@@ -20,14 +20,14 @@ const ACCENT = "#0a7866";
 const MUTED = "#4d5956";
 
 const s = StyleSheet.create({
-    page: { paddingVertical: 22, paddingHorizontal: 40, fontFamily: "Montserrat", fontSize: 8, lineHeight: 1.28, color: "#121716" },
+    page: { paddingVertical: 20, paddingHorizontal: 38, fontFamily: "Montserrat", fontSize: 8, lineHeight: 1.28, color: "#121716" },
     nome: { fontSize: 21, fontWeight: 700, lineHeight: 1.2 },
     cargo: { fontSize: 12, fontWeight: 700, color: ACCENT, marginBottom: 6 },
     contatos: { flexDirection: "row", flexWrap: "wrap", columnGap: 8, rowGap: 2 },
     link: { color: ACCENT, textDecoration: "none" },
     secao: { marginTop: 5.5 },
-    titulo: { fontSize: 10.5, fontWeight: 700, color: ACCENT, textTransform: "uppercase", borderBottom: "1 solid #d3dcd9", paddingBottom: 1, marginBottom: 4 },
-    item: { marginBottom: 3.5 },
+    titulo: { fontSize: 10.5, fontWeight: 700, color: ACCENT, textTransform: "uppercase", borderBottom: "1 solid #d3dcd9", paddingBottom: 1, marginBottom: 3 },
+    item: { marginTop: 3.5 },
     itemTitulo: { fontSize: 9.3, flex: 1 },
     linha: { flexDirection: "row", justifyContent: "space-between", gap: 12 },
     topico: { flexDirection: "row", marginTop: 1 },
@@ -62,10 +62,10 @@ export default function CurriculoPdf({ language }: { language: Language }) {
                         {lista?.map(({ nome, valores }) => (
                             <Text key={nome}><Text style={s.negrito}>{nome}: </Text>{valores}</Text>
                         ))}
-                        {itens?.map((item) => {
+                        {itens?.map((item, i) => {
                             const periodo = item.periodo && <Text style={s.apoio}>{item.periodo}</Text>;
                             return (
-                                <View key={item.titulo} style={s.item} wrap={false}>
+                                <View key={item.titulo} style={i > 0 ? s.item : {}} wrap={false}>
                                     <View style={s.linha}>
                                         <Text style={s.itemTitulo}>
                                             <Text style={s.negrito}>{item.titulo}</Text> — <Text style={s.italico}>{item.local}</Text>

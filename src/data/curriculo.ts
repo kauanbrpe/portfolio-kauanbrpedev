@@ -100,6 +100,7 @@ export const CURRICULO: Translated<Curriculo> = {
                     {
                         titulo: "LÍS",
                         local: "Residência Tecnológica do Porto Digital",
+                        detalhe: "Kickoff 2025.1",
                         periodo: "Mai de 2025 - Jun de 2025",
                         descricao:
                             "Fui o responsável pelo design de um aplicativo focado no bem-estar da mulher. Ele oferece calendários detalhados para monitorar os ciclos menstrual, folicular, de ovulação e lúteo, além de um modo parceiro, para que um amigo, um familiar ou o próprio parceiro acompanhe e compreenda o estado de sua companheira.",
@@ -109,6 +110,7 @@ export const CURRICULO: Translated<Curriculo> = {
                     {
                         titulo: "ControlDesk",
                         local: "Residência Tecnológica do Porto Digital, Extreme Digital Experience",
+                        detalhe: "RiseUp 2025.2",
                         periodo: "Ago de 2025 - Dez de 2025",
                         descricao:
                             "Fui o responsável por toda a programação de um sistema de requisição de equipamentos de TI na plataforma ServiceNow: tabelas, Record Producers e fluxos no Flow Designer. As automações informam ao usuário final em qual etapa está a sua solicitação.",
@@ -225,6 +227,7 @@ export const CURRICULO: Translated<Curriculo> = {
                     {
                         titulo: "ControlDesk",
                         local: "Porto Digital Technology Residency, Extreme Digital Experience",
+                        detalhe: "RiseUp 2025.2",
                         periodo: "Aug 2025 – Dec 2025",
                         topicos: [
                             "Developed the entire IT equipment request system on ServiceNow, including tables, Record Producers and Flow Designer flows.",
@@ -236,6 +239,7 @@ export const CURRICULO: Translated<Curriculo> = {
                     {
                         titulo: "LÍS",
                         local: "Porto Digital Technology Residency",
+                        detalhe: "Kickoff 2025.1",
                         periodo: "May 2025 – Jun 2025",
                         topicos: [
                             "Designed a women's health app with detailed menstrual cycle calendars and a partner mode for friends, relatives and partners.",
