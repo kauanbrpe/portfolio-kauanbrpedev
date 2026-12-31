@@ -41,6 +41,8 @@ export interface Slide {
     itens?: { nome: string; texto: string }[];
     /** Cartões numerados, na ordem. */
     passos?: string[];
+    /** Fotos da equipe, com o nome embaixo. */
+    pessoas?: { nome: string; foto: string }[];
     /** Barras com a porcentagem de cada resposta. */
     graficos?: { pergunta: string; respostas: { nome: string; valor: number }[] }[];
     tabela?: { colunas: string[]; linhas: { nome: string; celulas: (string | boolean)[] }[]; nota?: string };

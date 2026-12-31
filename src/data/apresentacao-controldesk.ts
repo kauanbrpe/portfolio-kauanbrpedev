@@ -1,11 +1,30 @@
 import logo from "../assets/images/Imagem do WhatsApp de 2025-11-26 à(s) 13.47.51_b063add1-depositphotos-bgremover (1).png";
+import arthur from "../assets/images/controldesk-arthur.webp";
+import edmilson from "../assets/images/controldesk-edmilson.webp";
 import fluxo from "../assets/images/controldesk-fluxo.webp";
 import formulario from "../assets/images/controldesk-formulario.webp";
+import hugo from "../assets/images/controldesk-hugo.webp";
+import kauan from "../assets/images/controldesk-kauan.webp";
+import lucasMatheus from "../assets/images/controldesk-lucas-matheus.webp";
+import lucasSilva from "../assets/images/controldesk-lucas-silva.webp";
 import jose from "../assets/images/controldesk-persona.webp";
 import registro from "../assets/images/controldesk-registro.webp";
 import type { Apresentacao } from "./apresentacoes";
 
 const EQUIPE = "Arthur Correia, Edmilson Ronaldy, Hugo Henrique, Kauan Henrique, Lucas Matheus, Lucas Silva";
+
+/** Na ordem do slide. */
+const SQUAD = {
+    titulo: "Squad 3",
+    pessoas: [
+        { nome: "Kauan Henrique", foto: kauan },
+        { nome: "Arthur Correia", foto: arthur },
+        { nome: "Lucas Silva", foto: lucasSilva },
+        { nome: "Edmilson Ronaldy", foto: edmilson },
+        { nome: "Hugo Henrique", foto: hugo },
+        { nome: "Lucas Matheus", foto: lucasMatheus },
+    ],
+};
 
 const FOTOS = {
     formulario: { src: formulario, largura: 680, altura: 391 },
@@ -119,6 +138,7 @@ export const CONTROLDESK: Apresentacao = {
                     titulo: "Implementações futuras",
                     passos: ["Auditoria automatizada com trilha de aprovação e movimentação dos equipamentos", "Canal de autoatendimento com chatbot para dúvidas e acompanhamento"],
                 },
+                SQUAD,
             ],
             fim: { titulo: "Agradecemos!", texto: "Do pedido à conclusão, tudo em um só lugar." },
         },
@@ -223,6 +243,7 @@ export const CONTROLDESK: Apresentacao = {
                     titulo: "Future improvements",
                     passos: ["Automated auditing with an approval trail and equipment movements", "Self-service channel with a chatbot for questions and tracking"],
                 },
+                SQUAD,
             ],
             fim: { titulo: "Thank you!", texto: "From request to completion, all in one place." },
         },
@@ -327,6 +348,7 @@ export const CONTROLDESK: Apresentacao = {
                     titulo: "Implementaciones futuras",
                     passos: ["Auditoría automatizada con registro de aprobaciones y movimientos de los equipos", "Canal de autoservicio con chatbot para dudas y seguimiento"],
                 },
+                SQUAD,
             ],
             fim: { titulo: "¡Gracias!", texto: "Del pedido a la conclusión, todo en un solo lugar." },
         },

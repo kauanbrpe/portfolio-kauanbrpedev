@@ -71,7 +71,7 @@ function Tabela({ tabela: { colunas, linhas, nota }, titulo, t }: { tabela: NonN
     );
 }
 
-function Conteudo({ slide: { titulo, frase, imagem, texto, itens, passos, graficos, tabela, blocos, tecnologias }, t }: { slide: Slide; t: Textos }) {
+function Conteudo({ slide: { titulo, frase, imagem, texto, itens, passos, pessoas, graficos, tabela, blocos, tecnologias }, t }: { slide: Slide; t: Textos }) {
     // Imagem deitada ocupa a largura toda; em pé, divide a linha com o texto
     const deitada = imagem !== undefined && imagem.largura > imagem.altura;
 
@@ -111,6 +111,16 @@ function Conteudo({ slide: { titulo, frase, imagem, texto, itens, passos, grafic
                             </li>
                         ))}
                     </ol>
+                )}
+                {pessoas && (
+                    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3">
+                        {pessoas.map(({ nome, foto }) => (
+                            <li key={nome} className="text-center font-semibold">
+                                <img src={foto} alt="" width={400} height={400} loading="lazy" className="mx-auto mb-3 h-auto w-full max-w-40 rounded-full border-4 border-bloco" />
+                                {nome}
+                            </li>
+                        ))}
+                    </ul>
                 )}
                 {graficos && <div className="grid gap-4 xl:grid-cols-2">{graficos.map((grafico) => <Grafico key={grafico.pergunta} {...grafico} />)}</div>}
                 {tabela && <Tabela tabela={tabela} titulo={titulo} t={t} />}
