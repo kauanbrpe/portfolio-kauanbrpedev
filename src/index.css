@@ -86,6 +86,11 @@
         outline-offset: 3px;
     }
 
+    /* Seções recebem o foco ao serem abertas por um link, mas não são clicáveis */
+    section[tabindex="-1"] {
+        outline: none;
+    }
+
     ::selection {
         background: var(--accent);
         color: var(--on-accent);
