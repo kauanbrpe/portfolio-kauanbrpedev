@@ -220,6 +220,11 @@
     animation: cortina-entra 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
+/* Ao entrar no site, a tela já começa coberta */
+.cortina[data-fase="entrada"] {
+    animation: none;
+}
+
 .cortina[data-fase="sai"] {
     animation: cortina-sai 0.45s ease-in both;
 }

@@ -28,6 +28,22 @@
     </script>
   </head>
   <body>
+    <!-- Tela de carregamento: sai em src/utils/entrada.ts. O desenho é o mesmo de src/components/cortina.tsx -->
+    <div id="entrada" aria-hidden="true" data-fase="entrada" class="cortina fixed inset-0 z-[60] flex flex-col items-center justify-center gap-6 bg-page">
+      <img src="./src/assets/images/LOGOS - Projeto Santa Luzia (1)-depositphotos-bgremover.png" alt="" class="cortina-logo logo h-32 w-32 md:h-44 md:w-44" />
+      <span class="h-1 w-32 overflow-hidden rounded-full bg-line md:w-44">
+        <span class="cortina-barra block h-full bg-accent"></span>
+      </span>
+    </div>
+    <script>
+      // Quem volta de outra página ou desativou as animações entra direto
+      (function () {
+        var navegacao = performance.getEntriesByType("navigation")[0];
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || (navegacao && navegacao.type === "back_forward")) {
+          document.getElementById("entrada").remove();
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -143,8 +143,8 @@ export const LIS: Apresentacao = {
                 {
                     titulo: "Squad 26",
                     imagem: { ...FOTOS.squad, alt: "Os oito integrantes do squad sentados em volta de uma mesa com notebooks, de camiseta do Embarque Digital", credito: "Acervo do squad", legenda: [
-                        { nome: "À esquerda, do mais perto para o mais longe", texto: "Samuel Souza da Silva, Letícia Guedes Felix, Rafael Demetrio Nicandido e Kauan Henrique Silva de Lima" },
-                        { nome: "À direita, do mais perto para o mais longe", texto: "Aniele Rodrigues da Silva, Thaís Karol Lima dos Santos, Vitória Celeste da Silva e Silas Jose Gomes" },
+                        { nome: "À esquerda, do mais perto para o mais longe", texto: "Samuel Silva, Letícia Felix, Rafael Nicandido e Kauan Lima" },
+                        { nome: "À direita, do mais perto para o mais longe", texto: "Aniele Silva, Thaís Santos, Vitória Silva e Silas Gomes" },
                     ] },
                 },
             ],
@@ -236,8 +236,8 @@ export const LIS: Apresentacao = {
                 {
                     titulo: "Squad 26",
                     imagem: { ...FOTOS.squad, alt: "The eight squad members sitting around a table with laptops, wearing Embarque Digital T-shirts", credito: "Squad's collection", legenda: [
-                        { nome: "On the left, from nearest to farthest", texto: "Samuel Souza da Silva, Letícia Guedes Felix, Rafael Demetrio Nicandido and Kauan Henrique Silva de Lima" },
-                        { nome: "On the right, from nearest to farthest", texto: "Aniele Rodrigues da Silva, Thaís Karol Lima dos Santos, Vitória Celeste da Silva and Silas Jose Gomes" },
+                        { nome: "On the left, from nearest to farthest", texto: "Samuel Silva, Letícia Felix, Rafael Nicandido and Kauan Lima" },
+                        { nome: "On the right, from nearest to farthest", texto: "Aniele Silva, Thaís Santos, Vitória Silva and Silas Gomes" },
                     ] },
                 },
             ],
@@ -329,8 +329,8 @@ export const LIS: Apresentacao = {
                 {
                     titulo: "Squad 26",
                     imagem: { ...FOTOS.squad, alt: "Los ocho integrantes del squad sentados alrededor de una mesa con laptops, con camisetas de Embarque Digital", credito: "Archivo del squad", legenda: [
-                        { nome: "A la izquierda, del más cercano al más lejano", texto: "Samuel Souza da Silva, Letícia Guedes Felix, Rafael Demetrio Nicandido y Kauan Henrique Silva de Lima" },
-                        { nome: "A la derecha, del más cercano al más lejano", texto: "Aniele Rodrigues da Silva, Thaís Karol Lima dos Santos, Vitória Celeste da Silva y Silas Jose Gomes" },
+                        { nome: "A la izquierda, del más cercano al más lejano", texto: "Samuel Silva, Letícia Felix, Rafael Nicandido y Kauan Lima" },
+                        { nome: "A la derecha, del más cercano al más lejano", texto: "Aniele Silva, Thaís Santos, Vitória Silva y Silas Gomes" },
                     ] },
                 },
             ],
