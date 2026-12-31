@@ -15,10 +15,12 @@ interface ProjectProps {
     logoBackground: string;
     result: string;
     url?: string;
+    /** Conteúdo extra no fim do cartão. */
+    footer?: ReactNode;
     children: ReactNode;
 }
 
-function Project({ title, subtitle, logo, logoBackground, result, url, children }: ProjectProps) {
+function Project({ title, subtitle, logo, logoBackground, result, url, footer, children }: ProjectProps) {
     return (
         <article className="reveal flex flex-col overflow-hidden rounded-2xl border border-line bg-surface md:flex-row">
             <div className={`flex h-64 shrink-0 items-center justify-center p-5 md:h-auto md:w-64 lg:w-80 ${logoBackground}`}>{logo}</div>
@@ -31,6 +33,7 @@ function Project({ title, subtitle, logo, logoBackground, result, url, children 
                 {url && (
                     <Button href={url} variant="secondary" className="mt-auto w-full sm:w-auto sm:self-start">Confira o projeto</Button>
                 )}
+                {footer}
             </div>
         </article>
     );
@@ -117,6 +120,24 @@ export default function Projects() {
                     logo={<img src={logoObrasSociais} alt="Logo das Obras Sociais Padre Romeu da Fonte" width={880} height={980} loading="lazy" className="h-full w-auto md:h-auto md:w-52 lg:w-56" />}
                     logoBackground="bg-[#f5f5f5]"
                     result="Experiência Extensionista II - Centro Universitário Tiradentes de Pernambuco"
+                    footer={
+                        <figure className="mt-auto flex items-center gap-4 border-t border-line pt-6 sm:gap-5">
+                            <img
+                                src={imgPadreRomeu}
+                                alt="Kauan, ainda criança, abraçado com Padre Romeu"
+                                width={294}
+                                height={294}
+                                loading="lazy"
+                                className="h-24 w-24 shrink-0 rounded-xl sm:h-28 sm:w-28"
+                            />
+                            <div>
+                                <blockquote className="italic leading-7 text-balance">
+                                    A Torre é minha vida; se eu sair daqui um dia, que eu saia sem falar mais
+                                </blockquote>
+                                <figcaption className="mt-1 text-sm text-muted">Romeu da Fonte</figcaption>
+                            </div>
+                        </figure>
+                    }
                 >
                     <p>
                         O projeto consiste no desenvolvimento do Sistema das Obras Sociais Padre Romeu da Fonte, uma ONG sem fins
@@ -135,24 +156,6 @@ export default function Projects() {
                     </p>
                 </Project>
             </div>
-
-            {/* Homenagem ao Padre Romeu, que dá nome às Obras Sociais do RomeuConnect */}
-            <figure className="reveal mt-10 flex flex-col items-center justify-center gap-6 text-center sm:flex-row sm:gap-8 sm:text-left md:mt-14">
-                <img
-                    src={imgPadreRomeu}
-                    alt="Kauan, ainda criança, abraçado com Padre Romeu"
-                    width={294}
-                    height={294}
-                    loading="lazy"
-                    className="h-52 w-52 shrink-0 rounded-2xl"
-                />
-                <div className="max-w-md">
-                    <blockquote className="text-lg italic leading-8 md:text-xl md:leading-9">
-                        A Torre é minha vida; se eu sair daqui um dia, que eu saia sem falar mais
-                    </blockquote>
-                    <figcaption className="mt-2 text-sm text-muted">Romeu da Fonte</figcaption>
-                </div>
-            </figure>
         </Section>
     );
 }
