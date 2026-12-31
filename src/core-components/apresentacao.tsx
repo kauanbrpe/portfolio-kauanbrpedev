@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { APRESENTACOES, type Slide } from "../data/apresentacoes";
 import Button from "../components/button";
 import TopoPagina from "../components/topo-pagina";
@@ -5,9 +6,9 @@ import { useLanguage } from "../hooks/use-language";
 import { useTituloPagina } from "../hooks/use-titulo-pagina";
 
 const TEXTOS = {
-    pt: { voltar: "Voltar aos projetos", creditos: "Créditos", fonte: "Fonte", sim: "Sim", nao: "Não" },
-    en: { voltar: "Back to projects", creditos: "Credits", fonte: "Source", sim: "Yes", nao: "No" },
-    es: { voltar: "Volver a los proyectos", creditos: "Créditos", fonte: "Fuente", sim: "Sí", nao: "No" },
+    pt: { voltar: "Voltar aos projetos", voltarCurriculo: "Voltar ao currículo", creditos: "Créditos", fonte: "Fonte", sim: "Sim", nao: "Não" },
+    en: { voltar: "Back to projects", voltarCurriculo: "Back to resume", creditos: "Credits", fonte: "Source", sim: "Yes", nao: "No" },
+    es: { voltar: "Volver a los proyectos", voltarCurriculo: "Volver al currículum", creditos: "Créditos", fonte: "Fuente", sim: "Sí", nao: "No" },
 };
 
 type Textos = (typeof TEXTOS)["pt"];
@@ -175,13 +176,16 @@ export default function Apresentacao({ slug }: { slug: string }) {
     const { nome, fonte, ilustracao, conteudo } = APRESENTACOES[slug];
     const { subtitulo, ficha, links, slides, fim } = conteudo[language];
 
+    // Os links do currículo, na tela e no PDF, trazem ?de=curriculo; sem isso, a volta é para os projetos
+    const [doCurriculo] = useState(() => new URLSearchParams(location.search).get("de") === "curriculo");
+
     useTituloPagina(nome);
 
     return (
         <div data-apresentacao={slug} className="min-h-dvh bg-page text-ink">
             <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=${fonte}&display=swap`} />
 
-            <TopoPagina href="/#projeto" voltar={t.voltar} />
+            <TopoPagina href={doCurriculo ? `/curriculo#${slug}` : "/#projeto"} voltar={doCurriculo ? t.voltarCurriculo : t.voltar} />
 
             <div className="lg:grid lg:grid-cols-[minmax(0,24rem)_1fr] lg:gap-12 xl:grid-cols-[minmax(0,30rem)_1fr]">
                 <div aria-hidden="true" className={`overflow-hidden lg:sticky lg:top-16 lg:flex lg:h-[calc(100dvh-4rem)] ${ilustracao.painel ? "flex h-64 items-center justify-center bg-painel p-6 sm:h-80" : "lg:items-end"}`}>

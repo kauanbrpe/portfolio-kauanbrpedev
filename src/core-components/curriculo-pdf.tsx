@@ -2,7 +2,7 @@ import { Document, Font, Link, Page, StyleSheet, Text, View } from "@react-pdf/r
 import montserrat400 from "@fontsource/montserrat/files/montserrat-latin-400-normal.woff?url";
 import montserrat400Italic from "@fontsource/montserrat/files/montserrat-latin-400-italic.woff?url";
 import montserrat700 from "@fontsource/montserrat/files/montserrat-latin-700-normal.woff?url";
-import { CURRICULO, NOME, SITE } from "../data/curriculo";
+import { CURRICULO, NOME, SITE, linkDoProjeto } from "../data/curriculo";
 import type { Language } from "../hooks/use-language";
 
 Font.register({
@@ -74,7 +74,7 @@ export default function CurriculoPdf({ language }: { language: Language }) {
                             // No fim da última linha do item, para o currículo caber em uma página
                             const link = item.pagina && (
                                 <Text style={[s.apoio, s.italico]}>
-                                    {"  "}<Link src={`${new URL(item.pagina, SITE.href)}${language === "pt" ? "" : `?lang=${language}`}`} style={s.link}>{t.projeto.replace(" ", "\u00a0")}</Link>
+                                    {"  "}<Link src={`${new URL(linkDoProjeto(item.pagina), SITE.href)}${language === "pt" ? "" : `&lang=${language}`}`} style={s.link}>{t.projeto.replace(" ", "\u00a0")}</Link>
                                 </Text>
                             );
                             return (

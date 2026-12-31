@@ -38,6 +38,9 @@ interface Curriculo {
     arquivo: string;
 }
 
+/** Avisa a página do projeto que a pessoa veio do currículo, para o "Voltar" trazer de volta para cá. */
+export const linkDoProjeto = (pagina: string) => `${pagina}?de=curriculo`;
+
 export const NOME = "Kauan Henrique Silva de Lima";
 
 /* As mesmas da seção Stacks do portfólio */

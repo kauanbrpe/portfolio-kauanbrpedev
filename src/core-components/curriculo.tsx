@@ -2,9 +2,10 @@ import { useState } from "react";
 import { FaDownload } from "react-icons/fa";
 import Button from "../components/button";
 import TopoPagina from "../components/topo-pagina";
-import { CURRICULO, NOME } from "../data/curriculo";
+import { CURRICULO, NOME, linkDoProjeto } from "../data/curriculo";
 import { useLanguage } from "../hooks/use-language";
 import { useTituloPagina } from "../hooks/use-titulo-pagina";
+import { useTrecho } from "../hooks/use-trecho";
 
 const TEXTOS = {
     pt: {
@@ -43,6 +44,7 @@ export default function Curriculo() {
     const t = TEXTOS[language];
     const [estado, setEstado] = useState<"parado" | "gerando" | "erro">("parado");
     useTituloPagina(t.titulo);
+    useTrecho();
 
     async function baixar() {
         setEstado("gerando");
@@ -100,7 +102,7 @@ export default function Curriculo() {
                                     {itens.map((item) => {
                                         const periodo = item.periodo && <p className="shrink-0 text-sm leading-7 text-muted">{item.periodo}</p>;
                                         return (
-                                            <div key={item.titulo}>
+                                            <div key={item.titulo} id={item.pagina?.split("/").pop()}>
                                                 <div className="sm:flex sm:justify-between sm:gap-6">
                                                     <h3 className="text-lg">
                                                         <strong>{item.titulo}</strong> — <em>{item.local}</em>
@@ -117,7 +119,7 @@ export default function Curriculo() {
                                                 )}
                                                 {item.pagina && (
                                                     <p className="text-sm">
-                                                        <a href={item.pagina} data-transicao className="inline-block py-1 font-medium text-accent underline-offset-4 hover:underline">{t.projeto}</a>
+                                                        <a href={linkDoProjeto(item.pagina)} data-transicao className="inline-block py-1 font-medium text-accent underline-offset-4 hover:underline">{t.projeto}</a>
                                                     </p>
                                                 )}
                                                 {item.stacks && <p className="mt-1 text-sm italic text-muted">{t.stacks}: {item.stacks}.</p>}
