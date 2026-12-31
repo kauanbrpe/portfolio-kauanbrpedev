@@ -262,6 +262,7 @@ export default function Projects() {
                     title="Tech Voz"
                     logo={<img src={logoNossaVoz} alt={t.techvoz.logoAlt} width={866} height={354} loading="lazy" className="w-64 sm:w-full" />}
                     logoBackground="bg-[#051d3f]"
+                    url="/projetos/techvoz"
                     text={t.techvoz}
                 />
 

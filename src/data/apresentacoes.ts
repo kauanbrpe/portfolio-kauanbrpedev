@@ -11,6 +11,7 @@ import voluntarios from "../assets/images/romeuconnect-voluntarios.webp";
 import type { Translated } from "../hooks/use-language";
 import { CONTROLDESK } from "./apresentacao-controldesk";
 import { LIS } from "./apresentacao-lis";
+import { TECHVOZ } from "./apresentacao-techvoz";
 
 /*
  * Apresentações dos projetos, abertas em /projetos/<slug>. Todas usam a mesma
@@ -94,6 +95,7 @@ const tecnologias = (t: Record<"linguagens" | "ia" | "bancos" | "estilo" | "exec
 export const APRESENTACOES: Record<string, Apresentacao> = {
     lis: LIS,
     controldesk: CONTROLDESK,
+    techvoz: TECHVOZ,
     romeuconnect: {
         nome: "RomeuConnect",
         fonte: "Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600",
@@ -103,6 +105,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                 subtitulo: "Sistema de gestão das Obras Sociais Padre Romeu da Fonte",
                 ficha: [
                     { nome: "Estudantes", texto: EQUIPE },
+                    { nome: "Orientador", texto: "Jonathan da Silva Bandeira" },
                     { nome: "Disciplinas", texto: "Inglês para Computação IV, Inteligência Artificial e Experiência Extensionista II" },
                     { nome: "Curso", texto: "Análise e Desenvolvimento de Sistemas (ADS), 4º período, Centro Universitário Tiradentes" },
                     { nome: "Minha parte", texto: "estrutura do projeto, escolha das tecnologias, back-end, chatbot com IA e a ponte entre a equipe e a organização" },
@@ -178,6 +181,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                 subtitulo: "Management system for the Father Romeu da Fonte Social Works",
                 ficha: [
                     { nome: "Students", texto: EQUIPE },
+                    { nome: "Advisor", texto: "Jonathan da Silva Bandeira" },
                     { nome: "Courses", texto: "English for Computing IV, Artificial Intelligence and Community Outreach Project II" },
                     { nome: "Degree", texto: "Systems Analysis and Development, 4th semester, Centro Universitário Tiradentes" },
                     { nome: "My role", texto: "project structure, choice of tech stack, back end, AI chatbot and liaison between the team and the organization" },
@@ -253,6 +257,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                 subtitulo: "Sistema de gestión de las Obras Sociais Padre Romeu da Fonte",
                 ficha: [
                     { nome: "Estudiantes", texto: EQUIPE },
+                    { nome: "Asesor", texto: "Jonathan da Silva Bandeira" },
                     { nome: "Asignaturas", texto: "Inglés para Computación IV, Inteligencia Artificial y Experiencia de Extensión Universitaria II" },
                     { nome: "Carrera", texto: "Análisis y Desarrollo de Sistemas, 4.º semestre, Centro Universitário Tiradentes" },
                     { nome: "Mi parte", texto: "estructura del proyecto, elección de las tecnologías, back-end, chatbot con IA y enlace entre el equipo y la organización" },

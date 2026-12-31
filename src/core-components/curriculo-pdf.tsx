@@ -71,6 +71,12 @@ export default function CurriculoPdf({ language }: { language: Language }) {
                         ))}
                         {itens?.map((item, i) => {
                             const periodo = item.periodo && <Text style={s.apoio}>{item.periodo}</Text>;
+                            // No fim da última linha do item, para o currículo caber em uma página
+                            const link = item.pagina && (
+                                <Text style={[s.apoio, s.italico]}>
+                                    {"  "}<Link src={`${new URL(item.pagina, SITE.href)}${language === "pt" ? "" : `?lang=${language}`}`} style={s.link}>{t.projeto.replace(" ", "\u00a0")}</Link>
+                                </Text>
+                            );
                             return (
                                 <View key={item.titulo} style={i > 0 ? s.item : {}} wrap={false}>
                                     <View style={s.linha}>
@@ -81,17 +87,16 @@ export default function CurriculoPdf({ language }: { language: Language }) {
                                     </View>
                                     {item.detalhe && <Text>{item.detalhe}</Text>}
                                     {!datasADireita && periodo}
-                                    {item.descricao && <Text style={{ marginTop: 1 }}>{item.descricao}</Text>}
-                                    {item.topicos?.map((topico) => (
+                                    {item.descricao && <Text style={{ marginTop: 1 }}>{item.descricao}{!item.stacks && link}</Text>}
+                                    {item.topicos?.map((topico, i, topicos) => (
                                         <View key={topico} style={s.topico}>
                                             <Text style={s.marcador}>•</Text>
-                                            <Text style={s.topicoTexto}>{topico}</Text>
+                                            <Text style={s.topicoTexto}>{topico}{!item.stacks && i === topicos.length - 1 && link}</Text>
                                         </View>
                                     ))}
                                     {item.stacks && (
                                         <Text style={[s.apoio, s.italico]}>
-                                            {t.stacks}: {item.stacks}.
-                                            {item.pagina && <Link src={`${new URL(item.pagina, SITE.href)}${language === "pt" ? "" : `?lang=${language}`}`} style={s.link}>{`  ${t.projeto}`}</Link>}
+                                            {t.stacks}: {item.stacks}.{link}
                                         </Text>
                                     )}
                                 </View>

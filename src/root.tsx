@@ -6,7 +6,7 @@ import { carregarApresentacao, carregarCurriculo, useRota } from "./hooks/use-ro
 const Apresentacao = lazy(carregarApresentacao);
 const Curriculo = lazy(carregarCurriculo);
 
-const PROJETOS = ["lis", "controldesk", "romeuconnect"];
+const PROJETOS = ["lis", "controldesk", "techvoz", "romeuconnect"];
 
 export default function Root() {
     const { caminho, transicao, encerrar } = useRota();

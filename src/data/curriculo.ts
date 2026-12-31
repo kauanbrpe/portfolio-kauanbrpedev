@@ -119,6 +119,7 @@ export const CURRICULO: Translated<Curriculo> = {
                     },
                     {
                         titulo: "Tech Voz",
+                        pagina: "/projetos/techvoz",
                         local: "Centro Universitário Tiradentes de Pernambuco",
                         detalhe: "Experiência Extensionista I",
                         periodo: "Mar de 2026 - Jun de 2026",
@@ -220,6 +221,7 @@ export const CURRICULO: Translated<Curriculo> = {
                     },
                     {
                         titulo: "Tech Voz",
+                        pagina: "/projetos/techvoz",
                         local: "Centro Universitário Tiradentes de Pernambuco",
                         periodo: "Mar 2026 – Jun 2026",
                         topicos: [
@@ -343,6 +345,7 @@ export const CURRICULO: Translated<Curriculo> = {
                     },
                     {
                         titulo: "Tech Voz",
+                        pagina: "/projetos/techvoz",
                         local: "Centro Universitário Tiradentes de Pernambuco",
                         periodo: "Mar 2026 – Jun 2026",
                         topicos: [
