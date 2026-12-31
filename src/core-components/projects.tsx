@@ -207,7 +207,7 @@ function Project({ title, logo, logoBackground, url, footer, text }: ProjectProp
                     {highlight}
                     {footer}
                     <div className="mt-auto flex flex-wrap gap-2.5">
-                        {url && <Button href={url} size="small">{t.confira}</Button>}
+                        {url && <Button href={url} data-transicao={url.startsWith("/") || undefined} size="small">{t.confira}</Button>}
                         <Button
                             variant="secondary"
                             size="small"
@@ -229,7 +229,7 @@ function Project({ title, logo, logoBackground, url, footer, text }: ProjectProp
                     <div className="mt-5 space-y-4 leading-7">{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
                     {highlight}
                     {footer}
-                    {url && <Button href={url} className="w-full sm:w-auto">{t.confira}</Button>}
+                    {url && <Button href={url} data-transicao={url.startsWith("/") || undefined} className="w-full sm:w-auto">{t.confira}</Button>}
                 </div>
             </Modal>
         </>

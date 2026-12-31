@@ -58,9 +58,9 @@ const FOTOS = {
     padre: { src: fotoPadre, largura: 533, altura: 800 },
     servir: { src: fotoServir, largura: 365, altura: 547 },
     voluntarios: { src: voluntarios, largura: 600, altura: 800 },
-    site: { src: siteObras, largura: 800, altura: 245 },
-    painel: { src: painel, largura: 800, altura: 384 },
-    chatbot: { src: chatbot, largura: 360, altura: 333 },
+    site: { src: siteObras, largura: 1600, altura: 689 },
+    painel: { src: painel, largura: 1600, altura: 956 },
+    chatbot: { src: chatbot, largura: 680, altura: 960 },
 };
 
 const tecnologias = (t: Record<"linguagens" | "ia" | "bancos" | "estilo" | "execucao" | "nuvem", string>): Tecnologia[] => [
@@ -93,7 +93,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                         texto: [
                             "Monsenhor Romeu José Gusmão da Fonte nasceu em 13 de maio de 1929, na Avenida Manoel Borba, 629, no bairro da Boa Vista. Desde cedo sentiu o chamado para o sacerdócio e, em 20 de junho de 1954, foi ordenado padre no Seminário de Olinda.",
                             "Atuou em paróquias no bairro de Afogados, no Recife, e na Igreja Matriz de Paudalho, no interior do estado, antes de chegar, em 1958, à Paróquia de Nossa Senhora do Rosário e Santa Luzia, no bairro da Torre, onde auxiliou o Padre Amaury. Em 1961, tornou-se o pároco.",
-                            "Na Torre, transformou um antigo aterro em moradias, a atual Vila Santa Luzia, e criou um centro comunitário, a Clínica Santa Luzia: o ponto de partida das Obras Sociais Padre Romeu da Fonte, que levam o seu nome, há 33 anos.",
+                            "Na Torre, aterrou um antigo lixão para construir moradias, a atual Vila Santa Luzia, e criou um centro comunitário, a Clínica Santa Luzia: o ponto de partida das Obras Sociais Padre Romeu da Fonte, que levam o seu nome, há 33 anos.",
                             "Permaneceu na Paróquia da Torre por mais de 60 anos, até 22 de março de 2026, dia do seu falecimento.",
                         ],
                     },
@@ -123,7 +123,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     },
                     {
                         titulo: "Visão geral: como foi construído",
-                        imagem: { ...FOTOS.site, alt: "Página inicial do site da organização, com menu e botão de doação", credito: "Aplicação (tela em inglês)" },
+                        imagem: { ...FOTOS.site, alt: "Página inicial do site da organização, com menu e botão de doação", credito: "Aplicação" },
                         texto: [
                             "Desenvolvemos o projeto de ponta a ponta, do back-end ao front-end, com dois bancos de dados: um relacional, para dados estruturados como assistidos e atividades, e um não relacional, para os logs e as mensagens de WhatsApp.",
                             "Também criamos um chatbot para tirar dúvidas e informar sobre doações, endereços e muito mais.",
@@ -131,12 +131,12 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     },
                     {
                         titulo: "Solução: detalhes técnicos",
-                        imagem: { ...FOTOS.painel, alt: "Painel de gestão com os totais de assistidos, famílias, pastorais e atendimentos do mês", credito: "Aplicação (tela em inglês)" },
+                        imagem: { ...FOTOS.painel, alt: "Painel de gestão com os totais de assistidos, famílias, pastorais e atendimentos do mês", credito: "Aplicação" },
                         tecnologias: tecnologias({ linguagens: "Linguagens", ia: "IA", bancos: "Bancos de dados", estilo: "Estilização", execucao: "Ambiente de execução", nuvem: "Nuvem" }),
                     },
                     {
                         titulo: "Integração com IA: detalhes técnicos",
-                        imagem: { ...FOTOS.chatbot, alt: "Conversa com o assistente virtual, que responde a uma pessoa interessada em ser voluntária", credito: "Aplicação (tela em inglês)" },
+                        imagem: { ...FOTOS.chatbot, alt: "Conversa com o assistente virtual, que responde a uma pessoa interessada em ser voluntária", credito: "Aplicação" },
                         texto: [
                             "O chatbot atende o público das Obras Sociais Padre Romeu da Fonte com rapidez e de forma acessível. Ele responde sobre como doar, os endereços da instituição, a vida e o legado do Padre Romeu e a Paróquia da Torre.",
                             "Com IA generativa (Gemini 3.5 Flash Lite), ele entende a linguagem natural e responde de forma clara e acolhedora.",
@@ -167,7 +167,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                         texto: [
                             "Monsignor Romeu José Gusmão da Fonte was born on May 13, 1929, at 629 Manoel Borba Avenue, in Recife's Boa Vista neighborhood. He felt called to the priesthood from an early age and was ordained at the Olinda Seminary on June 20, 1954.",
                             "He served in parishes in Recife's Afogados neighborhood and at the Mother Church of Paudalho, in the interior of the state, before arriving in 1958 at the Parish of Our Lady of the Rosary and Saint Lucy, in the Torre neighborhood, where he assisted Father Amaury. In 1961, he became the parish priest.",
-                            "In Torre, he transformed an old landfill into housing, now known as Vila Santa Luzia, and established a community center, the Santa Luzia Clinic. It was the starting point, 33 years ago, for the Father Romeu da Fonte Social Works, which bears his name.",
+                            "In Torre, he had an old garbage dump filled in to build housing, now known as Vila Santa Luzia, and established a community center, the Santa Luzia Clinic. It was the starting point, 33 years ago, for the Father Romeu da Fonte Social Works, which bears his name.",
                             "He remained at the Torre parish for more than 60 years, until March 22, 2026, the day he died.",
                         ],
                     },
@@ -197,7 +197,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     },
                     {
                         titulo: "Overview: how it was built",
-                        imagem: { ...FOTOS.site, alt: "Home page of the organization's website, with a menu and a donation button", credito: "Application" },
+                        imagem: { ...FOTOS.site, alt: "Home page of the organization's website, with a menu and a donation button", credito: "Application (screen in Portuguese)" },
                         texto: [
                             "We built the project full stack, covering both the back end and the front end, with two databases: a relational one for structured data, such as beneficiaries and activities, and a non-relational one for logs and WhatsApp messages.",
                             "We also created a chatbot to answer questions about donations, addresses and more.",
@@ -205,12 +205,12 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     },
                     {
                         titulo: "Solution: technical details",
-                        imagem: { ...FOTOS.painel, alt: "Management dashboard showing totals for beneficiaries, families, pastoral groups and monthly services", credito: "Application" },
+                        imagem: { ...FOTOS.painel, alt: "Management dashboard showing totals for beneficiaries, families, pastoral groups and monthly services", credito: "Application (screen in Portuguese)" },
                         tecnologias: tecnologias({ linguagens: "Languages", ia: "AI", bancos: "Databases", estilo: "Styling", execucao: "Runtime", nuvem: "Cloud" }),
                     },
                     {
                         titulo: "AI integration: technical details",
-                        imagem: { ...FOTOS.chatbot, alt: "Conversation with the virtual assistant, which is replying to someone who wants to volunteer", credito: "Application" },
+                        imagem: { ...FOTOS.chatbot, alt: "Conversation with the virtual assistant, which is replying to someone who wants to volunteer", credito: "Application (screen in Portuguese)" },
                         texto: [
                             "The chatbot offers the public quick and accessible support on behalf of the Father Romeu da Fonte Social Works. It answers questions about how to donate, the institution's addresses, Father Romeu's life and legacy, and the Torre parish.",
                             "Powered by generative AI (Gemini 3.5 Flash Lite), it understands natural language and replies in a clear, welcoming tone.",
@@ -241,7 +241,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                         texto: [
                             "Monseñor Romeu José Gusmão da Fonte nació el 13 de mayo de 1929, en la avenida Manoel Borba, 629, en el barrio de Boa Vista, en Recife. Desde muy joven sintió el llamado al sacerdocio y, el 20 de junio de 1954, fue ordenado sacerdote en el Seminario de Olinda.",
                             "Sirvió en parroquias del barrio de Afogados, en Recife, y en la Iglesia Matriz de Paudalho, en el interior del estado, antes de llegar, en 1958, a la Parroquia de Nuestra Señora del Rosario y Santa Lucía, en el barrio de Torre, donde ayudó al Padre Amaury. En 1961 se convirtió en el párroco.",
-                            "En Torre transformó un antiguo vertedero en viviendas, la actual Vila Santa Luzia, y creó un centro comunitario, la Clínica Santa Luzia: el punto de partida, hace 33 años, de las Obras Sociais Padre Romeu da Fonte, que llevan su nombre.",
+                            "En Torre rellenó un antiguo basurero para construir viviendas, la actual Vila Santa Luzia, y creó un centro comunitario, la Clínica Santa Luzia: el punto de partida, hace 33 años, de las Obras Sociais Padre Romeu da Fonte, que llevan su nombre.",
                             "Permaneció en la parroquia de Torre durante más de 60 años, hasta el 22 de marzo de 2026, día de su fallecimiento.",
                         ],
                     },
@@ -271,7 +271,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     },
                     {
                         titulo: "Panorama general: cómo se construyó",
-                        imagem: { ...FOTOS.site, alt: "Página de inicio del sitio de la organización, con menú y botón para donar", credito: "Aplicación (pantalla en inglés)" },
+                        imagem: { ...FOTOS.site, alt: "Página de inicio del sitio de la organización, con menú y botón para donar", credito: "Aplicación (pantalla en portugués)" },
                         texto: [
                             "Desarrollamos el proyecto de principio a fin, del back-end al front-end, con dos bases de datos: una relacional, para datos estructurados como beneficiarios y actividades, y una no relacional, para los logs y los mensajes de WhatsApp.",
                             "También creamos un chatbot para resolver dudas e informar sobre donaciones, direcciones y mucho más.",
@@ -279,12 +279,12 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     },
                     {
                         titulo: "Solución: detalles técnicos",
-                        imagem: { ...FOTOS.painel, alt: "Panel de gestión con los totales de beneficiarios, familias, pastorales y atenciones del mes", credito: "Aplicación (pantalla en inglés)" },
+                        imagem: { ...FOTOS.painel, alt: "Panel de gestión con los totales de beneficiarios, familias, pastorales y atenciones del mes", credito: "Aplicación (pantalla en portugués)" },
                         tecnologias: tecnologias({ linguagens: "Lenguajes", ia: "IA", bancos: "Bases de datos", estilo: "Estilos", execucao: "Entorno de ejecución", nuvem: "Nube" }),
                     },
                     {
                         titulo: "Integración con IA: detalles técnicos",
-                        imagem: { ...FOTOS.chatbot, alt: "Conversación con el asistente virtual, que responde a una persona interesada en ser voluntaria", credito: "Aplicación (pantalla en inglés)" },
+                        imagem: { ...FOTOS.chatbot, alt: "Conversación con el asistente virtual, que responde a una persona interesada en ser voluntaria", credito: "Aplicación (pantalla en portugués)" },
                         texto: [
                             "El chatbot atiende al público de las Obras Sociais Padre Romeu da Fonte de forma rápida y accesible. Responde preguntas sobre cómo donar, las direcciones de la institución, la vida y el legado del Padre Romeu y la parroquia de Torre.",
                             "Con IA generativa (Gemini 3.5 Flash Lite), entiende el lenguaje natural y responde con un tono claro y acogedor.",
