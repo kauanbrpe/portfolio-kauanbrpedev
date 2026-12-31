@@ -2,6 +2,7 @@ import { useId, useRef, type ReactNode } from "react";
 import logoControlDesk from "../assets/images/Imagem do WhatsApp de 2025-11-26 à(s) 13.47.51_b063add1-depositphotos-bgremover (1).png";
 import imgPadreRomeu from "../assets/images/486772425_2180222339102982_6590822658095949303_n.jpg";
 import logoLis from "../assets/images/LIS LOGO SEM FUNDO.png";
+import logoNossaVoz from "../assets/images/nossa-voz-logo.webp";
 import logoObrasSociais from "../assets/images/romeuconnect-logo.webp";
 import Button from "../components/button";
 import Modal from "../components/modal";
@@ -129,8 +130,8 @@ export default function Projects() {
                 <Project
                     title="Tech Voz"
                     subtitle="Lógica de programação para crianças"
-                    logo={<span aria-hidden="true" className="text-center text-5xl font-bold tracking-tight text-[#3b2400] sm:text-4xl">Tech Voz</span>}
-                    logoBackground="bg-[#ffc24b]"
+                    logo={<img src={logoNossaVoz} alt="Logo da Associação Nossa Voz em Ação" width={866} height={354} loading="lazy" className="w-64 sm:w-full" />}
+                    logoBackground="bg-[#051d3f]"
                     result="Experiência Extensionista I - Centro Universitário Tiradentes de Pernambuco"
                 >
                     <p>
