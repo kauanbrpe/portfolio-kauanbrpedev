@@ -5,6 +5,8 @@ import { STACK_CATEGORIES } from "./stacks";
  * Conteúdo do currículo. A janela do currículo e o PDF são montados a partir daqui:
  * basta alterar este arquivo para atualizar os dois. O inglês segue o modelo
  * americano: resumo, tópicos com verbos de ação, datas à direita e papel carta.
+ * O espanhol segue o modelo do México: perfil, experiência, formação, habilidades
+ * e idiomas, sem foto, idade ou estado civil, também em papel carta.
  */
 interface Item {
     titulo: string;
@@ -31,7 +33,7 @@ interface Curriculo {
     contatos: { nome: string; texto: string; href?: string }[];
     secoes: Secao[];
     papel: "A4" | "LETTER";
-    /** Datas alinhadas à direita do título, como nos currículos americanos. */
+    /** Datas alinhadas à direita do título, como nos currículos americanos e mexicanos. */
     datasADireita: boolean;
     arquivo: string;
 }
@@ -276,6 +278,126 @@ export const CURRICULO: Translated<Curriculo> = {
             },
             { titulo: "Technical Skills", lista: tecnologias("en") },
             { titulo: "Languages", texto: "Portuguese (Native), English (Basic to Intermediate)" },
+        ],
+    },
+    es: {
+        cargo: "Desarrollador ServiceNow",
+        arquivo: "CV-Kauan-Lima.pdf",
+        papel: "LETTER",
+        datasADireita: true,
+        contatos: [
+            { nome: "Ubicación", texto: "Recife, Brasil" },
+            { nome: "Celular", texto: "+55 81 98431-3288", href: TELEFONE },
+            { nome: "Correo", ...EMAIL },
+            { nome: "Sitio web", ...SITE },
+            LINKEDIN,
+            GITHUB,
+        ],
+        secoes: [
+            {
+                titulo: "Perfil profesional",
+                texto: "Desarrollador ServiceNow con experiencia práctica en proyectos de Supplier Lifecycle Operations (SLO), Customer Service Management (CSM) e IT Service Management (ITSM), trabajando con Business Rules, Client Scripts y Flow Designer. Cuento con experiencia en desarrollo back-end y diseño de interfaces en proyectos académicos, con enfoque en calidad de código, trabajo en equipo y aprendizaje continuo.",
+            },
+            {
+                titulo: "Experiencia laboral",
+                itens: [
+                    {
+                        titulo: "Desarrollador ServiceNow",
+                        local: "Extreme Digital Experience, Recife, Brasil",
+                        periodo: "Ene 2027 – Actualidad",
+                        topicos: [
+                            "Contratado de forma permanente al concluir las prácticas profesionales.",
+                            "Doy soporte a tres proyectos en las áreas de Supplier Lifecycle Operations, Customer Service Management e ITSM.",
+                            "Analizo y resuelvo incidentes y solicitudes (RITM) como parte del equipo de soporte.",
+                        ],
+                        stacks: "ServiceNow, JavaScript, AngularJS, Bootstrap",
+                    },
+                    {
+                        titulo: "Practicante ServiceNow",
+                        local: "Extreme Digital Experience, Recife, Brasil",
+                        periodo: "Feb 2026 – Dic 2026",
+                        topicos: [
+                            "Desarrollé y di soporte a aplicaciones en ServiceNow, configurando Business Rules, Client Scripts y Flow Designer.",
+                            "Resolví más de 50 incidentes y solicitudes (RITM) como parte del equipo de soporte.",
+                            "Apoyé la automatización de procesos de ITSM y la creación de artículos del catálogo de servicios.",
+                            "Di mantenimiento a flujos existentes conforme a las mejores prácticas de la plataforma.",
+                        ],
+                        stacks: "ServiceNow, JavaScript, AngularJS, Bootstrap",
+                    },
+                ],
+            },
+            {
+                titulo: "Proyectos académicos",
+                itens: [
+                    {
+                        titulo: "RomeuConnect",
+                        local: "Centro Universitário Tiradentes de Pernambuco",
+                        periodo: "Ago 2026 – Dic 2026",
+                        topicos: [
+                            "Definí la estructura del proyecto, elegí las tecnologías y desarrollé el back-end del sistema de gestión de una ONG de Recife.",
+                            "Desarrollé un chatbot con IA que presenta las acciones y los servicios de la organización a las personas que atiende.",
+                            "Fui el enlace entre el equipo del proyecto y la organización.",
+                        ],
+                        stacks: STACKS_ROMEUCONNECT,
+                    },
+                    {
+                        titulo: "Tech Voz",
+                        local: "Centro Universitário Tiradentes de Pernambuco",
+                        periodo: "Mar 2026 – Jun 2026",
+                        topicos: [
+                            "Documenté cada visita y administré los archivos de un proyecto de enseñanza de lógica de programación para niños de 8 a 10 años atendidos por la ONG Nossa Voz, en Olinda, Brasil.",
+                        ],
+                    },
+                    {
+                        titulo: "ControlDesk",
+                        local: "Residencia Tecnológica de Porto Digital, Extreme Digital Experience",
+                        detalhe: "RiseUp 2025.2",
+                        periodo: "Ago 2025 – Dic 2025",
+                        topicos: [
+                            "Desarrollé todo el sistema de solicitud de equipos de TI en ServiceNow: tablas, Record Producers y flujos en Flow Designer.",
+                            "Automaticé los avisos de estado para que el usuario final sepa en qué etapa está su solicitud.",
+                        ],
+                        stacks: "ServiceNow, JavaScript",
+                        behance: BEHANCE_CONTROLDESK,
+                    },
+                    {
+                        titulo: "LÍS",
+                        local: "Residencia Tecnológica de Porto Digital",
+                        detalhe: "Kickoff 2025.1",
+                        periodo: "May 2025 – Jun 2025",
+                        topicos: [
+                            "Diseñé una aplicación de salud de la mujer con calendarios detallados del ciclo menstrual y un modo pareja.",
+                        ],
+                        stacks: "Figma, Design Thinking",
+                        behance: BEHANCE_LIS,
+                    },
+                ],
+            },
+            {
+                titulo: "Formación académica",
+                itens: [
+                    {
+                        titulo: "Tecnólogo (similar al TSU) en Análisis y Desarrollo de Sistemas",
+                        local: "Centro Universitário Tiradentes",
+                        detalhe: "Programa Embarque Digital",
+                        periodo: "Mar 2025 – 2027 (En curso)",
+                    },
+                    {
+                        titulo: "AWS re/Start",
+                        local: "Instituto Aliança",
+                        detalhe: "Curso de extensión, Universidade Estadual do Ceará",
+                        periodo: "Ago 2025 – Dic 2025",
+                    },
+                ],
+            },
+            {
+                titulo: "Habilidades técnicas",
+                lista: tecnologias("es"),
+            },
+            {
+                titulo: "Idiomas",
+                texto: "Portugués (nativo), Inglés (básico a intermedio)",
+            },
         ],
     },
 };

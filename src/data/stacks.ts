@@ -23,7 +23,7 @@ interface Category {
 /* Usadas na seção Stacks e no currículo. Mesmas categorias e ordem do README do perfil no GitHub */
 export const STACK_CATEGORIES: Category[] = [
     {
-        title: { pt: "Governança de TI", en: "IT Governance" },
+        title: { pt: "Governança de TI", en: "IT Governance", es: "Gobierno de TI" },
         items: [
             { name: "ServiceNow", icon: ServiceNow },
             { name: "n8n", icon: SiN8N },
@@ -32,7 +32,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: { pt: "Nuvem e DevOps", en: "Cloud and DevOps" },
+        title: { pt: "Nuvem e DevOps", en: "Cloud and DevOps", es: "Nube y DevOps" },
         items: [
             { name: "Docker", icon: FaDocker },
             { name: "Amazon Web Services", icon: FaAws },
@@ -41,7 +41,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: { pt: "Back-end", en: "Back-end" },
+        title: { pt: "Back-end", en: "Back-end", es: "Back-end" },
         items: [
             { name: "Java", icon: FaJava },
             { name: "Python", icon: FaPython },
@@ -53,7 +53,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: { pt: "Front-end", en: "Front-end" },
+        title: { pt: "Front-end", en: "Front-end", es: "Front-end" },
         items: [
             { name: "HTML5", icon: FaHtml5 },
             { name: "CSS3", icon: IoLogoCss3 },
@@ -67,7 +67,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: { pt: "Banco de Dados", en: "Databases" },
+        title: { pt: "Banco de Dados", en: "Databases", es: "Bases de datos" },
         items: [
             { name: "MySQL", icon: GrMysql },
             { name: "SQL Server", icon: DiMsqlServer },
@@ -77,7 +77,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: { pt: "APIs e Versionamento", en: "APIs and Version Control" },
+        title: { pt: "APIs e Versionamento", en: "APIs and Version Control", es: "APIs y control de versiones" },
         items: [
             { name: "Git", icon: FaGitAlt },
             { name: "Swagger", icon: SiSwagger },
@@ -86,7 +86,7 @@ export const STACK_CATEGORIES: Category[] = [
         ],
     },
     {
-        title: { pt: "Design e SO", en: "Design and OS" },
+        title: { pt: "Design e SO", en: "Design and OS", es: "Diseño y SO" },
         items: [
             { name: "Figma", icon: FaFigma },
             { name: "Fedora", icon: FaFedora },

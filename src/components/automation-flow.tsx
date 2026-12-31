@@ -13,6 +13,15 @@ const TEXTOS = {
         descricao: "Ticket workflow: request, approval, automation and completed",
         etapas: ["Request", "Approval", "Automation", "Completed"],
     },
+    es: {
+        descricao: "Flujo de un ticket: solicitud, aprobación, automatización y completado",
+        etapas: [
+            "Solicitud",
+            "Aprobación",
+            "Automatización",
+            "Completado",
+        ],
+    },
 };
 
 /** Um chamado percorrendo um fluxo, como no Flow Designer da ServiceNow. */

@@ -18,6 +18,19 @@ const TEXTOS = {
             { title: "Outstanding Student, Porto Digital Technology Residency", period: "2025.2" },
         ],
     },
+    es: {
+        titulo: "Reconocimientos",
+        itens: [
+            {
+                title: "7.º lugar en el Demoday del Kickoff",
+                period: "2025.1",
+            },
+            {
+                title: "Alumno Destacado de la Residencia Tecnológica de Porto Digital",
+                period: "2025.2",
+            },
+        ],
+    },
 };
 
 export default function Awards() {

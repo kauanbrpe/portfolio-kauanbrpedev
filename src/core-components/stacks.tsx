@@ -4,11 +4,13 @@ import Text from "../components/text";
 import { STACK_CATEGORIES } from "../data/stacks";
 import { useLanguage } from "../hooks/use-language";
 
+const TITULO = { pt: "Stacks", en: "Tech Stack", es: "Tecnologías" };
+
 export default function Stacks() {
     const { language } = useLanguage();
 
     return (
-        <Section id="stacks" title={language === "pt" ? "Stacks" : "Tech Stack"}>
+        <Section id="stacks" title={TITULO[language]}>
             <div className="divide-y divide-line">
                 {STACK_CATEGORIES.map(({ title, items }) => (
                     <div key={title.pt} className="reveal grid gap-4 py-6 first:pt-0 last:pb-0 md:grid-cols-[15rem_1fr] md:gap-8">

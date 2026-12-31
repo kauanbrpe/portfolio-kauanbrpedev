@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-export type Language = "pt" | "en";
+export type Language = "pt" | "en" | "es";
 
 /** Um texto (ou conjunto de textos) em cada idioma do site. */
 export type Translated<T> = Record<Language, T>;
@@ -10,11 +10,14 @@ const STORAGE_KEY = "language";
 const DESCRICAO: Translated<string> = {
     pt: "Portfólio de Kauan Lima, Desenvolvedor ServiceNow em Recife, Pernambuco. Projetos, experiência, stacks e contato.",
     en: "Portfolio of Kauan Lima, ServiceNow Developer in Recife, Brazil. Projects, experience, tech stack and contact.",
+    es: "Portafolio de Kauan Lima, Desarrollador ServiceNow en Recife, Brasil. Proyectos, experiencia, tecnologías y contacto.",
 };
 
-const isLanguage = (value: string | null): value is Language => value === "pt" || value === "en";
+const HTML_LANG: Translated<string> = { pt: "pt-BR", en: "en", es: "es" };
 
-/** ?lang=en no endereço, depois a última escolha; sem nenhum dos dois, português. */
+const isLanguage = (value: string | null): value is Language => value !== null && Object.hasOwn(HTML_LANG, value);
+
+/** ?lang=en ou ?lang=es no endereço, depois a última escolha; sem nenhum dos dois, português. */
 function initialLanguage(): Language {
     const fromUrl = new URLSearchParams(location.search).get("lang");
     if (isLanguage(fromUrl)) return fromUrl;
@@ -28,7 +31,7 @@ function initialLanguage(): Language {
 }
 
 function apply(language: Language) {
-    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+    document.documentElement.lang = HTML_LANG[language];
     document.querySelector('meta[name="description"]')?.setAttribute("content", DESCRICAO[language]);
 }
 

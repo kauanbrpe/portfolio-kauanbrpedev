@@ -7,17 +7,23 @@ import { CURRICULO, NOME } from "../data/curriculo";
 import { useLanguage } from "../hooks/use-language";
 
 const TEXTOS = {
-    pt: {
+    pt: { stacks: "Stacks",
         baixar: "Baixar em PDF",
         behance: "Ver projeto no Behance",
         gerando: "Gerando PDF...",
         erro: "Não foi possível gerar o PDF. Verifique a conexão e tente de novo.",
     },
-    en: {
+    en: { stacks: "Stacks",
         baixar: "Download PDF",
         behance: "View project on Behance",
         gerando: "Creating PDF...",
         erro: "The PDF could not be created. Check your connection and try again.",
+    },
+    es: { stacks: "Tecnologías",
+        baixar: "Descargar PDF",
+        behance: "Ver proyecto en Behance",
+        gerando: "Generando PDF...",
+        erro: "No se pudo generar el PDF. Revisa tu conexión e inténtalo de nuevo.",
     },
 };
 
@@ -111,7 +117,7 @@ export default function Curriculo({ ref }: { ref: RefObject<HTMLDialogElement | 
                                                     <a href={item.behance} target="_blank" rel="noopener noreferrer" className="inline-block py-1 font-medium text-accent underline-offset-4 hover:underline">{t.behance}</a>
                                                 </p>
                                             )}
-                                            {item.stacks && <p className="mt-1 text-sm italic text-muted">Stacks: {item.stacks}.</p>}
+                                            {item.stacks && <p className="mt-1 text-sm italic text-muted">{t.stacks}: {item.stacks}.</p>}
                                         </div>
                                     );
                                 })}

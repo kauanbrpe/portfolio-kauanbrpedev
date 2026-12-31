@@ -25,6 +25,16 @@ const TEXTOS = {
         legenda: "When I say since I was little, I mean it.",
         detalhe: "That's me and my cousin on my first computer, when I was 8. I only used it to play games.",
     },
+    es: {
+        titulo: "Sobre mí",
+        paragrafos: [
+            `Padrino de Ísis y de Maria Luiza. Tengo ${calcularIdade()} años y estudio Análisis y Desarrollo de Sistemas en el Centro Universitário Tiradentes a través de Embarque Digital, un programa de la Alcaldía de Recife en alianza con Porto Digital. Trabajo como Desarrollador ServiceNow en Extreme Digital Experience.`,
+            "Hincha apasionado del Náutico y fan de Linkin Park. Desde pequeño, fascinado por la computación.",
+        ],
+        alt: "Kauan y su primo, de niños, junto al teclado de su primera computadora",
+        legenda: "Cuando digo que desde pequeño, hablo en serio.",
+        detalhe: "En esta foto estamos mi primo y yo en mi primera computadora, cuando tenía 8 años. Solo la usaba para jugar.",
+    },
 };
 
 export default function About() {

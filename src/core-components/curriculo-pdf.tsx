@@ -16,6 +16,12 @@ Font.register({
 // Sem hifenização: o padrão separa as sílabas pelas regras do inglês
 Font.registerHyphenationCallback((word) => [word]);
 
+const TEXTOS = {
+    pt: { stacks: "Stacks", titulo: "Currículo", lang: "pt-BR", behance: "Ver projeto no Behance" },
+    en: { stacks: "Stacks", titulo: "Resume", lang: "en-US", behance: "View project on Behance" },
+    es: { stacks: "Tecnologías", titulo: "Currículum", lang: "es-MX", behance: "Ver proyecto en Behance" },
+};
+
 const ACCENT = "#0a7866";
 const MUTED = "#4d5956";
 
@@ -39,10 +45,11 @@ const s = StyleSheet.create({
 });
 
 export default function CurriculoPdf({ language }: { language: Language }) {
+    const t = TEXTOS[language];
     const { cargo, contatos, secoes, papel, datasADireita } = CURRICULO[language];
 
     return (
-        <Document title={`${language === "pt" ? "Currículo" : "Resume"} - ${NOME}`} author={NOME} language={language === "pt" ? "pt-BR" : "en-US"}>
+        <Document title={`${t.titulo} - ${NOME}`} author={NOME} language={t.lang}>
             <Page size={papel} style={s.page}>
                 <Text style={s.nome}>{NOME}</Text>
                 <Text style={s.cargo}>{cargo}</Text>
@@ -83,8 +90,8 @@ export default function CurriculoPdf({ language }: { language: Language }) {
                                     ))}
                                     {item.stacks && (
                                         <Text style={[s.apoio, s.italico]}>
-                                            Stacks: {item.stacks}.
-                                            {item.behance && <Link src={item.behance} style={s.link}>{language === "pt" ? "  Ver projeto no Behance" : "  View project on Behance"}</Link>}
+                                            {t.stacks}: {item.stacks}.
+                                            {item.behance && <Link src={item.behance} style={s.link}>{`  ${t.behance}`}</Link>}
                                         </Text>
                                     )}
                                 </View>

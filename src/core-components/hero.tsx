@@ -30,6 +30,15 @@ const TEXTOS = {
         curriculo: "View my resume",
         citacao: "All are born as originals, but many die as photocopies - Saint Carlo Acutis",
     },
+    es: {
+        cargo: "Dev ServiceNow - EDX",
+        curso: "Análisis de Sistemas - UNIT",
+        bio: (idade: number) =>
+            `Tengo ${idade} años, soy de Recife, Brasil, y me apasiona la computación desde niño.`,
+        contato: "Contáctame",
+        curriculo: "Ver mi CV",
+        citacao: "Todos nacen como originales, pero muchos mueren como fotocopias - San Carlo Acutis",
+    },
 };
 
 export default function Hero() {

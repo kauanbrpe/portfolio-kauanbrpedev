@@ -5,6 +5,7 @@ import { useTheme } from "../hooks/use-theme";
 const ROTULOS = {
     pt: { light: "Usar modo escuro", dark: "Usar modo claro" },
     en: { light: "Switch to dark mode", dark: "Switch to light mode" },
+    es: { light: "Usar modo oscuro", dark: "Usar modo claro" },
 };
 
 export default function ThemeToggle() {

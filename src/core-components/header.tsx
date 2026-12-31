@@ -30,6 +30,17 @@ const TEXTOS = {
         awards: "Awards",
         contato: "Contact",
     },
+    es: {
+        menu: "Principal",
+        abrir: "Abrir menú",
+        fechar: "Cerrar menú",
+        sobremim: "Sobre mí",
+        experiencia: "Experiencia",
+        projeto: "Proyectos",
+        stacks: "Tecnologías",
+        awards: "Reconocimientos",
+        contato: "Contacto",
+    },
 };
 
 /** Id da seção que está no meio da tela, para destacar no menu. */

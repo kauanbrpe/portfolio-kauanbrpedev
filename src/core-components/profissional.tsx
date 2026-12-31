@@ -51,6 +51,24 @@ const TEXTOS = {
             },
         ],
     },
+    es: {
+        titulo: "Experiencia laboral",
+        logo: "Logo de EDX",
+        cidade: "Recife, Brasil",
+        tecnologias: "Tecnologías",
+        cargos: [
+            {
+                titulo: "Desarrollador ServiceNow",
+                periodo: "Enero 2027 - Actualidad",
+                descricao: "Contratado de forma permanente como Desarrollador ServiceNow en la misma empresa, después del periodo de prácticas.",
+            },
+            {
+                titulo: "Practicante ServiceNow",
+                periodo: "Febrero 2026 - Diciembre 2026",
+                descricao: "Participé en el desarrollo de aplicaciones en la plataforma ServiceNow, apoyando la configuración de herramientas, funcionalidades e interfaces, además de colaborar en la implementación de flujos de trabajo y en el desarrollo de soluciones en la plataforma.",
+            },
+        ],
+    },
 };
 
 const TECNOLOGIAS = [

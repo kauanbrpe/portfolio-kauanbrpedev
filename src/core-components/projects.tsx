@@ -111,6 +111,56 @@ const TEXTOS = {
             ],
         },
     },
+    es: {
+        titulo: "Proyectos",
+        confira: "Ver proyecto",
+        lerMais: "Leer más",
+        lerMaisSobre: "Leer más sobre",
+        citacao: "Torre es mi vida; si un día salgo de aquí, que salga sin hablar más",
+        foto: "Kauan, de niño, abrazado al Padre Romeu",
+        lis: {
+            subtitle: "Salud de la mujer",
+            logoAlt: "Logo de LÍS",
+            result: "7.º lugar en el Demoday del Kickoff 2025.1",
+            paragraphs: [
+                "LÍS es una aplicación enfocada en el bienestar de la mujer. Ofrece calendarios detallados para monitorear las fases menstrual, folicular, de ovulación y lútea. Además, incluye un modo pareja, que permite que un amigo, un familiar o la propia pareja acompañe y comprenda cómo está ella, promoviendo el apoyo mutuo.",
+                "Fui responsable del diseño del proyecto: el prototipo en Figma, la presentación y las publicaciones en redes sociales.",
+                "El proyecto fue finalista del Demoday del Kickoff 2025.1, en representación del Centro Universitário Tiradentes - Recife junto con otros dos proyectos. En el segundo semestre de 2025, LÍS fue uno de los proyectos seleccionados para presentarse en la Arena Educação de REC'n'Play 2025, el mayor evento gratuito de tecnología de Brasil.",
+            ],
+        },
+        controldesk: {
+            subtitle: "Solicitud de equipos de TI",
+            logoAlt: "Logo de ControlDesk",
+            result: "4.º lugar en el SkillUp de EDX 2025.2",
+            paragraphs: [
+                "ControlDesk es una aplicación para solicitar equipos de TI, desarrollada en ServiceNow. En lugar de pedidos dispersos y sin seguimiento, todo queda centralizado en un solo lugar, y las automatizaciones informan al usuario final en qué etapa está su solicitud, desde el pedido hasta la conclusión.",
+                "Fui responsable de toda la programación del proyecto: las tablas, que guardan y organizan los datos; los Record Producers, formularios donde el usuario hace el pedido; y los flujos en Flow Designer, que automatizan el avance de cada solicitud.",
+                "El proyecto fue un desafío propuesto por Extreme Digital Experience a través de la Residencia Tecnológica de Porto Digital, y me permitió aplicar ServiceNow en la práctica, desde el modelado de datos hasta la automatización del proceso.",
+            ],
+        },
+        techvoz: {
+            subtitle: "Lógica de programación para niños",
+            logoAlt: "Logo de la Associação Nossa Voz em Ação",
+            result: "Experiencia de Extensión Universitaria I - Centro Universitário Tiradentes de Pernambuco",
+            paragraphs: [
+                "Tech Voz consiste en la enseñanza de lógica de programación a niños de 8 a 10 años que viven en el barrio de Sítio Novo, en Olinda, y son atendidos por la ONG Nossa Voz, ubicada en el mismo barrio.",
+                "Fui responsable de la documentación y de los archivos del proyecto, registrando todo lo que se hizo en los días en que visitamos la ONG.",
+                "La lógica es la base de cualquier programa: organizar las ideas, dividir un problema en partes más pequeñas y definir, paso a paso, cómo llegar a la solución. Aprendida desde la infancia, estimula el razonamiento, la creatividad y la autonomía, habilidades que sirven para la escuela y para la vida, dentro y fuera de la tecnología.",
+                "Al llevar esta enseñanza a los niños de la comunidad, el proyecto une a la universidad con el trabajo social de la ONG, acerca a los pequeños a la computación desde temprano y usa la tecnología como herramienta de inclusión.",
+            ],
+        },
+        romeuconnect: {
+            subtitle: "Sistema de gestión para una ONG",
+            logoAlt: "Logo de las Obras Sociais Padre Romeu da Fonte",
+            result: "Experiencia de Extensión Universitaria II - Centro Universitário Tiradentes de Pernambuco",
+            paragraphs: [
+                "El proyecto consiste en el desarrollo del sistema de las Obras Sociais Padre Romeu da Fonte, una ONG sin fines de lucro ubicada en el barrio de Torre, en la zona oeste de Recife.",
+                "Fui responsable de toda la estructura del proyecto, de la elección de las tecnologías y de la programación del back-end, además de ser el enlace entre los integrantes del proyecto y la organización. El sistema usa Next.js, React, TypeScript y Tailwind CSS, con PostgreSQL y MongoDB como bases de datos. También desarrollé el chatbot con inteligencia artificial de la organización, que presenta todo lo que hace y ofrece a las personas que atiende.",
+                "El sistema fue desarrollado para modernizar y fortalecer el impacto social de la institución que lleva con orgullo el nombre del Padre Romeu da Fonte. Reconocido por su profunda dedicación a las causas sociales y por su atención a los más vulnerables, el Padre Romeu dejó un legado eterno de solidaridad, fe y transformación comunitaria.",
+                "Este sistema nace con el propósito de honrar esa memoria, utilizando la tecnología para optimizar los procesos de la ONG, ampliar el alcance de sus acciones y garantizar que el amor al prójimo, que siempre guio la vida del Padre Romeu, siga dando frutos y transformando realidades.",
+            ],
+        },
+    },
 };
 
 interface ProjectText {
