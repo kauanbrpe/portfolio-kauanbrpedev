@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import logoControlDesk from "../assets/images/Imagem do WhatsApp de 2025-11-26 à(s) 13.47.51_b063add1-depositphotos-bgremover (1).png";
 import imgPadreRomeu from "../assets/images/486772425_2180222339102982_6590822658095949303_n.jpg";
 import logoLis from "../assets/images/LIS LOGO SEM FUNDO.png";
-import logoObrasSociais from "../assets/images/romeuconnect-logo.png";
+import logoObrasSociais from "../assets/images/romeuconnect-logo.webp";
 import Button from "../components/button";
 import Section from "../components/section";
 import Text from "../components/text";
@@ -15,24 +15,22 @@ interface ProjectProps {
     logoBackground: string;
     result: string;
     url?: string;
-    tribute?: ReactNode;
     children: ReactNode;
 }
 
-function Project({ title, subtitle, logo, logoBackground, result, url, tribute, children }: ProjectProps) {
+function Project({ title, subtitle, logo, logoBackground, result, url, children }: ProjectProps) {
     return (
-        <article className="reveal grid overflow-hidden rounded-2xl border border-line bg-surface md:grid-cols-[18rem_1fr]">
-            <div className={`flex min-h-52 items-center justify-center p-8 ${logoBackground}`}>{logo}</div>
+        <article className="reveal flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+            <div className={`flex h-64 shrink-0 items-center justify-center p-5 ${logoBackground}`}>{logo}</div>
 
-            <div className="p-5 sm:p-8">
+            <div className="flex grow flex-col p-5 sm:p-8">
                 <Text as="h3" variant="body-bold-title-pages">{title}</Text>
                 <Text as="p" variant="body-md-bold" className="mt-1 text-accent">{subtitle}</Text>
                 <div className="mt-5 space-y-4 leading-7">{children}</div>
-                <Text as="p" variant="body-md-bold" className="mt-5 border-l-4 border-accent pl-3">{result}</Text>
+                <Text as="p" variant="body-md-bold" className="mb-6 mt-5 border-l-4 border-accent pl-3">{result}</Text>
                 {url && (
-                    <Button href={url} variant="secondary" className="mt-6 w-full sm:w-auto">Confira o projeto</Button>
+                    <Button href={url} variant="secondary" className="mt-auto w-full sm:w-auto sm:self-start">Confira o projeto</Button>
                 )}
-                {tribute}
             </div>
         </article>
     );
@@ -41,7 +39,7 @@ function Project({ title, subtitle, logo, logoBackground, result, url, tribute, 
 export default function Projects() {
     return (
         <Section id="projeto" title="Projetos">
-            <div className="space-y-6 md:space-y-8">
+            <div className="grid gap-6 lg:auto-rows-fr lg:grid-cols-2 lg:gap-8">
                 <Project
                     title="LÍS"
                     subtitle="Saúde da Mulher"
@@ -88,27 +86,9 @@ export default function Projects() {
                 <Project
                     title="RomeuConnect"
                     subtitle="Sistema das Obras Sociais Padre Romeu da Fonte"
-                    logo={<img src={logoObrasSociais} alt="Logo das Obras Sociais Padre Romeu da Fonte" width={220} height={245} loading="lazy" />}
+                    logo={<img src={logoObrasSociais} alt="Logo das Obras Sociais Padre Romeu da Fonte" width={880} height={980} loading="lazy" className="h-full w-auto" />}
                     logoBackground="bg-[#f5f5f5]"
                     result="Experiência Extensionista II - Centro Universitário Tiradentes de Pernambuco"
-                    tribute={
-                        <figure className="mt-8 flex flex-col items-center gap-5 border-t border-line pt-8 text-center sm:flex-row sm:text-left">
-                            <img
-                                src={imgPadreRomeu}
-                                alt="Kauan, ainda criança, abraçado com Padre Romeu"
-                                width={294}
-                                height={294}
-                                loading="lazy"
-                                className="h-44 w-44 shrink-0 rounded-2xl"
-                            />
-                            <div>
-                                <blockquote className="italic leading-7">
-                                    A Torre é minha vida; se eu sair daqui um dia, que eu saia sem falar mais
-                                </blockquote>
-                                <figcaption className="mt-1 text-sm text-muted">Romeu da Fonte</figcaption>
-                            </div>
-                        </figure>
-                    }
                 >
                     <p>
                         O projeto consiste no desenvolvimento do Sistema das Obras Sociais Padre Romeu da Fonte, uma ONG sem fins
@@ -126,6 +106,22 @@ export default function Projects() {
                         guiou a vida do Padre Romeu, continue gerando frutos e transformando realidades.
                     </p>
                 </Project>
+
+                {/* Homenagem ao Padre Romeu, ao lado do RomeuConnect */}
+                <figure className="reveal flex flex-col items-center justify-center py-6 text-center">
+                    <img
+                        src={imgPadreRomeu}
+                        alt="Kauan, ainda criança, abraçado com Padre Romeu"
+                        width={294}
+                        height={294}
+                        loading="lazy"
+                        className="h-auto w-full max-w-64 rounded-2xl lg:max-w-72"
+                    />
+                    <blockquote className="mt-6 max-w-sm text-lg italic leading-8">
+                        A Torre é minha vida; se eu sair daqui um dia, que eu saia sem falar mais
+                    </blockquote>
+                    <figcaption className="mt-2 text-sm text-muted">Romeu da Fonte</figcaption>
+                </figure>
             </div>
         </Section>
     );

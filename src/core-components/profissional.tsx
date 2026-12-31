@@ -1,47 +1,61 @@
 import { CiLocationOn } from "react-icons/ci";
-import { FaCalendarAlt } from "react-icons/fa";
-import { IoIosBusiness } from "react-icons/io";
 import AutomationFlow from "../components/automation-flow";
 import Section from "../components/section";
 import Tag from "../components/tag";
 import Text from "../components/text";
 
-const DETALHES = [
-    { icon: IoIosBusiness, texto: "Extreme Digital Experience" },
-    { icon: CiLocationOn, texto: "Recife, Pernambuco" },
-    { icon: FaCalendarAlt, texto: "Fevereiro 2026 - Presente" },
+/* Do cargo mais recente para o mais antigo */
+const CARGOS = [
+    {
+        titulo: "Desenvolvedor ServiceNow",
+        periodo: "Janeiro 2027 - Presente",
+        descricao: "Efetivado como Desenvolvedor ServiceNow na mesma empresa, após o período de estágio.",
+        atual: true,
+    },
+    {
+        titulo: "Estagiário ServiceNow",
+        periodo: "Fevereiro 2026 - Dezembro 2026",
+        descricao:
+            "Atuei no desenvolvimento de aplicações na plataforma ServiceNow, apoiando a parametrização de ferramentas, funcionalidades e interfaces, além de auxiliar na implementação de fluxos de trabalho e no desenvolvimento de soluções na plataforma.",
+        atual: false,
+    },
 ];
+
+const TECNOLOGIAS = ["JavaScript", "AngularJS", "Bootstrap", "ServiceNow"];
 
 export default function Profissional() {
     return (
         <Section id="experiencia" title="Experiência Profissional">
             <article className="reveal overflow-hidden rounded-2xl border border-line bg-surface">
-                <div className="grid gap-8 p-5 sm:p-8 md:grid-cols-[1fr_1.6fr] md:gap-12">
+                <div className="grid gap-10 p-5 sm:p-8 md:grid-cols-[1fr_1.7fr] md:gap-12">
                     <div>
-                        <Text as="h3" variant="body-bold-title-pages">Desenvolvedor ServiceNow</Text>
-                        <ul className="mt-5 space-y-3">
-                            {DETALHES.map(({ icon: Icon, texto }) => (
-                                <li key={texto} className="flex items-center gap-3 text-muted">
-                                    <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
-                                    {texto}
-                                </li>
-                            ))}
+                        <Text as="h3" variant="body-bold-title-pages">Extreme Digital Experience</Text>
+                        <p className="mt-4 flex items-center gap-3 text-muted">
+                            <CiLocationOn aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
+                            Recife, Pernambuco
+                        </p>
+                        <Text as="h4" variant="body-sm-bold" className="mb-3 mt-7">Tecnologias</Text>
+                        <ul className="flex flex-wrap gap-2.5">
+                            {TECNOLOGIAS.map((nome) => <Tag key={nome}>{nome}</Tag>)}
                         </ul>
                     </div>
 
-                    <div>
-                        <Text as="p" variant="body-base">
-                            Atuo no desenvolvimento de aplicações na plataforma ServiceNow, apoiando a parametrização de ferramentas,
-                            funcionalidades e interfaces, além de auxiliar na implementação de fluxos de trabalho e no
-                            desenvolvimento de soluções na plataforma.
-                        </Text>
-                        <Text as="h4" variant="body-sm-bold" className="mb-3 mt-6">Tecnologias</Text>
-                        <ul className="flex flex-wrap gap-2.5">
-                            <Tag>JavaScript</Tag>
-                            <Tag>AngularJS</Tag>
-                            <Tag>ServiceNow</Tag>
-                        </ul>
-                    </div>
+                    <ol>
+                        {CARGOS.map(({ titulo, periodo, descricao, atual }, i) => (
+                            <li key={titulo} className="relative pb-10 pl-9 last:pb-0">
+                                {i < CARGOS.length - 1 && (
+                                    <span aria-hidden="true" className="absolute bottom-0 left-[0.4375rem] top-2 w-0.5 bg-line" />
+                                )}
+                                <span
+                                    aria-hidden="true"
+                                    className={`absolute left-0 top-1.5 h-4 w-4 rounded-full border-2 border-accent ${atual ? "bg-accent" : "bg-surface"}`}
+                                />
+                                <Text as="p" variant="body-sm-bold" className="text-accent">{periodo}</Text>
+                                <Text as="h4" variant="body-md" className="mt-1">{titulo}</Text>
+                                <Text as="p" variant="body-base" className="mt-2">{descricao}</Text>
+                            </li>
+                        ))}
+                    </ol>
                 </div>
 
                 <div className="border-t border-line px-2 py-7 sm:px-8">
