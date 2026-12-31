@@ -4,7 +4,7 @@ import BinaryRain from "../components/binary-rain";
 import Button from "../components/button";
 import Text from "../components/text";
 import { useLanguage } from "../hooks/use-language";
-import { useTypewriter } from "../hooks/use-typewriter";
+import { useTypewriter, type Passo } from "../hooks/use-typewriter";
 import { calcularIdade } from "../utils/calcular-idade";
 
 const NOME = "Kauan Lima";
@@ -39,9 +39,27 @@ const TEXTOS = {
     },
 };
 
+const CERTO: Passo = { texto: NOME, pausa: 4000 };
+const APAGADO: Passo = { texto: "", pausa: 350 };
+const erro = (texto: string): Passo => ({ texto, pausa: 500 });
+
+/** O nome vai e volta: na primeira vez sai certo; depois, com um erro de digitação que é corrigido. */
+const ROTEIRO = [
+    CERTO, APAGADO,
+    erro("Cauan"), CERTO, APAGADO,
+    erro("Kauã"), CERTO, APAGADO,
+    CERTO, APAGADO,
+    erro("Jau"), CERTO, APAGADO,
+    erro("Kauan Lin"), CERTO, APAGADO,
+];
+
+/** Separado do Hero para só o nome ser redesenhado a cada letra. */
+function NomeDigitado() {
+    return <>{useTypewriter(ROTEIRO)}<span className="caret" /></>;
+}
+
 export default function Hero() {
     const t = TEXTOS[useLanguage().language];
-    const typed = useTypewriter(NOME);
 
     return (
         <section id="inicio" className="relative isolate overflow-hidden">
@@ -55,8 +73,7 @@ export default function Hero() {
                     <h1 className="flex h-16 items-center justify-center font-bold tracking-tight md:h-24 md:justify-start">
                         <span className="sr-only">{NOME}</span>
                         <span aria-hidden="true" className="whitespace-nowrap text-4xl min-[360px]:text-5xl sm:text-6xl lg:text-7xl">
-                            {typed}
-                            <span className="caret" />
+                            <NomeDigitado />
                         </span>
                     </h1>
 

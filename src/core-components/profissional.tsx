@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { CiLocationOn } from "react-icons/ci";
 import { FaAngular, FaBootstrap } from "react-icons/fa";
 import { IoLogoJavascript } from "react-icons/io5";
@@ -6,6 +5,7 @@ import logoEdx from "../assets/images/edx-logo.svg";
 import logoEdxBranco from "../assets/images/edx-logo-branco.svg";
 import ServiceNow from "../assets/icons/ServiceNow_idGUxIPT8-_0.svg?react";
 import AutomationFlow from "../components/automation-flow";
+import LinhaDoTempo from "../components/linha-do-tempo";
 import Section from "../components/section";
 import Tag from "../components/tag";
 import Text from "../components/text";
@@ -101,24 +101,7 @@ export default function Profissional() {
                         </ul>
                     </div>
 
-                    <ol>
-                        {/* O fluxo sobe: começa no cargo mais antigo e chega ao atual */}
-                        {t.cargos.map(({ titulo, periodo, descricao }, i) => (
-                            <li key={titulo} className="relative pb-10 pl-9 last:pb-0">
-                                {i < t.cargos.length - 1 && (
-                                    <span aria-hidden="true" className="flow-line flow-line-up absolute -bottom-1.5 left-[0.4375rem] top-[1.375rem] w-0.5" style={{ "--i": t.cargos.length - 2 - i } as CSSProperties} />
-                                )}
-                                <span
-                                    aria-hidden="true"
-                                    style={{ "--i": t.cargos.length - 1 - i } as CSSProperties}
-                                    className={`flow-dot absolute left-0 top-1.5 h-4 w-4 rounded-full border-2 border-accent ${i === 0 ? "bg-accent" : "bg-surface"}`}
-                                />
-                                <Text as="p" variant="body-sm-bold" className="text-accent">{periodo}</Text>
-                                <Text as="h4" variant="body-md" className="mt-1">{titulo}</Text>
-                                <Text as="p" variant="body-base" className="mt-2">{descricao}</Text>
-                            </li>
-                        ))}
-                    </ol>
+                    <LinhaDoTempo etapas={t.cargos} />
                 </div>
 
                 <div className="border-t border-line px-2 py-7 sm:px-8">

@@ -2,6 +2,7 @@ import Header from "./core-components/header.tsx";
 import Hero from "./core-components/hero.tsx";
 import About from "./core-components/about.tsx";
 import Profissional from "./core-components/profissional.tsx";
+import Academica from "./core-components/academica.tsx";
 import Projects from "./core-components/projects.tsx";
 import Stacks from "./core-components/stacks.tsx";
 import Awards from "./core-components/awards.tsx";
@@ -21,6 +22,7 @@ export default function App() {
                 <Hero />
                 <About />
                 <Profissional />
+                <Academica />
                 <Projects />
                 <Stacks />
                 <Awards />
