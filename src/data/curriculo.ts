@@ -89,7 +89,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         local: "Extreme Digital Experience",
                         periodo: "Fev de 2026 - Dez de 2026",
                         descricao:
-                            "Atuei no desenvolvimento e suporte na plataforma ServiceNow, configurando Business Rules, Client Scripts e Flow Designer. Auxiliei na automação de processos de ITSM, na criação de itens de catálogo e na sustentação de fluxos, garantindo soluções ágeis e alinhadas às melhores práticas. Resolvi mais de 50 incidentes, além de itens de requisição, no time de sustentação.",
+                            "Atuei no desenvolvimento e suporte na plataforma ServiceNow, configurando Business Rules, Client Scripts e Flow Designer. Auxiliei na automação de processos de ITSM, na criação de itens de catálogo e na sustentação de fluxos, garantindo soluções ágeis e alinhadas às melhores práticas. Resolvi mais de 50 incidentes e itens de requisição no time de sustentação.",
                         stacks: "ServiceNow, JavaScript, AngularJS, Bootstrap",
                     },
                 ],
@@ -192,7 +192,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         periodo: "Feb 2026 – Dec 2026",
                         topicos: [
                             "Developed and supported applications on the ServiceNow platform, configuring Business Rules, Client Scripts and Flow Designer.",
-                            "Resolved more than 50 incidents, in addition to requested items, as part of the support team.",
+                            "Resolved more than 50 incidents and requested items as part of the support team.",
                             "Helped automate ITSM processes and create service catalog items.",
                             "Supported and maintained existing flows in line with platform best practices.",
                         ],
