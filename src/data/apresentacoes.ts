@@ -23,6 +23,8 @@ interface Imagem {
     altura: number;
     alt: string;
     credito: string;
+    /** Quem aparece na foto, embaixo dela. */
+    legenda?: { nome: string; texto: string }[];
 }
 
 interface Tecnologia {

@@ -142,7 +142,10 @@ export const LIS: Apresentacao = {
                 },
                 {
                     titulo: "Squad 26",
-                    imagem: { ...FOTOS.squad, alt: "Os oito integrantes do squad sentados em volta de uma mesa com notebooks, de camiseta do Embarque Digital", credito: "Acervo do squad" },
+                    imagem: { ...FOTOS.squad, alt: "Os oito integrantes do squad sentados em volta de uma mesa com notebooks, de camiseta do Embarque Digital", credito: "Acervo do squad", legenda: [
+                        { nome: "À esquerda, do mais perto para o mais longe", texto: "Samuel, Letícia, Rafael e Kauan" },
+                        { nome: "À direita, do mais perto para o mais longe", texto: "Aniele, Thaís, Vitoria e Silas" },
+                    ] },
                 },
             ],
             fim: { titulo: "Agradecemos!", texto: "Uma rede de apoio personalizável na palma da sua mão!" },
@@ -232,7 +235,10 @@ export const LIS: Apresentacao = {
                 },
                 {
                     titulo: "Squad 26",
-                    imagem: { ...FOTOS.squad, alt: "The eight squad members sitting around a table with laptops, wearing Embarque Digital T-shirts", credito: "Squad's collection" },
+                    imagem: { ...FOTOS.squad, alt: "The eight squad members sitting around a table with laptops, wearing Embarque Digital T-shirts", credito: "Squad's collection", legenda: [
+                        { nome: "On the left, from nearest to farthest", texto: "Samuel, Letícia, Rafael and Kauan" },
+                        { nome: "On the right, from nearest to farthest", texto: "Aniele, Thaís, Vitoria and Silas" },
+                    ] },
                 },
             ],
             fim: { titulo: "Thank you!", texto: "A customizable support network in the palm of your hand!" },
@@ -322,7 +328,10 @@ export const LIS: Apresentacao = {
                 },
                 {
                     titulo: "Squad 26",
-                    imagem: { ...FOTOS.squad, alt: "Los ocho integrantes del squad sentados alrededor de una mesa con laptops, con camisetas de Embarque Digital", credito: "Archivo del squad" },
+                    imagem: { ...FOTOS.squad, alt: "Los ocho integrantes del squad sentados alrededor de una mesa con laptops, con camisetas de Embarque Digital", credito: "Archivo del squad", legenda: [
+                        { nome: "A la izquierda, del más cercano al más lejano", texto: "Samuel, Letícia, Rafael y Kauan" },
+                        { nome: "A la derecha, del más cercano al más lejano", texto: "Aniele, Thaís, Vitoria y Silas" },
+                    ] },
                 },
             ],
             fim: { titulo: "¡Gracias!", texto: "¡Una red de apoyo personalizable en la palma de tu mano!" },

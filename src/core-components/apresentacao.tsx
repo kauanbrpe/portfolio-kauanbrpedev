@@ -81,8 +81,13 @@ function Conteudo({ slide: { titulo, frase, imagem, texto, itens, passos, pessoa
             <div className={imagem && !deitada ? "grid items-center gap-6 md:grid-cols-[minmax(0,17rem)_1fr] lg:grid-cols-1 xl:grid-cols-[minmax(0,17rem)_1fr]" : "grid gap-6"}>
                 {imagem && (
                     <figure className={deitada ? "w-full" : "mx-auto w-full max-w-72"} style={deitada ? { maxWidth: Math.min(imagem.largura, imagem.altura * 3) } : undefined}>
-                        <figcaption className="mb-2 text-xs font-semibold text-titulo">{t.creditos}: {imagem.credito}</figcaption>
+                        <p className="mb-2 text-xs font-semibold text-titulo">{t.creditos}: {imagem.credito}</p>
                         <img src={imagem.src} alt={imagem.alt} width={imagem.largura} height={imagem.altura} loading="lazy" className="h-auto w-full rounded-xl border border-line" />
+                        {imagem.legenda && (
+                            <figcaption className="mt-4 space-y-1 leading-7">
+                                {imagem.legenda.map(({ nome, texto }) => <p key={nome}><strong>{nome}:</strong> {texto}</p>)}
+                            </figcaption>
+                        )}
                     </figure>
                 )}
                 {texto && (
