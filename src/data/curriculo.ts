@@ -155,7 +155,7 @@ export const CURRICULO: Translated<Curriculo> = {
                     },
                 ],
             },
-            { titulo: "Idiomas", texto: "Português (nativo), Inglês (básico a intermediário)." },
+            { titulo: "Idiomas", texto: "Português (nativo), Inglês (básico a intermediário), Espanhol (básico)." },
         ],
     },
     en: {
@@ -277,7 +277,7 @@ export const CURRICULO: Translated<Curriculo> = {
                 ],
             },
             { titulo: "Technical Skills", lista: tecnologias("en") },
-            { titulo: "Languages", texto: "Portuguese (Native), English (Basic to Intermediate)" },
+            { titulo: "Languages", texto: "Portuguese (Native), English (Basic to Intermediate), Spanish (Basic)" },
         ],
     },
     es: {
@@ -396,7 +396,7 @@ export const CURRICULO: Translated<Curriculo> = {
             },
             {
                 titulo: "Idiomas",
-                texto: "Portugués (nativo), Inglés (básico a intermedio)",
+                texto: "Portugués (nativo), Inglés (básico a intermedio), Español (básico)",
             },
         ],
     },
