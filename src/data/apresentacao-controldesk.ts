@@ -7,8 +7,6 @@ import type { Apresentacao } from "./apresentacoes";
 
 const EQUIPE = "Arthur Correia, Edmilson Ronaldy, Hugo Henrique, Kauan Henrique, Lucas Matheus, Lucas Silva";
 
-const BEHANCE = "https://www.behance.net/gallery/241011133/ControlDesk-RiseUp-20252-EDX-UNIT-PE-PD";
-
 const FOTOS = {
     formulario: { src: formulario, largura: 680, altura: 391 },
     fluxo: { src: fluxo, largura: 292, altura: 409 },
@@ -27,7 +25,6 @@ export const CONTROLDESK: Apresentacao = {
                 { nome: "Programa", texto: "RiseUp 2025.2, Residência Tecnológica do Porto Digital, com a EDX e o Centro Universitário Tiradentes" },
                 { nome: "Minha parte", texto: "toda a programação: tabelas, Record Producers e fluxos no Flow Designer" },
             ],
-            links: [{ nome: "Behance", url: BEHANCE }],
             slides: [
                 {
                     titulo: "Problemática",
@@ -132,7 +129,6 @@ export const CONTROLDESK: Apresentacao = {
                 { nome: "Program", texto: "RiseUp 2025.2, Porto Digital Technology Residency, with EDX and Centro Universitário Tiradentes" },
                 { nome: "My role", texto: "all of the development: tables, Record Producers and Flow Designer flows" },
             ],
-            links: [{ nome: "Behance", url: BEHANCE }],
             slides: [
                 {
                     titulo: "Problem statement",
@@ -237,7 +233,6 @@ export const CONTROLDESK: Apresentacao = {
                 { nome: "Programa", texto: "RiseUp 2025.2, Residencia Tecnológica de Porto Digital, con EDX y el Centro Universitário Tiradentes" },
                 { nome: "Mi parte", texto: "toda la programación: tablas, Record Producers y flujos en Flow Designer" },
             ],
-            links: [{ nome: "Behance", url: BEHANCE }],
             slides: [
                 {
                     titulo: "Problemática",

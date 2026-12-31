@@ -12,8 +12,6 @@ import type { Apresentacao } from "./apresentacoes";
 const EQUIPE = "Aniele Rodrigues da Silva, Kauan Henrique Silva de Lima, Letícia Guedes Felix, Rafael Demetrio Nicandido, Samuel Souza da Silva, Silas Jose Gomes, Thaís Karol Lima dos Santos, Vitoria Celeste da Silva";
 
 const PROTOTIPO = "https://www.figma.com/proto/toQzfLh2ksor9fki07mFX9/LÍS---Kickoff-2025.1?node-id=0-1";
-const INSTAGRAM = "https://www.instagram.com/lis_mulher/";
-const BEHANCE = "https://www.behance.net/gallery/228664279/LIS-Kickoff-20251-UNIT-Pernambuco-Porto-Digital";
 
 const FOTOS = {
     calendarios: { src: calendarios, largura: 900, altura: 840 },
@@ -67,7 +65,7 @@ export const LIS: Apresentacao = {
                 { nome: "Tema", texto: "ODS 3: Saúde e Bem-Estar" },
                 { nome: "Minha parte", texto: "design do projeto: Figma, slide e posts da rede social" },
             ],
-            links: [{ nome: "Ver protótipo no Figma", url: PROTOTIPO }, { nome: "Instagram", url: INSTAGRAM }, { nome: "Behance", url: BEHANCE }],
+            links: [{ nome: "Ver protótipo no Figma", url: PROTOTIPO }],
             slides: [
                 {
                     titulo: "Problema",
@@ -157,7 +155,7 @@ export const LIS: Apresentacao = {
                 { nome: "Theme", texto: "SDG 3: Good Health and Well-Being" },
                 { nome: "My role", texto: "project design: Figma prototype, slide deck and social media posts" },
             ],
-            links: [{ nome: "View Figma prototype", url: PROTOTIPO }, { nome: "Instagram", url: INSTAGRAM }, { nome: "Behance", url: BEHANCE }],
+            links: [{ nome: "View Figma prototype", url: PROTOTIPO }],
             slides: [
                 {
                     titulo: "Problem",
@@ -247,7 +245,7 @@ export const LIS: Apresentacao = {
                 { nome: "Tema", texto: "ODS 3: Salud y Bienestar" },
                 { nome: "Mi parte", texto: "diseño del proyecto: Figma, presentación y publicaciones en redes sociales" },
             ],
-            links: [{ nome: "Ver prototipo en Figma", url: PROTOTIPO }, { nome: "Instagram", url: INSTAGRAM }, { nome: "Behance", url: BEHANCE }],
+            links: [{ nome: "Ver prototipo en Figma", url: PROTOTIPO }],
             slides: [
                 {
                     titulo: "Problema",
