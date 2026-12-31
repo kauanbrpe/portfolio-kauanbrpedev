@@ -12,7 +12,7 @@ const TEXTOS = {
         voltar: "Voltar ao início",
         stacks: "Stacks",
         baixar: "Baixar em PDF",
-        behance: "Ver projeto no Behance",
+        projeto: "Ver projeto",
         gerando: "Gerando PDF...",
         erro: "Não foi possível gerar o PDF. Verifique a conexão e tente de novo.",
     },
@@ -21,7 +21,7 @@ const TEXTOS = {
         voltar: "Back to home",
         stacks: "Stacks",
         baixar: "Download PDF",
-        behance: "View project on Behance",
+        projeto: "View project",
         gerando: "Creating PDF...",
         erro: "The PDF could not be created. Check your connection and try again.",
     },
@@ -30,7 +30,7 @@ const TEXTOS = {
         voltar: "Volver al inicio",
         stacks: "Tecnologías",
         baixar: "Descargar PDF",
-        behance: "Ver proyecto en Behance",
+        projeto: "Ver proyecto",
         gerando: "Generando PDF...",
         erro: "No se pudo generar el PDF. Revisa tu conexión e inténtalo de nuevo.",
     },
@@ -115,9 +115,9 @@ export default function Curriculo() {
                                                         {item.topicos.map((topico) => <li key={topico}>{topico}</li>)}
                                                     </ul>
                                                 )}
-                                                {item.behance && (
+                                                {item.pagina && (
                                                     <p className="text-sm">
-                                                        <a href={item.behance} target="_blank" rel="noopener noreferrer" className="inline-block py-1 font-medium text-accent underline-offset-4 hover:underline">{t.behance}</a>
+                                                        <a href={item.pagina} data-transicao className="inline-block py-1 font-medium text-accent underline-offset-4 hover:underline">{t.projeto}</a>
                                                     </p>
                                                 )}
                                                 {item.stacks && <p className="mt-1 text-sm italic text-muted">{t.stacks}: {item.stacks}.</p>}

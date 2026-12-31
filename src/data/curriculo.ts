@@ -16,8 +16,8 @@ interface Item {
     descricao?: string;
     topicos?: string[];
     stacks?: string;
-    /** Página do projeto no Behance. */
-    behance?: string;
+    /** Página do projeto neste site: "/projetos/lis". */
+    pagina?: string;
 }
 
 export interface Secao {
@@ -47,12 +47,10 @@ const tecnologias = (language: Language) =>
         valores: items.map(({ name }) => name).join(", "),
     }));
 
-const SITE = { texto: "dev.kauanbrpe.com.br", href: "https://dev.kauanbrpe.com.br/" };
+export const SITE = { texto: "dev.kauanbrpe.com.br", href: "https://dev.kauanbrpe.com.br/" };
 const EMAIL = { texto: "dev@kauanbrpe.com.br", href: "mailto:dev@kauanbrpe.com.br" };
 const LINKEDIN = { nome: "LinkedIn", texto: "/in/kauanbrpe", href: "https://www.linkedin.com/in/kauanbrpe/" };
 const GITHUB = { nome: "GitHub", texto: "/kauanbrpe", href: "https://github.com/kauanbrpe" };
-const BEHANCE_LIS = "https://www.behance.net/gallery/228664279/LIS-Kickoff-20251-UNIT-Pernambuco-Porto-Digital";
-const BEHANCE_CONTROLDESK = "https://www.behance.net/gallery/241011133/ControlDesk-RiseUp-20252-EDX-UNIT-PE-PD";
 const STACKS_ROMEUCONNECT = "Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Prisma, MongoDB, Mongoose, JWT, Zod, Vercel AI SDK";
 const TELEFONE = "tel:+5581984313288";
 
@@ -107,7 +105,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         descricao:
                             "Fui o responsável pelo design de um aplicativo focado no bem-estar da mulher. Ele oferece calendários detalhados para monitorar os ciclos menstrual, folicular, de ovulação e lúteo, além de um modo parceiro, para que um amigo, um familiar ou o próprio parceiro acompanhe e compreenda o estado de sua companheira.",
                         stacks: "Figma, Design Thinking",
-                        behance: BEHANCE_LIS,
+                        pagina: "/projetos/lis",
                     },
                     {
                         titulo: "ControlDesk",
@@ -117,7 +115,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         descricao:
                             "Fui o responsável por toda a programação de um sistema de requisição de equipamentos de TI na plataforma ServiceNow: tabelas, Record Producers e fluxos no Flow Designer. As automações informam ao usuário final em qual etapa está a sua solicitação.",
                         stacks: "ServiceNow, JavaScript",
-                        behance: BEHANCE_CONTROLDESK,
+                        pagina: "/projetos/controldesk",
                     },
                     {
                         titulo: "Tech Voz",
@@ -236,7 +234,7 @@ export const CURRICULO: Translated<Curriculo> = {
                             "Automated status updates so end users know which stage their request is at.",
                         ],
                         stacks: "ServiceNow, JavaScript",
-                        behance: BEHANCE_CONTROLDESK,
+                        pagina: "/projetos/controldesk",
                     },
                     {
                         titulo: "LÍS",
@@ -247,7 +245,7 @@ export const CURRICULO: Translated<Curriculo> = {
                             "Designed a women's health app with detailed menstrual cycle calendars and a partner mode for friends, relatives and partners.",
                         ],
                         stacks: "Figma, Design Thinking",
-                        behance: BEHANCE_LIS,
+                        pagina: "/projetos/lis",
                     },
                 ],
             },
@@ -358,7 +356,7 @@ export const CURRICULO: Translated<Curriculo> = {
                             "Automaticé los avisos de estado para que el usuario final sepa en qué etapa está su solicitud.",
                         ],
                         stacks: "ServiceNow, JavaScript",
-                        behance: BEHANCE_CONTROLDESK,
+                        pagina: "/projetos/controldesk",
                     },
                     {
                         titulo: "LÍS",
@@ -369,7 +367,7 @@ export const CURRICULO: Translated<Curriculo> = {
                             "Diseñé una aplicación de salud de la mujer con calendarios detallados del ciclo menstrual y un modo pareja.",
                         ],
                         stacks: "Figma, Design Thinking",
-                        behance: BEHANCE_LIS,
+                        pagina: "/projetos/lis",
                     },
                 ],
             },
