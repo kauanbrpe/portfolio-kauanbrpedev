@@ -51,6 +51,7 @@ const ROTEIRO = [
     CERTO, APAGADO,
     erro("Jau"), CERTO, APAGADO,
     erro("Kauan Lin"), CERTO, APAGADO,
+    erro("Cauã"), CERTO, APAGADO,
 ];
 
 /** Separado do Hero para só o nome ser redesenhado a cada letra. */
