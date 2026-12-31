@@ -129,7 +129,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         detalhe: "Experiência Extensionista II",
                         periodo: "Ago de 2026 - Dez de 2026",
                         descricao:
-                            "Sistema de gestão das Obras Sociais Padre Romeu da Fonte, ONG sem fins lucrativos do Recife. Fui o responsável pela estrutura do projeto, pela escolha das tecnologias e pela programação do back-end, além de fazer a ponte entre a equipe e a organização.",
+                            "Sistema de gestão das Obras Sociais Padre Romeu da Fonte, ONG sem fins lucrativos do Recife. Fui o responsável pela estrutura do projeto, pela escolha das tecnologias e pela programação do back-end, além de fazer a ponte entre a equipe e a organização. Também desenvolvi um chatbot com IA que apresenta as ações e os serviços da ONG aos assistidos.",
                         stacks: STACKS_ROMEUCONNECT,
                     },
                 ],
@@ -209,6 +209,7 @@ export const CURRICULO: Translated<Curriculo> = {
                         periodo: "Aug 2026 – Dec 2026",
                         topicos: [
                             "Designed the project structure, selected the tech stack and developed the back end of a management system for Obras Sociais Padre Romeu da Fonte, a nonprofit in Recife.",
+                            "Built an AI chatbot that presents the organization's work and services to the people it serves.",
                             "Served as the liaison between the project team and the organization.",
                         ],
                         stacks: STACKS_ROMEUCONNECT,

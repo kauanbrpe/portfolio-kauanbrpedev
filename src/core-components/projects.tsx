@@ -55,7 +55,7 @@ const TEXTOS = {
             result: "Experiência Extensionista II - Centro Universitário Tiradentes de Pernambuco",
             paragraphs: [
                 "O projeto consiste no desenvolvimento do Sistema das Obras Sociais Padre Romeu da Fonte, uma ONG sem fins lucrativos localizada no bairro da Torre, Zona Oeste do Recife.",
-                "Fui o responsável por toda a estrutura do projeto, pela escolha das tecnologias e pela programação do back-end, além de fazer a ponte entre os integrantes do projeto e a organização. O sistema usa Next.js, React, TypeScript e Tailwind CSS, com PostgreSQL e MongoDB como bancos de dados.",
+                "Fui o responsável por toda a estrutura do projeto, pela escolha das tecnologias e pela programação do back-end, além de fazer a ponte entre os integrantes do projeto e a organização. O sistema usa Next.js, React, TypeScript e Tailwind CSS, com PostgreSQL e MongoDB como bancos de dados. Também desenvolvi o chatbot com inteligência artificial da organização, que apresenta tudo o que ela faz e proporciona aos seus assistidos.",
                 "O sistema foi desenvolvido para modernizar e fortalecer o impacto social da instituição que orgulhosamente carrega o nome do Padre Romeu da Fonte. Reconhecido por sua profunda dedicação às causas sociais e pelo olhar atento aos mais vulneráveis, Padre Romeu deixou um legado eterno de solidariedade, fé e transformação comunitária.",
                 "Este sistema nasce com o propósito de honrar essa memória, utilizando a tecnologia como ferramenta para otimizar os processos da ONG, ampliar o alcance de suas ações e garantir que o amor ao próximo, que sempre guiou a vida do Padre Romeu, continue gerando frutos e transformando realidades.",
             ],
@@ -105,7 +105,7 @@ const TEXTOS = {
             result: "Community Outreach Project II - Centro Universitário Tiradentes de Pernambuco",
             paragraphs: [
                 "The project is the development of a system for Obras Sociais Padre Romeu da Fonte, a nonprofit organization located in the Torre neighborhood, in the West Zone of Recife.",
-                "I was responsible for the entire project structure, the choice of tech stack and the back-end development, and I also served as the liaison between the project team and the organization. The system uses Next.js, React, TypeScript and Tailwind CSS, with PostgreSQL and MongoDB as databases.",
+                "I was responsible for the entire project structure, the choice of tech stack and the back-end development, and I also served as the liaison between the project team and the organization. The system uses Next.js, React, TypeScript and Tailwind CSS, with PostgreSQL and MongoDB as databases. I also built the organization's AI chatbot, which presents everything it does and provides for the people it serves.",
                 "The system was developed to modernize and strengthen the social impact of the institution that proudly bears the name of Father Romeu da Fonte. Known for his deep dedication to social causes and his care for the most vulnerable, Father Romeu left a lasting legacy of solidarity, faith and community transformation.",
                 "This system was created to honor that memory, using technology to streamline the NGO's processes, extend the reach of its work and ensure that the love for others that always guided Father Romeu's life keeps bearing fruit and transforming lives.",
             ],
