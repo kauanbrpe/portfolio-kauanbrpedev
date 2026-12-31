@@ -62,7 +62,10 @@ export default function Academica() {
 
     // Quem realiza o programa; como na logo da Unit, coloridas no tema claro e brancas no escuro
     const realizacao = (
-        <>
+        <div className="mt-5 w-fit">
+            <Button href={SITE_DO_PROGRAMA} target="_blank" rel="noopener noreferrer" data-transicao variant="secondary" size="small" className="w-full whitespace-nowrap max-sm:px-2 max-sm:text-[0.8125rem]">
+                {t.oQueE}
+            </Button>
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <img src={logoEmbarque} alt="Embarque Digital" width={850} height={283} loading="lazy" className="h-9 w-auto [[data-theme=dark]_&]:hidden" />
                 <img src={logoEmbarqueBranco} alt="Embarque Digital" width={850} height={283} loading="lazy" className="hidden h-9 w-auto [[data-theme=dark]_&]:block" />
@@ -77,10 +80,7 @@ export default function Academica() {
                     <img src={logoRecifeBranco} alt={t.prefeitura} width={720} height={169} loading="lazy" className="hidden h-7 w-auto [[data-theme=dark]_&]:block" />
                 </div>
             </div>
-            <Button href={SITE_DO_PROGRAMA} target="_blank" rel="noopener noreferrer" data-transicao variant="secondary" size="small" className="mt-6 whitespace-nowrap max-sm:px-3 max-sm:text-[0.8125rem]">
-                {t.oQueE}
-            </Button>
-        </>
+        </div>
     );
 
     return (
