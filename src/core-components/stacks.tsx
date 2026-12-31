@@ -15,11 +15,16 @@ import { GrMysql } from "react-icons/gr";
 import { IoLogoCss3, IoLogoJavascript, IoLogoVercel } from "react-icons/io5";
 import { PiMicrosoftExcelLogoFill } from "react-icons/pi";
 import { RiTailwindCssFill } from "react-icons/ri";
-import { SiDotnet, SiExpress, SiFlask, SiN8N, SiNextdotjs, SiPostgresql, SiPostman, SiRender, SiScalar, SiSqlite, SiSwagger, SiTypescript } from "react-icons/si";
+import { SiDotnet, SiExpress, SiFlask, SiGooglesheets, SiN8N, SiNextdotjs, SiPostgresql, SiPostman, SiRender, SiScalar, SiSqlite, SiSwagger, SiTypescript } from "react-icons/si";
+
+interface Tech {
+    name: string;
+    icon: FC<ComponentProps<"svg">>;
+}
 
 interface Category {
     title: string;
-    items: { name: string; icon: FC<ComponentProps<"svg">> }[];
+    items: (Tech & { pair?: Tech })[];
 }
 
 /* Mesmas categorias e ordem do README do perfil no GitHub */
@@ -29,7 +34,7 @@ const STACK_CATEGORIES: Category[] = [
         items: [
             { name: "ServiceNow", icon: ServiceNow },
             { name: "n8n", icon: SiN8N },
-            { name: "Excel", icon: PiMicrosoftExcelLogoFill },
+            { name: "Excel", icon: PiMicrosoftExcelLogoFill, pair: { name: "Google Sheets", icon: SiGooglesheets } },
             { name: "Power BI", icon: PowerBi },
         ],
     },
@@ -105,8 +110,8 @@ export default function Stacks() {
                     <div key={title} className="reveal grid gap-4 py-6 first:pt-0 last:pb-0 md:grid-cols-[15rem_1fr] md:gap-8">
                         <Text as="h3" variant="body-md" className="md:pt-1.5">{title}</Text>
                         <ul className="flex flex-wrap gap-2.5">
-                            {items.map(({ name, icon }) => (
-                                <Tag key={name} icon={icon}>{name}</Tag>
+                            {items.map(({ name, icon, pair }) => (
+                                <Tag key={name} icon={icon} pair={pair}>{name}</Tag>
                             ))}
                         </ul>
                     </div>
