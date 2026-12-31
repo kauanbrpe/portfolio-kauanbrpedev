@@ -1,9 +1,10 @@
-import { useId, useState, type ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 import logoControlDesk from "../assets/images/Imagem do WhatsApp de 2025-11-26 à(s) 13.47.51_b063add1-depositphotos-bgremover (1).png";
 import imgPadreRomeu from "../assets/images/486772425_2180222339102982_6590822658095949303_n.jpg";
 import logoLis from "../assets/images/LIS LOGO SEM FUNDO.png";
 import logoObrasSociais from "../assets/images/romeuconnect-logo.webp";
 import Button from "../components/button";
+import Modal from "../components/modal";
 import Section from "../components/section";
 import Text from "../components/text";
 
@@ -17,41 +18,59 @@ interface ProjectProps {
     url?: string;
     /** Conteúdo extra no fim do cartão. */
     footer?: ReactNode;
-    /** O primeiro parágrafo fica sempre visível; os outros abrem em "Ler mais". */
+    /** O primeiro parágrafo fica sempre visível; o texto completo abre na janela de "Ler mais". */
     children: ReactNode;
 }
 
 function Project({ title, subtitle, logo, logoBackground, result, url, footer, children }: ProjectProps) {
-    const [open, setOpen] = useState(false);
-    const textId = useId();
+    const modal = useRef<HTMLDialogElement>(null);
+    const titleId = useId();
+
+    const subtitleLine = (
+        <Text as="p" variant="body-sm-bold" className="mt-1 text-accent">{subtitle}</Text>
+    );
+    const highlight = (
+        <Text as="p" variant="body-sm-bold" className="mb-5 mt-4 border-l-4 border-accent pl-3">{result}</Text>
+    );
 
     return (
-        <article className="reveal flex flex-col overflow-hidden rounded-2xl border border-line bg-surface sm:flex-row xl:min-h-[30rem]">
-            <div className={`flex h-52 shrink-0 items-center justify-center p-4 sm:h-auto sm:w-44 lg:w-56 xl:w-44 ${logoBackground}`}>{logo}</div>
+        <>
+            <article className="reveal flex flex-col overflow-hidden rounded-2xl border border-line bg-surface sm:flex-row xl:min-h-[30rem]">
+                <div className={`flex h-52 shrink-0 items-center justify-center p-4 sm:h-auto sm:w-44 lg:w-56 xl:w-44 ${logoBackground}`}>{logo}</div>
 
-            <div className="flex min-w-0 grow flex-col p-5 sm:p-6">
-                <Text as="h3" variant="body-bold-title-pages">{title}</Text>
-                <Text as="p" variant="body-sm-bold" className="mt-1 text-accent">{subtitle}</Text>
-                <div id={textId} className={`mt-4 space-y-3 text-[0.9375rem] leading-6 ${open ? "" : "[&>p:not(:first-child)]:hidden"}`}>
-                    {children}
+                <div className="flex min-w-0 grow flex-col p-5 sm:p-6">
+                    <Text as="h3" variant="body-bold-title-pages">{title}</Text>
+                    {subtitleLine}
+                    <div className="mt-4 text-[0.9375rem] leading-6 [&>p:not(:first-child)]:hidden">{children}</div>
+                    {highlight}
+                    {footer}
+                    <div className="mt-auto flex flex-wrap gap-2.5">
+                        {url && <Button href={url} size="small">Confira o projeto</Button>}
+                        <Button
+                            variant="secondary"
+                            size="small"
+                            aria-haspopup="dialog"
+                            aria-label={`Ler mais sobre ${title}`}
+                            onClick={() => modal.current?.showModal()}
+                        >
+                            Ler mais
+                        </Button>
+                    </div>
                 </div>
-                <Text as="p" variant="body-sm-bold" className="mb-5 mt-4 border-l-4 border-accent pl-3">{result}</Text>
-                {footer}
-                <div className="mt-auto flex flex-wrap gap-2.5">
-                    {url && <Button href={url} size="small">Confira o projeto</Button>}
-                    <Button
-                        variant="secondary"
-                        size="small"
-                        aria-expanded={open}
-                        aria-controls={textId}
-                        aria-label={`${open ? "Ler menos" : "Ler mais"} sobre ${title}`}
-                        onClick={() => setOpen((current) => !current)}
-                    >
-                        {open ? "Ler menos" : "Ler mais"}
-                    </Button>
+            </article>
+
+            <Modal ref={modal} labelledBy={titleId}>
+                <div className={`flex h-44 items-center justify-center p-4 sm:h-52 [&>img]:h-full [&>img]:w-auto [&>img]:object-contain ${logoBackground}`}>{logo}</div>
+                <div className="p-5 sm:p-8">
+                    <h3 id={titleId} className="text-2xl font-bold tracking-tight md:text-3xl">{title}</h3>
+                    {subtitleLine}
+                    <div className="mt-5 space-y-4 leading-7">{children}</div>
+                    {highlight}
+                    {footer}
+                    {url && <Button href={url} className="w-full sm:w-auto">Confira o projeto</Button>}
                 </div>
-            </div>
-        </article>
+            </Modal>
+        </>
     );
 }
 
