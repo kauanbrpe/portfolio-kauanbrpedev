@@ -1,42 +1,53 @@
-import Text from "../components/text";
-import Button from "../components/button";
-import { IoIosBusiness } from "react-icons/io";
 import { CiLocationOn } from "react-icons/ci";
 import { FaCalendarAlt } from "react-icons/fa";
+import { IoIosBusiness } from "react-icons/io";
+import AutomationFlow from "../components/automation-flow";
+import Section from "../components/section";
+import Tag from "../components/tag";
+import Text from "../components/text";
+
+const DETALHES = [
+    { icon: IoIosBusiness, texto: "Extreme Digital Experience" },
+    { icon: CiLocationOn, texto: "Recife, Pernambuco" },
+    { icon: FaCalendarAlt, texto: "Fevereiro 2026 - Presente" },
+];
 
 export default function Profissional() {
     return (
-        <section id="experiencia" className="bg-black text-white py-10">
-            <div className="max-w-5xl mx-auto px-6">
-                <Text as="h2" variant="body-bold-title-pages" className="text-2xl md:text-4xl text-center mb-12">
-                    Experiência Profissional
-                </Text>
-            </div>
+        <Section id="experiencia" title="Experiência Profissional">
+            <article className="reveal overflow-hidden rounded-2xl border border-line bg-surface">
+                <div className="grid gap-8 p-5 sm:p-8 md:grid-cols-[1fr_1.6fr] md:gap-12">
+                    <div>
+                        <Text as="h3" variant="body-bold-title-pages">Desenvolvedor ServiceNow</Text>
+                        <ul className="mt-5 space-y-3">
+                            {DETALHES.map(({ icon: Icon, texto }) => (
+                                <li key={texto} className="flex items-center gap-3 text-muted">
+                                    <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
+                                    {texto}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
 
-            <div className="bg-black max-w-5xl mx-auto px-6 gap-4 space-y-3 py-5 rounded-2xl border border-white">
-                <div className="">
-                    <Text variant="body-md" className="border-l-6 border-l-white pl-2">Desenvolvedor ServiceNow</Text>
+                    <div>
+                        <Text as="p" variant="body-base">
+                            Atuo no desenvolvimento de aplicações na plataforma ServiceNow, apoiando a parametrização de ferramentas,
+                            funcionalidades e interfaces, além de auxiliar na implementação de fluxos de trabalho e no
+                            desenvolvimento de soluções na plataforma.
+                        </Text>
+                        <Text as="h4" variant="body-sm-bold" className="mb-3 mt-6">Tecnologias</Text>
+                        <ul className="flex flex-wrap gap-2.5">
+                            <Tag>JavaScript</Tag>
+                            <Tag>AngularJS</Tag>
+                            <Tag>ServiceNow</Tag>
+                        </ul>
+                    </div>
                 </div>
-                <IoIosBusiness size={24} className="inline-block mb-1 mr-2" />
-                <Text>Extreme Digital Experience</Text>
-                <br />
-                <CiLocationOn size={24} className="inline-block mb-1 mr-2" />
-                <Text>Recife, Pernambuco</Text>
-                <br />
-                <FaCalendarAlt size={24} className="inline-block mb-1 mr-2" />
-                <Text variant="body-small">Fevereiro 2026 - Presente</Text>
-                <br />
-                <br />
-                <Text variant="body-sm">Atuo no desenvolvimento de aplicações na plataforma ServiceNow e envolve apoiar a parametrização de ferramentas, funcionalidades e interfaces, além de auxiliar na implementação de fluxos de trabalho e no desenvolvimento de soluções na plataforma.</Text>
-                <br />
-                <br />
-                <Text variant="body-sm">Tecnologias:</Text>
-                <div className="flex gap-3 py-2 items-center">
-                    <Button variant="primary" size="small">JavaScript</Button>
-                    <Button variant="primary" size="small">Angular.js</Button>
-                    <Button variant="primary" size="small">ServiceNow</Button>
+
+                <div className="border-t border-line px-2 py-7 sm:px-8">
+                    <AutomationFlow />
                 </div>
-            </div>
-        </section>
-    )  
+            </article>
+        </Section>
+    );
 }

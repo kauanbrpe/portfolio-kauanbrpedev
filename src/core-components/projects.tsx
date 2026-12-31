@@ -1,115 +1,133 @@
-import Text from "../components/text";
-import logoLis from "../assets/images/LIS LOGO SEM FUNDO.png"
-import logoControlDesk from "../assets/images/Imagem do WhatsApp de 2025-11-26 à(s) 13.47.51_b063add1-depositphotos-bgremover (1).png"
+import type { ReactNode } from "react";
+import logoControlDesk from "../assets/images/Imagem do WhatsApp de 2025-11-26 à(s) 13.47.51_b063add1-depositphotos-bgremover (1).png";
+import imgPadreRomeu from "../assets/images/486772425_2180222339102982_6590822658095949303_n.jpg";
+import logoLis from "../assets/images/LIS LOGO SEM FUNDO.png";
+import logoObrasSociais from "../assets/images/romeuconnect-logo.png";
 import Button from "../components/button";
+import Section from "../components/section";
+import Text from "../components/text";
+
+interface ProjectProps {
+    title: string;
+    subtitle: string;
+    logo: ReactNode;
+    /** Cor de fundo do logo: é a mesma nos dois temas, para o logo sempre aparecer. */
+    logoBackground: string;
+    result: string;
+    url?: string;
+    tribute?: ReactNode;
+    children: ReactNode;
+}
+
+function Project({ title, subtitle, logo, logoBackground, result, url, tribute, children }: ProjectProps) {
+    return (
+        <article className="reveal grid overflow-hidden rounded-2xl border border-line bg-surface md:grid-cols-[18rem_1fr]">
+            <div className={`flex min-h-52 items-center justify-center p-8 ${logoBackground}`}>{logo}</div>
+
+            <div className="p-5 sm:p-8">
+                <Text as="h3" variant="body-bold-title-pages">{title}</Text>
+                <Text as="p" variant="body-md-bold" className="mt-1 text-accent">{subtitle}</Text>
+                <div className="mt-5 space-y-4 leading-7">{children}</div>
+                <Text as="p" variant="body-md-bold" className="mt-5 border-l-4 border-accent pl-3">{result}</Text>
+                {url && (
+                    <Button href={url} variant="secondary" className="mt-6 w-full sm:w-auto">Confira o projeto</Button>
+                )}
+                {tribute}
+            </div>
+        </article>
+    );
+}
 
 export default function Projects() {
     return (
-        <section id="projeto" className="bg-black-initial text-white py-10">
-            <div className="max-w-5xl mx-auto px-6">
-                <Text
-                as="h2"
-                variant="body-bold-title-pages"
-                className="text-2xl md:text-4xl text-center mb-12"
+        <Section id="projeto" title="Projetos">
+            <div className="space-y-6 md:space-y-8">
+                <Project
+                    title="LÍS"
+                    subtitle="Saúde da Mulher"
+                    logo={<img src={logoLis} alt="Logo LÍS" loading="lazy" className="h-48 w-auto" />}
+                    logoBackground="bg-[#6b1f3d]"
+                    result="7ª colocação no Demoday do Kickoff 2025.1"
+                    url="https://www.behance.net/gallery/228664279/LIS-Kickoff-20251-UNIT-Pernambuco-Porto-Digital"
                 >
-                Projetos
-                </Text>
+                    <p>
+                        A LÍS é um aplicativo focado no bem-estar da mulher. Ele oferece calendários detalhados para monitorar os
+                        ciclos menstrual, folicular, de ovulação e lúteo. Além disso, inclui um modo parceiro, permitindo que um
+                        amigo, um familiar ou o próprio parceiro acompanhe e compreenda o estado de sua companheira, promovendo o
+                        apoio mútuo.
+                    </p>
+                    <p>
+                        Fui o responsável pelo design do projeto, fazendo o Figma, o slide e os posts da rede social.
+                    </p>
+                    <p>
+                        Esse projeto foi finalista do Demoday do Kickoff 2025.1, representando, com mais dois projetos, o Centro
+                        Universitário Tiradentes - Recife. No segundo semestre de 2025, a LÍS foi uma das selecionadas para
+                        apresentar na Arena Educação no REC'n'Play 2025, o maior evento gratuito de tecnologia do Brasil.
+                    </p>
+                </Project>
 
-                <div className="space-y-4">
-                <div className="flex">
-                    <Text
-                    variant="body-bold-title-pages"
-                    className="inline-block border-l-6 border-l-white pl-2"
-                    >
-                    LÍS | Saúde da Mulher
-                    </Text>
-                </div>
+                <Project
+                    title="ControlDesk"
+                    subtitle="Requisição de equipamentos de TI"
+                    logo={<img src={logoControlDesk} alt="Logo ControlDesk" loading="lazy" className="w-60" />}
+                    logoBackground="bg-[#e9eff4]"
+                    result="4ª colocação no SkillUp da EDX 2025.2"
+                    url="https://www.behance.net/gallery/241011133/ControlDesk-RiseUp-20252-EDX-UNIT-PE-PD"
+                >
+                    <p>
+                        O ControlDesk é uma aplicação voltada para requisição de equipamentos de TI, feita na ServiceNow, com
+                        automações que informam ao usuário final em qual etapa está a sua solicitação. Esse projeto foi um desafio
+                        proposto pela Extreme Digital Experience, pela Residência Tecnológica do Porto Digital.
+                    </p>
+                    <p>
+                        Fui o responsável por toda a programação do projeto, desde as tabelas e Record Producers até os Flow
+                        Designers para automação da aplicação.
+                    </p>
+                </Project>
 
-                <div className="flex flex-col md:flex-row items-center md:items-start md:space-x-5 space-y-4 md:space-y-0 py-5">
-                    <img
-                    src={logoLis}
-                    alt="Logo LÍS"
-                    className="w-[130px] h-[173.25px] shrink-0 object-contain"
-                    />
-                    <Text as="p" variant="body-small" className="text-center md:text-left">
-                    A LÍS é um aplicativo que é focado no bem-estar da mulher. Ele
-                    oferece calendários detalhados para monitorar os ciclos menstrual,
-                    folicular, de ovulação e lúteo. Além disso, inclui um modo
-                    parceiro, permitindo que um amigo, um familiar ou o próprio
-                    parceiro acompanhe e compreenda o estado de sua companheira,
-                    promovendo o apoio mútuo.
-                    <br />
-                    <br />
-                    Fui o responsável pelo design do projeto, fazendo o Figma, o Slide e
-                    os post's da Rede Social.
-                    <br />
-                    <br /> Esse projeto foi finalista do Demoday do Kickoff 2025.1,
-                    representando, com mais dois projetos, o Centro Universitário
-                    Tiradentes - Recife, ficando na 7º colocação.
-                    <br />
-                    <br />
-                    No segundo semestre de 2025, a LÍS foi uma das selecionadas para
-                    apresentar na Arena Educação no REC'n'Play 2025, o maior evento
-                    gratuito de tecnologia do Brasil.
-                    </Text>
-                </div>
-
-                <div className="flex justify-center">
-                    <a
-                    href="https://www.behance.net/gallery/228664279/LIS-Kickoff-20251-UNIT-Pernambuco-Porto-Digital"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >
-                    <Button variant="secondary">Confira o projeto</Button>
-                    </a>
-                </div>
-                </div>
-
-                <div className="border-t border-white my-8"></div>
-
-                <div className="space-y-4 py-5">
-                <div className="flex">
-                    <Text
-                    variant="body-bold-title-pages"
-                    className="inline-block border-l-6 border-l-white pl-2"
-                    >
-                    ControlDesk
-                    </Text>
-                </div>
-
-                <div className="flex flex-col md:flex-row items-center md:items-start md:space-x-6 space-y-4 md:space-y-0 py-5">
-                    <img
-                    src={logoControlDesk}
-                    alt="Logo ControlDesk"
-                    className="w-[175px] h-[171.25px] shrink-0 object-contain"
-                    />
-                    <Text as="p" variant="body-small" className="text-center md:text-left">
-                    O ControlDesk é uma aplicação voltada para requisição de
-                    Equipamentos de TI, com a automação proposta pela ServiceNow, contêm
-                    automações que informa ao usuário final em qual parte da sua
-                    solicitação ela está. Esse projeto foi um Desafio proposto pela Extreme Digital Experiencie, pela Residência Tecnológica do Porto Digital.
-                    <br />
-                    <br />
-                    Fui o responsável por toda a programação do projeto, desde das
-                    tabelas e Record Producers até os Flow Designers para automação da
-                    aplicação.
-                    <br />
-                    <br />
-                    Esse projeto ficou na 4º colocação no SkillUp da EDX 2025.2.
-                    </Text>
-                </div>
-
-                <div className="flex justify-center">
-                    <a
-                    href="https://www.behance.net/gallery/241011133/ControlDesk-RiseUp-20252-EDX-UNIT-PE-PD"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >
-                    <Button variant="secondary">Confira o projeto</Button>
-                    </a>
-                </div>
-                </div>
+                <Project
+                    title="RomeuConnect"
+                    subtitle="Sistema das Obras Sociais Padre Romeu da Fonte"
+                    logo={<img src={logoObrasSociais} alt="Logo das Obras Sociais Padre Romeu da Fonte" width={220} height={245} loading="lazy" />}
+                    logoBackground="bg-[#f5f5f5]"
+                    result="Experiência Extensionista II - Centro Universitário Tiradentes de Pernambuco"
+                    tribute={
+                        <figure className="mt-8 flex flex-col items-center gap-5 border-t border-line pt-8 text-center sm:flex-row sm:text-left">
+                            <img
+                                src={imgPadreRomeu}
+                                alt="Kauan, ainda criança, abraçado com Padre Romeu"
+                                width={294}
+                                height={294}
+                                loading="lazy"
+                                className="h-44 w-44 shrink-0 rounded-2xl"
+                            />
+                            <div>
+                                <Text as="h4" variant="body-md">Meu Padre é Romeu</Text>
+                                <blockquote className="mt-2 italic leading-7">
+                                    A Torre é minha vida; se eu sair daqui um dia, que eu saia sem falar mais
+                                </blockquote>
+                                <figcaption className="mt-1 text-sm text-muted">Romeu da Fonte</figcaption>
+                            </div>
+                        </figure>
+                    }
+                >
+                    <p>
+                        O projeto consiste no desenvolvimento do Sistema das Obras Sociais Padre Romeu da Fonte, uma ONG sem fins
+                        lucrativos localizada no bairro da Torre, Zona Oeste do Recife.
+                    </p>
+                    <p>
+                        Ele foi desenvolvido para modernizar e fortalecer o impacto social da instituição que orgulhosamente
+                        carrega o nome do Padre Romeu da Fonte. Reconhecido por sua profunda dedicação às causas sociais e pelo
+                        olhar atento aos mais vulneráveis, Padre Romeu deixou um legado eterno de solidariedade, fé e transformação
+                        comunitária.
+                    </p>
+                    <p>
+                        Este sistema nasce com o propósito de honrar essa memória, utilizando a tecnologia como ferramenta para
+                        otimizar os processos da ONG, ampliar o alcance de suas ações e garantir que o amor ao próximo, que sempre
+                        guiou a vida do Padre Romeu, continue gerando frutos e transformando realidades.
+                    </p>
+                </Project>
             </div>
-        </section>
-    )
+        </Section>
+    );
 }

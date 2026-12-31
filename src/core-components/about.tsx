@@ -1,66 +1,48 @@
-import Text from "../components/text";
 import imgKauanPequeno from "../assets/images/186141320_1210295672762325_3260778299289279910_n 1.png";
+import Section from "../components/section";
+import Text from "../components/text";
+import { calcularIdade } from "../utils/calcular-idade";
 
 export default function About() {
-    function calcularIdade(){
-        const nascimento = new Date(2006, 7, 1)
-        const hoje = new Date()
-        let idade = hoje.getFullYear() - nascimento.getFullYear()
-
-        const aindaNaoFezAniversario = hoje.getMonth() < 7 || (hoje.getMonth() === 0 && hoje.getDate() < 11)
-
-        if (aindaNaoFezAniversario){
-            idade--
-        }
-
-        return idade
-    }
-
     return (
-        <section id="sobremim" className="bg-black text-white py-10">
-        <div className="max-w-5xl mx-auto px-6">
-        <Text as="h2" variant="body-bold-title-pages" className="text-2xl md:text-4xl text-center mb-12">
-            Sobre Mim
-        </Text>
-
-            <div className="grid gap-10 md:grid-cols-2 items-start">
-                <div className="text-base md:text-lg leading-relaxed space-y-6">
+        <Section id="sobremim" title="Sobre Mim">
+            <div className="grid items-start gap-10 md:grid-cols-2 md:gap-14">
+                <div className="space-y-5 text-base leading-relaxed md:text-lg">
                     <p>
                         Padrinho da Ísis e da Maria Luiza. Tenho {calcularIdade()} anos e faço Análise e Desenvolvimento de Sistemas pelo Centro Universitário Tiradentes pelo Programa
                         Embarque Digital, que é um programa em parceria da Prefeitura da Cidade do Recife e o Porto Digital, e
                         atuo como Desenvolvedor ServiceNow na Extreme Digital Experience.
                     </p>
-
                     <p>
-                        Além disso, atuo como Designer Gráfico na página LOUD Pernambuco. No âmbito religioso, trabalho como Fotógrafo pela 
-                        Pastoral da Comunicação da Paróquia Nossa Senhora do Rosário e Santa Luzia, na Torre, 
-                        e desempenho tanto a fotografia quanto o design gráfico na 
+                        Além disso, atuo como Designer Gráfico na página LOUD Pernambuco. No âmbito religioso, trabalho como Fotógrafo pela
+                        Pastoral da Comunicação da Paróquia Nossa Senhora do Rosário e Santa Luzia, na Torre,
+                        e desempenho tanto a fotografia quanto o design gráfico na
                         Pastoral da Comunicação da Paróquia de Nossa Senhora de Belém, na Encruzilhada.
                     </p>
-
                     <p>
                         Torcedor fanático do Náutico, fã de Linkin Park. Desde pequeno, fascinado pela computação.
                     </p>
-                    </div>
+                </div>
 
-                    <div className="flex flex-col items-start md:items-center">
+                <figure className="reveal">
                     <img
                         src={imgKauanPequeno}
-                        alt="foto antiga"
-                        className="w-822px h-463px rounded-3xl shadow-md"
+                        alt="Kauan e o primo, crianças, ao lado do teclado do primeiro computador"
+                        width={593}
+                        height={412}
+                        loading="lazy"
+                        className="h-auto w-full rounded-2xl"
                     />
-
-                    <Text variant="body-sm-bold" className="mt-6 text-left md:text-center">
-                        Quando é desde pequeno, eu tô falando sério.
-                    </Text>
-
-                    <Text variant="body-sm" className="mt-3 text-left md:text-center max-w-sm">
-                        Essa foto sou eu e meu primo, mexendo no meu primeiro computador, com 8 anos de idade, só usava para
-                        jogar.
-                    </Text>
-                    </div>
+                    <figcaption className="mt-4">
+                        <Text as="p" variant="body-md-bold">
+                            Quando é desde pequeno, eu tô falando sério.
+                        </Text>
+                        <Text as="p" variant="body-sm" className="mt-1 text-muted">
+                            Essa foto sou eu e meu primo, mexendo no meu primeiro computador, com 8 anos de idade, só usava para jogar.
+                        </Text>
+                    </figcaption>
+                </figure>
             </div>
-        </div>
-    </section>
+        </Section>
     );
 }

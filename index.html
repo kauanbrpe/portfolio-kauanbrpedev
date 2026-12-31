@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./src/assets/images/LOGOS - Projeto Santa Luzia (1)-depositphotos-bgremover.png" />
+    <link rel="icon" type="image/png" href="./src/assets/images/LOGOS - Projeto Santa Luzia (1)-depositphotos-bgremover.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,6 +10,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
     <title>Kauan Lima | DEV</title>
+    <meta name="description" content="Portfólio de Kauan Lima, Desenvolvedor ServiceNow em Recife, Pernambuco. Projetos, experiência, stacks e contato." />
+    <meta property="og:title" content="Kauan Lima | DEV" />
+    <meta property="og:description" content="Desenvolvedor ServiceNow em Recife, Pernambuco." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <!-- Define o tema antes da primeira pintura, para a tela não piscar -->
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark" ? saved : dark ? "dark" : "light";
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

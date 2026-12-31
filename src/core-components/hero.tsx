@@ -1,50 +1,62 @@
-import { useState } from "react";
-import Text from "../components/text.tsx";
-import imgKauan from "../assets/images/1768418275548.jpg";
-import imgPadreRomeu from "../assets/images/486772425_2180222339102982_6590822658095949303_n.jpg";
-import Button from "../components/button.tsx";
 import { CiShare1 } from "react-icons/ci";
+import imgKauan from "../assets/images/1768418275548.jpg";
+import BinaryRain from "../components/binary-rain";
+import Button from "../components/button";
+import Text from "../components/text";
+import { useTypewriter } from "../hooks/use-typewriter";
+import { calcularIdade } from "../utils/calcular-idade";
+
+const CV_URL = "https://docs.google.com/document/d/1KNPrDSo3YscS7MV94Gu_6UiMQ4OrPv24_vGh_9Sm6cw/edit?usp=sharing";
+
+const NOME = "Kauan Lima";
 
 export default function Hero() {
-    const [isHovered, setIsHovered] = useState(false);
+    const typed = useTypewriter(NOME);
 
-    const img1 = imgKauan;
-    const img2 = imgPadreRomeu;
-
-    const handleGoToContato = () => {
-    document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" });
-};
-
-    function calcularIdade(){
-        const nascimento = new Date(2006, 7, 1)
-        const hoje = new Date()
-        let idade = hoje.getFullYear() - nascimento.getFullYear()
-
-        const aindaNaoFezAniversario = hoje.getMonth() < 7 || (hoje.getMonth() === 0 && hoje.getDate() < 11)
-
-        if (aindaNaoFezAniversario){
-            idade--
-        }
-
-        return idade
-    }
-    
     return (
-        <section className="w-full bg-black-initial flex flex-col md:flex-row items-center justify-center md:h-135 h-auto py-8 sm:py-0">
-            <div className="px-4 sm:px-6 gap-4 space-y-3 text-center md:text-left">
-                <Text as="h1" variant="body-bold-title" className="transition-opacity duration-500">{isHovered ? "Meu Padre é Romeu" : "Kauan Lima"}</Text>
-                <Text as="h2" variant="body-bold-subtile">Dev ServiceNow - EDX | ADS - UNIT</Text>
-                <Text as="h5" variant="body-bold-text">Tenho {calcularIdade()} anos, sou Pernambucano de Recife <br />e sou apaixonado pela computação desde criança.</Text>
-                <div className="app gap-4 space-y-3 flex md:text-left justify-center md:justify-start">
-                    <Button onClick={handleGoToContato} variant="secondary">Entre em contato</Button>
-                    <a href="https://docs.google.com/document/d/1KNPrDSo3YscS7MV94Gu_6UiMQ4OrPv24_vGh_9Sm6cw/edit?usp=sharing" target="_blank"><Button variant="secondary" icon={CiShare1}>Ver meu CV</Button></a>
-                </div>
-                <Text variant="body-sm-italic" className="text-center">{isHovered ? "A Torre é minha vida; se eu sair daqui um dia, que eu saia sem falar mais - Romeu da Fonte" : "Todos nascem originais, mas muitos morrem como fotocópias - São Carlo Acutis"}</Text>
-            </div>
+        <section id="inicio" className="relative isolate overflow-hidden">
+            <BinaryRain className="rain-mask -z-20 opacity-80" />
+            {/* Clareia ou escurece a chuva atrás do texto */}
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-page/65 md:bg-transparent md:bg-linear-to-r md:from-page/85 md:from-40% md:to-page/0 md:to-70%" />
 
-            <div onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)} className="md:ml-45 mt-6 md:mt-0 shrink-0">
-                <img src={isHovered ? img2 : img1} alt="imagem Kauan Henrique" className="h-86 w-86 rounded-4xl object-cover transition-opacity duration-500" />           
+            <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 md:min-h-[calc(100svh-4rem)] md:grid-cols-[1fr_auto] md:gap-12 md:py-16">
+                <div className="text-center md:text-left">
+                    {/* Altura fixa: digitar não move o resto da página */}
+                    <h1 className="flex h-16 items-center justify-center font-bold tracking-tight md:h-24 md:justify-start">
+                        <span className="sr-only">{NOME}</span>
+                        <span aria-hidden="true" className="whitespace-nowrap text-4xl min-[360px]:text-5xl sm:text-6xl lg:text-7xl">
+                            {typed}
+                            <span className="caret" />
+                        </span>
+                    </h1>
+
+                    <Text as="p" variant="body-bold-title-pages" className="mt-2 text-accent">
+                        <span className="block sm:inline">Dev ServiceNow - EDX</span>
+                        <span className="hidden sm:inline"> | </span>
+                        <span className="block sm:inline">ADS - UNIT</span>
+                    </Text>
+                    <Text as="p" variant="body-base" className="mx-auto mt-5 max-w-md md:mx-0 md:text-lg">
+                        Tenho {calcularIdade()} anos, sou Pernambucano de Recife e sou apaixonado pela computação desde criança.
+                    </Text>
+
+                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
+                        <Button href="#contato">Entre em contato</Button>
+                        <Button href={CV_URL} variant="secondary" icon={CiShare1}>Ver meu CV</Button>
+                    </div>
+
+                    <Text as="p" variant="body-sm-italic" className="mx-auto mt-8 max-w-md text-muted md:mx-0">
+                        Todos nascem originais, mas muitos morrem como fotocópias - São Carlo Acutis
+                    </Text>
+                </div>
+
+                <img
+                    src={imgKauan}
+                    alt="Kauan Lima"
+                    width={800}
+                    height={800}
+                    className="mx-auto h-auto w-full max-w-72 rounded-3xl border border-line md:w-72 lg:w-88 lg:max-w-none"
+                />
             </div>
         </section>
-    )
+    );
 }

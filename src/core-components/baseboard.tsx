@@ -1,14 +1,12 @@
-import logoImg from '../assets/images/LOGOS - Projeto Santa Luzia (22).png'
-import Text from '../components/text.tsx'
+import Text from "../components/text";
 
 export default function Baseboard() {
     return (
-        <div className="w-full h-20 flex items-center px-4 sm:px-6 gap-4 border-b bg-gray-extremities relative">
-            <img src={logoImg} alt="Logo Kauan Henrique" className='w-15 h-15' />
-            <Text variant="body-md" className="text-white">Kauan Lima</Text>
-            <div className='ml-auto flex gap-6'>
-                <Text variant="body-baseboard">© Todos os direitos reservados</Text>
+        <footer className="border-t border-line">
+            <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-5 py-8 text-muted sm:flex-row sm:justify-between sm:px-8">
+                <Text>© {new Date().getFullYear()} Kauan Lima. Todos os direitos reservados.</Text>
+                <a href="#inicio" className="py-2 text-sm font-medium hover:text-accent">Voltar ao topo</a>
             </div>
-        </div>
-    )
+        </footer>
+    );
 }
