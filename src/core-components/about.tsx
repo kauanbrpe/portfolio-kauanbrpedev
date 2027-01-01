@@ -8,8 +8,9 @@ const TEXTOS = {
     pt: {
         titulo: "Sobre Mim",
         paragrafos: [
-            `Padrinho da Ísis e da Maria Luiza. Tenho ${calcularIdade()} anos e faço Análise e Desenvolvimento de Sistemas pelo Centro Universitário Tiradentes pelo Programa Embarque Digital, que é um programa em parceria da Prefeitura da Cidade do Recife e o Porto Digital, e atuo como Desenvolvedor ServiceNow na Extreme Digital Experience.`,
-            "Torcedor fanático do Náutico, fã de Linkin Park. Desde pequeno, fascinado pela computação.",
+            `Sou Kauan, tenho ${calcularIdade()} anos e sou do Recife. A computação me fascina desde pequeno e hoje é a minha profissão: sou Desenvolvedor ServiceNow na Extreme Digital Experience, onde comecei como estagiário.`,
+            "Curso Análise e Desenvolvimento de Sistemas no Centro Universitário Tiradentes, pelo Programa Embarque Digital, uma parceria entre a Prefeitura do Recife e o Porto Digital.",
+            "Fora do trabalho, sou padrinho da Ísis e da Maria Luiza, torcedor fanático do Náutico e fã de Linkin Park.",
         ],
         alt: "Kauan e o primo, crianças, ao lado do teclado do primeiro computador",
         legenda: "Quando é desde pequeno, eu tô falando sério.",
@@ -18,8 +19,9 @@ const TEXTOS = {
     en: {
         titulo: "About Me",
         paragrafos: [
-            `Godfather to Ísis and Maria Luiza. I'm ${calcularIdade()} years old and I study Systems Analysis and Development at Centro Universitário Tiradentes through Embarque Digital, a program run by the City of Recife in partnership with Porto Digital. I work as a ServiceNow Developer at Extreme Digital Experience.`,
-            "Die-hard Náutico supporter and Linkin Park fan. Fascinated by computers since I was little.",
+            `I'm Kauan, I'm ${calcularIdade()} years old and I'm from Recife, Brazil. Computers have fascinated me since I was little, and today they are my profession: I'm a ServiceNow Developer at Extreme Digital Experience, where I started as an intern.`,
+            "I study Systems Analysis and Development at Centro Universitário Tiradentes through Embarque Digital, a program run by the City of Recife in partnership with Porto Digital.",
+            "Outside of work, I'm godfather to Ísis and Maria Luiza, a die-hard Náutico supporter and a Linkin Park fan.",
         ],
         alt: "Kauan and his cousin as children, next to the keyboard of his first computer",
         legenda: "When I say since I was little, I mean it.",
@@ -28,8 +30,9 @@ const TEXTOS = {
     es: {
         titulo: "Sobre mí",
         paragrafos: [
-            `Padrino de Ísis y de Maria Luiza. Tengo ${calcularIdade()} años y estudio Análisis y Desarrollo de Sistemas en el Centro Universitário Tiradentes a través de Embarque Digital, un programa de la Alcaldía de Recife en alianza con Porto Digital. Trabajo como Desarrollador ServiceNow en Extreme Digital Experience.`,
-            "Hincha apasionado del Náutico y fan de Linkin Park. Desde pequeño, fascinado por la computación.",
+            `Soy Kauan, tengo ${calcularIdade()} años y soy de Recife, Brasil. La computación me fascina desde pequeño y hoy es mi profesión: soy Desarrollador ServiceNow en Extreme Digital Experience, donde empecé como practicante.`,
+            "Estudio Análisis y Desarrollo de Sistemas en el Centro Universitário Tiradentes a través de Embarque Digital, un programa de la Alcaldía de Recife en alianza con Porto Digital.",
+            "Fuera del trabajo, soy padrino de Ísis y de Maria Luiza, hincha apasionado del Náutico y fan de Linkin Park.",
         ],
         alt: "Kauan y su primo, de niños, junto al teclado de su primera computadora",
         legenda: "Cuando digo que desde pequeño, hablo en serio.",
