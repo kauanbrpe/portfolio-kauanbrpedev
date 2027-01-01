@@ -277,7 +277,6 @@ export const CURRICULO: Translated<Curriculo> = {
                 titulo: "Awards",
                 lista: [
                     { nome: "Outstanding Student", valores: "Porto Digital Technology Residency, second half of 2025" },
-                    { nome: "4th Place, EDX SkillUp", valores: "ControlDesk, second half of 2025" },
                     { nome: "7th Place, Kickoff Demoday", valores: "LÍS, first half of 2025" },
                 ],
             },
@@ -405,7 +404,6 @@ export const CURRICULO: Translated<Curriculo> = {
                 titulo: "Reconocimientos",
                 lista: [
                     { nome: "Alumno Destacado", valores: "Residencia Tecnológica de Porto Digital, segundo semestre de 2025" },
-                    { nome: "4.º lugar, SkillUp de EDX", valores: "ControlDesk, segundo semestre de 2025" },
                     { nome: "7.º lugar, Demoday del Kickoff", valores: "LÍS, primer semestre de 2025" },
                 ],
             },
