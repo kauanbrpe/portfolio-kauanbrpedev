@@ -1,17 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./src/assets/images/LOGOS - Projeto Santa Luzia (1)-depositphotos-bgremover.png" />
+    <link rel="icon" type="image/png" href="./src/assets/images/LOGOS - Projeto Santa Luzia (1)-depositphotos-bgremover.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Special+Elite&display=swap" rel="stylesheet">
+
+    <!-- Aqui, e não no main.tsx, para o estilo chegar antes da primeira pintura também no "npm run dev" -->
+    <link rel="stylesheet" href="/src/index.css">
 
     <title>Kauan Lima | DEV</title>
+    <meta name="description" content="Portfólio de Kauan Lima, Desenvolvedor ServiceNow em Recife, Pernambuco. Projetos, experiência, stacks e contato." />
+    <meta property="og:title" content="Kauan Lima | DEV" />
+    <meta property="og:description" content="Desenvolvedor ServiceNow em Recife, Pernambuco." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <!-- Imagem de quando o link é compartilhado; o endereço precisa ser completo -->
+    <meta property="og:image" content="https://dev.kauanbrpe.com.br/compartilhar.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kauan Lima, Desenvolvedor ServiceNow" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Define o tema antes da primeira pintura, para a tela não piscar -->
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          saved === "light" || saved === "dark" ? saved : dark ? "dark" : "light";
+      })();
+    </script>
   </head>
   <body>
+    <!-- Tela de carregamento: sai em src/utils/entrada.ts. O desenho é o mesmo de src/components/cortina.tsx -->
+    <div id="entrada" aria-hidden="true" data-fase="entrada" class="cortina fixed inset-0 z-[60] flex flex-col items-center justify-center gap-6 bg-page">
+      <img src="./src/assets/images/LOGOS - Projeto Santa Luzia (1)-depositphotos-bgremover.png" alt="" class="cortina-logo logo h-32 w-32 md:h-44 md:w-44" />
+      <span class="h-1 w-32 overflow-hidden rounded-full bg-line md:w-44">
+        <span class="cortina-barra block h-full bg-accent"></span>
+      </span>
+    </div>
+    <script>
+      // Quem volta de outra página ou desativou as animações entra direto
+      (function () {
+        var navegacao = performance.getEntriesByType("navigation")[0];
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || (navegacao && navegacao.type === "back_forward")) {
+          document.getElementById("entrada").remove();
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

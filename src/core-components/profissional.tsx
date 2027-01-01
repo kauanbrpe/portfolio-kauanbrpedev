@@ -1,42 +1,113 @@
-import Text from "../components/text";
-import Button from "../components/button";
-import { IoIosBusiness } from "react-icons/io";
 import { CiLocationOn } from "react-icons/ci";
-import { FaCalendarAlt } from "react-icons/fa";
+import { FaAngular, FaBootstrap } from "react-icons/fa";
+import { IoLogoJavascript } from "react-icons/io5";
+import logoEdx from "../assets/images/edx-logo.svg";
+import logoEdxBranco from "../assets/images/edx-logo-branco.svg";
+import ServiceNow from "../assets/icons/ServiceNow_idGUxIPT8-_0.svg?react";
+import AutomationFlow from "../components/automation-flow";
+import LinhaDoTempo from "../components/linha-do-tempo";
+import Section from "../components/section";
+import Tag from "../components/tag";
+import Text from "../components/text";
+import { useLanguage } from "../hooks/use-language";
+
+/* Cargos do mais recente para o mais antigo: o primeiro é o atual */
+const TEXTOS = {
+    pt: {
+        titulo: "Experiência Profissional",
+        logo: "Logo da EDX",
+        cidade: "Recife, Pernambuco",
+        tecnologias: "Tecnologias",
+        cargos: [
+            {
+                titulo: "Desenvolvedor ServiceNow",
+                periodo: "Janeiro 2027 - Presente",
+                descricao: "Efetivado como Desenvolvedor ServiceNow na mesma empresa, após o período de estágio.",
+            },
+            {
+                titulo: "Estagiário ServiceNow",
+                periodo: "Fevereiro 2026 - Dezembro 2026",
+                descricao:
+                    "Atuei no desenvolvimento de aplicações na plataforma ServiceNow, apoiando a parametrização de ferramentas, funcionalidades e interfaces, além de auxiliar na implementação de fluxos de trabalho e no desenvolvimento de soluções na plataforma.",
+            },
+        ],
+    },
+    en: {
+        titulo: "Work Experience",
+        logo: "EDX logo",
+        cidade: "Recife, Brazil",
+        tecnologias: "Technologies",
+        cargos: [
+            {
+                titulo: "ServiceNow Developer",
+                periodo: "January 2027 - Present",
+                descricao: "Hired as a permanent ServiceNow Developer at the same company after completing my internship.",
+            },
+            {
+                titulo: "ServiceNow Intern",
+                periodo: "February 2026 - December 2026",
+                descricao:
+                    "I worked on application development on the ServiceNow platform, supporting the configuration of tools, features and interfaces, and helping implement workflows and build solutions on the platform.",
+            },
+        ],
+    },
+    es: {
+        titulo: "Experiencia laboral",
+        logo: "Logo de EDX",
+        cidade: "Recife, Brasil",
+        tecnologias: "Tecnologías",
+        cargos: [
+            {
+                titulo: "Desarrollador ServiceNow",
+                periodo: "Enero 2027 - Actualidad",
+                descricao: "Contratado de forma permanente como Desarrollador ServiceNow en la misma empresa, después del periodo de prácticas.",
+            },
+            {
+                titulo: "Practicante ServiceNow",
+                periodo: "Febrero 2026 - Diciembre 2026",
+                descricao: "Participé en el desarrollo de aplicaciones en la plataforma ServiceNow, apoyando la configuración de herramientas, funcionalidades e interfaces, además de colaborar en la implementación de flujos de trabajo y en el desarrollo de soluciones en la plataforma.",
+            },
+        ],
+    },
+};
+
+const TECNOLOGIAS = [
+    { nome: "JavaScript", icone: IoLogoJavascript },
+    { nome: "AngularJS", icone: FaAngular },
+    { nome: "Bootstrap", icone: FaBootstrap },
+    { nome: "ServiceNow", icone: ServiceNow },
+];
 
 export default function Profissional() {
-    return (
-        <section id="experiencia" className="bg-black text-white py-10">
-            <div className="max-w-5xl mx-auto px-6">
-                <Text as="h2" variant="body-bold-title-pages" className="text-2xl md:text-4xl text-center mb-12">
-                    Experiência Profissional
-                </Text>
-            </div>
+    const t = TEXTOS[useLanguage().language];
 
-            <div className="bg-black max-w-5xl mx-auto px-6 gap-4 space-y-3 py-5 rounded-2xl border border-white">
-                <div className="">
-                    <Text variant="body-md" className="border-l-6 border-l-white pl-2">Desenvolvedor ServiceNow</Text>
+    return (
+        <Section id="experiencia" title={t.titulo}>
+            <article className="reveal overflow-hidden rounded-2xl border border-line bg-surface">
+                <div className="grid gap-10 p-5 sm:p-8 md:grid-cols-2 md:gap-12">
+                    <div className="md:self-center">
+                        {/* Versão colorida no tema claro, branca no escuro */}
+                        <img src={logoEdx} alt={t.logo} width={150} height={48} className="mb-5 h-12 w-auto [[data-theme=dark]_&]:hidden" />
+                        <img src={logoEdxBranco} alt={t.logo} width={180} height={57} className="mb-5 hidden h-12 w-auto [[data-theme=dark]_&]:block" />
+                        <Text as="h3" variant="body-bold-title-pages">Extreme Digital Experience</Text>
+                        <p className="mt-4 flex items-center gap-3 text-muted">
+                            <CiLocationOn aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" />
+                            {t.cidade}
+                        </p>
+                        <Text as="h4" variant="body-sm-bold" className="mb-3 mt-8">{t.tecnologias}</Text>
+                        {/* Uma linha em telas largas; dois por linha nas demais */}
+                        <ul className="grid grid-cols-2 gap-2 sm:max-w-sm xl:flex xl:max-w-none xl:[&>li]:gap-2 xl:[&>li]:px-2.5">
+                            {TECNOLOGIAS.map(({ nome, icone }) => <Tag key={nome} icon={icone}>{nome}</Tag>)}
+                        </ul>
+                    </div>
+
+                    <LinhaDoTempo etapas={t.cargos} />
                 </div>
-                <IoIosBusiness size={24} className="inline-block mb-1 mr-2" />
-                <Text>Extreme Digital Experience</Text>
-                <br />
-                <CiLocationOn size={24} className="inline-block mb-1 mr-2" />
-                <Text>Recife, Pernambuco</Text>
-                <br />
-                <FaCalendarAlt size={24} className="inline-block mb-1 mr-2" />
-                <Text variant="body-small">Fevereiro 2026 - Presente</Text>
-                <br />
-                <br />
-                <Text variant="body-sm">Atuo no desenvolvimento de aplicações na plataforma ServiceNow e envolve apoiar a parametrização de ferramentas, funcionalidades e interfaces, além de auxiliar na implementação de fluxos de trabalho e no desenvolvimento de soluções na plataforma.</Text>
-                <br />
-                <br />
-                <Text variant="body-sm">Tecnologias:</Text>
-                <div className="flex gap-3 py-2 items-center">
-                    <Button variant="primary" size="small">JavaScript</Button>
-                    <Button variant="primary" size="small">Angular.js</Button>
-                    <Button variant="primary" size="small">ServiceNow</Button>
+
+                <div className="border-t border-line px-2 py-7 sm:px-8">
+                    <AutomationFlow />
                 </div>
-            </div>
-        </section>
-    )  
+            </article>
+        </Section>
+    );
 }

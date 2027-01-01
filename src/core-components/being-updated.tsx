@@ -4,7 +4,7 @@ export default function BeingUpdated() {
     return (
         <section
             id="atualizacao"
-            className="min-h-[calc(60vh-10rem)] flex items-center bg-black text-white py-10"
+            className="min-h-[calc(60vh-10rem)] flex items-center bg-page text-ink py-10"
         >
             <div className="max-w-5xl mx-auto px-6 w-full">
                 <Text as="h2" variant="body-bold-title-pages" className="text-2xl md:text-4xl text-center mb-12">

@@ -1,24 +1,18 @@
 import React from "react";
 import {cva, type VariantProps} from "class-variance-authority";
 
-const textVariants = cva("font-sans text-white", {
+// A cor é herdada do elemento pai, para acompanhar o tema claro ou escuro.
+const textVariants = cva("font-sans", {
     variants: {
         variant: {
-            "body-sm": "text-sm leading-5 font-normal",
-            "body-sm-bold": "text-sm leading-5 font-semibold",
-            "body-md": "text-2xl font-normal",
-            "body-baseboard": "text-base leading-6 font-normal",
+            "body-sm": "text-sm leading-6 font-normal",
+            "body-sm-bold": "text-sm leading-6 font-semibold",
+            "body-base": "text-base leading-7 font-normal",
+            "body-md": "text-xl font-semibold",
             "body-md-bold": "text-base leading-6 font-semibold",
-            "body-stacks": "text-xl font-semibold",
-            "body-bold-title": "text-7xl font-bold",
-            "body-bold-title-pages": "text-2xl font-bold",
-            "body-bold-subtile": "text-4xl font-bold",
-            "body-bold-text": " font-bold",
-            "body-small": "text-xs font-normal",
-            "body-sm-italic": "text-sm italic font-normal",
-            "body-md-italic": "text-2xl italic font-normal",
-            "body-sm-italic-bold": "text-sm italic font-bold",
-            "body-md-italic-bold": "text-2xl italic font-bold"
+            "body-bold-section": "text-3xl md:text-5xl font-bold tracking-tight",
+            "body-bold-title-pages": "text-2xl md:text-3xl font-bold tracking-tight",
+            "body-sm-italic": "text-sm leading-6 italic font-normal"
         }
     },
     defaultVariants: {
