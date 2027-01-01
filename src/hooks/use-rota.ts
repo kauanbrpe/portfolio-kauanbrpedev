@@ -19,14 +19,14 @@ export interface Transicao {
     /** De onde o clique partiu: a cortina abre a partir desse ponto. */
     x: number;
     y: number;
-    /** Vai abrir outro site em uma nova aba, e a cortina avisa. */
+    /** Vai abrir o link em uma nova aba, e a cortina avisa. */
     novaAba?: boolean;
 }
 
 /**
  * Página atual do site. Links com `data-transicao` trocam de página sem
- * recarregar, com a animação do logo no meio. Se o link é de outro site, ele
- * abre em uma nova aba depois da animação.
+ * recarregar, com a animação do logo no meio. Se o link é de outro site ou tem
+ * `target="_blank"`, ele abre em uma nova aba depois da animação.
  */
 export function useRota() {
     const [caminho, setCaminho] = useState(location.pathname);
@@ -35,12 +35,12 @@ export function useRota() {
     useEffect(() => {
         let ocupado = false;
 
-        async function abrir(href: string, x: number, y: number) {
+        async function abrir({ href, target }: HTMLAnchorElement, x: number, y: number) {
             ocupado = true;
             // A janela de "Ler mais" ficaria por cima da cortina
             document.querySelector<HTMLDialogElement>("dialog[open]")?.close();
             const { origin, pathname } = new URL(href);
-            const novaAba = origin !== location.origin;
+            const novaAba = target === "_blank" || origin !== location.origin;
             const semAnimacao = matchMedia("(prefers-reduced-motion: reduce)").matches;
             if (!semAnimacao) setTransicao({ fase: "entra", x, y, novaAba });
             try {
@@ -80,7 +80,7 @@ export function useRota() {
             if (ocupado) return;
             // Medido antes de fechar a janela, que tira o botão da tela
             const { left, top, width, height } = link.getBoundingClientRect();
-            abrir(link.href, left + width / 2, top + height / 2);
+            abrir(link, left + width / 2, top + height / 2);
         }
 
         function onPopState() {

@@ -78,7 +78,7 @@ export default function Curriculo() {
                             <li key={nome}>
                                 <strong>{nome}:</strong>{" "}
                                 {href ? (
-                                    <a href={href} className="inline-block py-1 text-accent underline-offset-4 hover:underline" {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}>{texto}</a>
+                                    <a href={href} className="inline-block py-1 text-accent underline-offset-4 hover:underline" {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer", "data-transicao": true })}>{texto}</a>
                                 ) : (
                                     <span className="inline-block py-1">{texto}</span>
                                 )}

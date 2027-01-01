@@ -20,6 +20,7 @@ const TEXTOS = {
         lerMaisSobre: "Ler mais sobre",
         citacao: "A Torre é minha vida; se eu sair daqui um dia, que eu saia sem falar mais",
         foto: "Kauan, ainda criança, abraçado com Padre Romeu",
+        legenda: "Eu e Padre Romeu na minha primeira comunhão. 19 de novembro de 2016. Paróquia da Torre.",
         lis: {
             subtitle: "Saúde da Mulher",
             logoAlt: "Logo LÍS",
@@ -70,6 +71,7 @@ const TEXTOS = {
         lerMaisSobre: "Read more about",
         citacao: "Torre is my life; if I leave here one day, may I leave no longer speaking",
         foto: "Kauan as a child, hugging Father Romeu",
+        legenda: "Father Romeu and me at my First Communion. November 19, 2016. Paróquia da Torre.",
         lis: {
             subtitle: "Women's Health",
             logoAlt: "LÍS logo",
@@ -120,6 +122,7 @@ const TEXTOS = {
         lerMaisSobre: "Leer más sobre",
         citacao: "Torre es mi vida; si un día salgo de aquí, que salga sin hablar más",
         foto: "Kauan, de niño, abrazado al Padre Romeu",
+        legenda: "El Padre Romeu y yo en mi primera comunión. 19 de noviembre de 2016. Paróquia da Torre.",
         lis: {
             subtitle: "Salud de la mujer",
             logoAlt: "Logo de LÍS",
@@ -277,21 +280,24 @@ export default function Projects() {
                     logoBackground="bg-[#f5f5f5]"
                     slug="romeuconnect"
                     footer={
-                        <figure className="mb-5 flex items-center gap-4 border-t border-line pt-4">
-                            <img
-                                src={imgPadreRomeu}
-                                alt={t.foto}
-                                width={294}
-                                height={294}
-                                loading="lazy"
-                                className="h-20 w-20 shrink-0 rounded-xl"
-                            />
-                            <div>
-                                <blockquote className="text-sm italic leading-6 text-balance">
-                                    {t.citacao}
-                                </blockquote>
-                                <figcaption className="text-xs text-muted">Romeu da Fonte</figcaption>
+                        <figure className="mb-5 border-t border-line pt-4">
+                            <div className="flex items-center gap-4">
+                                <img
+                                    src={imgPadreRomeu}
+                                    alt={t.foto}
+                                    width={294}
+                                    height={294}
+                                    loading="lazy"
+                                    className="h-20 w-20 shrink-0 rounded-xl"
+                                />
+                                <div>
+                                    <blockquote className="text-sm italic leading-6 text-balance">
+                                        {t.citacao}
+                                    </blockquote>
+                                    <p className="text-xs text-muted">Romeu da Fonte</p>
+                                </div>
                             </div>
+                            <figcaption className="mt-3 text-xs leading-5 text-muted">{t.legenda}</figcaption>
                         </figure>
                     }
                     text={t.romeuconnect}
