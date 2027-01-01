@@ -55,9 +55,9 @@ const ROTEIRO = [
 ];
 
 const CARACTERISTICAS: Translated<string[]> = {
-    pt: ["Desenvolvedor ServiceNow", "Estudante de ADS", "Pernambucano", "Torcedor do Náutico", "Fã de Linkin Park", "Padrinho de duas meninas", "Apaixonado por computação"],
-    en: ["ServiceNow Developer", "Systems Analysis student", "From Pernambuco, Brazil", "Náutico supporter", "Linkin Park fan", "Godfather of two girls", "Passionate about computing"],
-    es: ["Desarrollador ServiceNow", "Estudiante de Sistemas", "De Pernambuco, Brasil", "Hincha del Náutico", "Fan de Linkin Park", "Padrino de dos niñas", "Fanático de la computación"],
+    pt: ["Desenvolvedor ServiceNow", "Automação de processos", "ITSM, CSM e SLO", "Resolução de incidentes", "Front-end e back-end", "Chatbots com IA", "Design no Figma"],
+    en: ["ServiceNow Developer", "Process automation", "ITSM, CSM and SLO", "Incident resolution", "Front end and back end", "AI chatbots", "Figma design"],
+    es: ["Desarrollador ServiceNow", "Automatización de procesos", "ITSM, CSM y SLO", "Resolución de incidentes", "Front-end y back-end", "Chatbots con IA", "Diseño en Figma"],
 };
 
 const digitarLista = (lista: string[]): Passo[] => lista.flatMap((texto) => [{ texto, pausa: 1800 }, { texto: "", pausa: 300 }]);
@@ -74,7 +74,7 @@ function CaracteristicasDigitadas() {
     const lista = CARACTERISTICAS[language];
 
     return (
-        <figcaption className="absolute -bottom-5 -left-3 flex sm:-left-5 items-center gap-2.5 rounded-full border border-white/15 bg-[#0f1413] py-2.5 pl-4 pr-5 font-maquina text-sm leading-5 whitespace-nowrap text-white shadow-xl lg:-left-8 lg:text-base lg:leading-6">
+        <figcaption className="absolute -bottom-5 -left-3 flex sm:-left-5 items-center gap-2.5 rounded-full border border-white/15 bg-[#0f1413] py-2.5 pl-4 pr-5 font-maquina text-sm leading-5 whitespace-nowrap text-white shadow-xl transition duration-700 ease-out motion-safe:group-hover:translate-x-3 motion-safe:group-hover:-translate-y-1 lg:-left-8 lg:text-base lg:leading-6">
             <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#3fe0c0]" />
             <span className="sr-only">{lista.join(", ")}</span>
             <span aria-hidden="true" className="grid *:col-start-1 *:row-start-1">
@@ -128,8 +128,9 @@ export default function Hero() {
                     </Text>
                 </div>
 
-                <figure className="relative mx-auto mb-5 w-full max-w-72 md:w-72 lg:w-88 lg:max-w-none">
-                    <img src={imgKauan} alt="Kauan Lima" width={800} height={800} className="h-auto w-full rounded-3xl border border-line" />
+                {/* Com o mouse em cima, a foto sobe e inclina de leve, e a etiqueta acompanha */}
+                <figure className="group relative mx-auto mb-5 w-full max-w-72 md:w-72 lg:w-88 lg:max-w-none">
+                    <img src={imgKauan} alt="Kauan Lima" width={800} height={800} className="h-auto w-full rounded-3xl border border-line transition duration-700 ease-out motion-safe:group-hover:-translate-y-2 motion-safe:group-hover:-rotate-2 motion-safe:group-hover:scale-[1.02] motion-safe:group-hover:shadow-2xl" />
                     <CaracteristicasDigitadas />
                 </figure>
             </div>
