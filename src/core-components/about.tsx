@@ -26,7 +26,7 @@ const TEXTOS = {
             { foto: { src: imgKauanPequeno, alt: "Kauan e o primo, crianças, ao lado do teclado do primeiro computador" }, titulo: "Quando é desde pequeno, eu tô falando sério.", detalhe: "Essa foto sou eu e meu primo, mexendo no meu primeiro computador, com 8 anos de idade, só usava para jogar." },
             { foto: { src: kauanEdx, alt: "Kauan de fone, em frente ao notebook e a um monitor de trabalho", inteira: true }, titulo: "O computador virou profissão.", detalhe: "Esse sou eu trabalhando com ServiceNow na EDX." },
             { foto: { src: kauanAfilhadas, alt: "Kauan abraçado com as duas afilhadas no banco da igreja", inteira: true }, titulo: "Padrinho em dose dupla.", detalhe: "Eu com a Ísis e a Maria Luiza, minhas afilhadas." },
-            { musica: { ...LOST, capa: { src: capaMeteora, alt: "Capa do disco Meteora 20, do Linkin Park" } }, titulo: "Minha favorita do Linkin Park.", detalhe: "É Lost, da edição de 20 anos do Meteora. Aperta o play para ouvir um trecho." },
+            { musica: { ...LOST, capa: { src: capaMeteora, alt: "Capa do disco Meteora 20, do Linkin Park" } }, titulo: "Minha favorita do Linkin Park.", detalhe: "Lost fala de quem se sente preso às lembranças que doem e perdido na própria confusão." },
         ],
     },
     en: {
@@ -41,7 +41,7 @@ const TEXTOS = {
             { foto: { src: imgKauanPequeno, alt: "Kauan and his cousin as children, next to the keyboard of his first computer" }, titulo: "When I say since I was little, I mean it.", detalhe: "That's me and my cousin on my first computer, when I was 8. I only used it to play games." },
             { foto: { src: kauanEdx, alt: "Kauan wearing headphones, in front of a laptop and a work monitor", inteira: true }, titulo: "The computer became my job.", detalhe: "That's me working with ServiceNow at EDX." },
             { foto: { src: kauanAfilhadas, alt: "Kauan hugging his two goddaughters on a church pew", inteira: true }, titulo: "Godfather times two.", detalhe: "Me with Ísis and Maria Luiza, my goddaughters." },
-            { musica: { ...LOST, capa: { src: capaMeteora, alt: "Cover of Meteora 20 by Linkin Park" } }, titulo: "My favorite Linkin Park song.", detalhe: "It's Lost, from the 20th anniversary edition of Meteora. Press play to hear a preview." },
+            { musica: { ...LOST, capa: { src: capaMeteora, alt: "Cover of Meteora 20 by Linkin Park" } }, titulo: "My favorite Linkin Park song.", detalhe: "Lost is about feeling trapped in painful memories and lost in your own confusion." },
         ],
     },
     es: {
@@ -56,7 +56,7 @@ const TEXTOS = {
             { foto: { src: imgKauanPequeno, alt: "Kauan y su primo, de niños, junto al teclado de su primera computadora" }, titulo: "Cuando digo que desde pequeño, hablo en serio.", detalhe: "En esta foto estamos mi primo y yo en mi primera computadora, cuando tenía 8 años. Solo la usaba para jugar." },
             { foto: { src: kauanEdx, alt: "Kauan con audífonos, frente a la laptop y un monitor de trabajo", inteira: true }, titulo: "La computadora se volvió mi profesión.", detalhe: "Ese soy yo trabajando con ServiceNow en EDX." },
             { foto: { src: kauanAfilhadas, alt: "Kauan abrazado a sus dos ahijadas en la banca de la iglesia", inteira: true }, titulo: "Padrino por partida doble.", detalhe: "Yo con Ísis y Maria Luiza, mis ahijadas." },
-            { musica: { ...LOST, capa: { src: capaMeteora, alt: "Portada del disco Meteora 20, de Linkin Park" } }, titulo: "Mi favorita de Linkin Park.", detalhe: "Es Lost, de la edición de 20 años de Meteora. Dale play para escuchar un fragmento." },
+            { musica: { ...LOST, capa: { src: capaMeteora, alt: "Portada del disco Meteora 20, de Linkin Park" } }, titulo: "Mi favorita de Linkin Park.", detalhe: "Lost habla de quien se siente atrapado en los recuerdos que duelen y perdido en su propia confusión." },
         ],
     },
 };
