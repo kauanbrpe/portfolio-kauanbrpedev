@@ -55,9 +55,9 @@ const ROTEIRO = [
 ];
 
 const CARACTERISTICAS: Translated<string[]> = {
-    pt: ["Desenvolvedor ServiceNow", "Automação de processos", "ITSM, CSM e SLO", "Resolução de incidentes", "Front-end e back-end", "Chatbots com IA", "Design no Figma"],
-    en: ["ServiceNow Developer", "Process automation", "ITSM, CSM and SLO", "Incident resolution", "Front end and back end", "AI chatbots", "Figma design"],
-    es: ["Desarrollador ServiceNow", "Automatización de procesos", "ITSM, CSM y SLO", "Resolución de incidentes", "Front-end y back-end", "Chatbots con IA", "Diseño en Figma"],
+    pt: ["Desenvolvedor ServiceNow", "Graduando ADS @ UNIT", "Automação de processos", "ITSM, CSM e SLO", "Resolução de incidentes", "Fluxos no Flow Designer", "Scripts e Business Rules", "Itens de catálogo"],
+    en: ["ServiceNow Developer", "Systems Analysis @ UNIT", "Process automation", "ITSM, CSM and SLO", "Incident resolution", "Flow Designer workflows", "Scripts and Business Rules", "Catalog items"],
+    es: ["Desarrollador ServiceNow", "Análisis de Sistemas @ UNIT", "Automatización de procesos", "ITSM, CSM y SLO", "Resolución de incidentes", "Flujos en Flow Designer", "Scripts y Business Rules", "Ítems de catálogo"],
 };
 
 const digitarLista = (lista: string[]): Passo[] => lista.flatMap((texto) => [{ texto, pausa: 1800 }, { texto: "", pausa: 300 }]);
