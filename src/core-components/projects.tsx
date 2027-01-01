@@ -44,7 +44,7 @@ const TEXTOS = {
         techvoz: {
             subtitle: "Lógica de programação para crianças",
             logoAlt: "Logo da Associação Nossa Voz em Ação",
-            result: "Experiência Extensionista I - Centro Universitário Tiradentes de Pernambuco",
+            result: "Experiência Extensionista I",
             paragraphs: [
                 "O Tech Voz consiste no ensino de lógica de programação para crianças de 8 a 10 anos, residentes no bairro de Sítio Novo, em Olinda, e atendidas pela ONG Nossa Voz, situada no mesmo bairro.",
                 "Fiquei responsável pela documentação e pelos arquivos do projeto, colocando no papel tudo o que foi feito nos dias em que fomos à ONG.",
@@ -55,7 +55,7 @@ const TEXTOS = {
         romeuconnect: {
             subtitle: "Sistema das Obras Sociais Padre Romeu da Fonte",
             logoAlt: "Logo das Obras Sociais Padre Romeu da Fonte",
-            result: "Experiência Extensionista II - Centro Universitário Tiradentes de Pernambuco",
+            result: "Experiência Extensionista II",
             paragraphs: [
                 "O projeto consiste no desenvolvimento do Sistema das Obras Sociais Padre Romeu da Fonte, uma ONG sem fins lucrativos localizada no bairro da Torre, Zona Oeste do Recife.",
                 "Fui o responsável por toda a estrutura do projeto, pela escolha das tecnologias e pela programação do back-end, além de fazer a ponte entre os integrantes do projeto e a organização. O sistema usa Next.js, React, TypeScript e Tailwind CSS, com PostgreSQL e MongoDB como bancos de dados. Também desenvolvi o chatbot com inteligência artificial da organização, que apresenta tudo o que ela faz e proporciona aos seus assistidos.",
@@ -95,7 +95,7 @@ const TEXTOS = {
         techvoz: {
             subtitle: "Programming logic for children",
             logoAlt: "Associação Nossa Voz em Ação logo",
-            result: "Community Outreach Project I - Centro Universitário Tiradentes de Pernambuco",
+            result: "Community Outreach Project I",
             paragraphs: [
                 "Tech Voz teaches programming logic to children aged 8 to 10 who live in the Sítio Novo neighborhood, in Olinda, and are supported by the NGO Nossa Voz, located in the same neighborhood.",
                 "I was responsible for the project's documentation and files, recording everything that was done on the days we visited the NGO.",
@@ -106,7 +106,7 @@ const TEXTOS = {
         romeuconnect: {
             subtitle: "System for Obras Sociais Padre Romeu da Fonte",
             logoAlt: "Obras Sociais Padre Romeu da Fonte logo",
-            result: "Community Outreach Project II - Centro Universitário Tiradentes de Pernambuco",
+            result: "Community Outreach Project II",
             paragraphs: [
                 "The project is the development of a system for Obras Sociais Padre Romeu da Fonte, a nonprofit organization located in the Torre neighborhood, in the West Zone of Recife.",
                 "I was responsible for the entire project structure, the choice of tech stack and the back-end development, and I also served as the liaison between the project team and the organization. The system uses Next.js, React, TypeScript and Tailwind CSS, with PostgreSQL and MongoDB as databases. I also built the organization's AI chatbot, which presents everything it does and provides for the people it serves.",
@@ -146,7 +146,7 @@ const TEXTOS = {
         techvoz: {
             subtitle: "Lógica de programación para niños",
             logoAlt: "Logo de la Associação Nossa Voz em Ação",
-            result: "Experiencia de Extensión Universitaria I - Centro Universitário Tiradentes de Pernambuco",
+            result: "Experiencia de Extensión Universitaria I",
             paragraphs: [
                 "Tech Voz consiste en la enseñanza de lógica de programación a niños de 8 a 10 años que viven en el barrio de Sítio Novo, en Olinda, y son atendidos por la ONG Nossa Voz, ubicada en el mismo barrio.",
                 "Fui responsable de la documentación y de los archivos del proyecto, registrando todo lo que se hizo en los días en que visitamos la ONG.",
@@ -157,7 +157,7 @@ const TEXTOS = {
         romeuconnect: {
             subtitle: "Sistema de gestión para una ONG",
             logoAlt: "Logo de las Obras Sociais Padre Romeu da Fonte",
-            result: "Experiencia de Extensión Universitaria II - Centro Universitário Tiradentes de Pernambuco",
+            result: "Experiencia de Extensión Universitaria II",
             paragraphs: [
                 "El proyecto consiste en el desarrollo del sistema de las Obras Sociais Padre Romeu da Fonte, una ONG sin fines de lucro ubicada en el barrio de Torre, en la zona oeste de Recife.",
                 "Fui responsable de toda la estructura del proyecto, de la elección de las tecnologías y de la programación del back-end, además de ser el enlace entre los integrantes del proyecto y la organización. El sistema usa Next.js, React, TypeScript y Tailwind CSS, con PostgreSQL y MongoDB como bases de datos. También desarrollé el chatbot con inteligencia artificial de la organización, que presenta todo lo que hace y ofrece a las personas que atiende.",
