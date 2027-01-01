@@ -5,7 +5,7 @@ import logoLis from "../assets/images/LIS LOGO SEM FUNDO.png";
 import logoNossaVoz from "../assets/images/nossa-voz-logo.webp";
 import logoObrasSociais from "../assets/images/romeuconnect-logo.webp";
 import Button from "../components/button";
-import LogosParceiros, { type Parceiro } from "../components/logos-parceiros";
+import LogosParceiros from "../components/logos-parceiros";
 import Modal from "../components/modal";
 import Section from "../components/section";
 import Text from "../components/text";
@@ -176,16 +176,16 @@ interface ProjectProps {
     logo: ReactNode;
     /** Cor de fundo do logo: é a mesma nos dois temas, para o logo sempre aparecer. */
     logoBackground: string;
-    url?: string;
-    /** Quem participou do projeto: os logos ficam depois do resultado. */
-    parceiros: Parceiro[];
-    /** Conteúdo extra no fim do cartão. */
+    /** Nome do projeto no endereço da página dele. */
+    slug: string;
+    /** Conteúdo extra no fim da janela de "Ler mais". */
     footer?: ReactNode;
     /** O primeiro parágrafo fica sempre visível; o texto completo abre na janela de "Ler mais". */
     text: ProjectText;
 }
 
-function Project({ title, logo, logoBackground, url, parceiros, footer, text }: ProjectProps) {
+function Project({ title, logo, logoBackground, slug, footer, text }: ProjectProps) {
+    const url = `/projetos/${slug}`;
     const t = TEXTOS[useLanguage().language];
     const { subtitle, result, paragraphs } = text;
     const modal = useRef<HTMLDialogElement>(null);
@@ -200,7 +200,7 @@ function Project({ title, logo, logoBackground, url, parceiros, footer, text }: 
 
     return (
         <>
-            <article className="reveal flex flex-col overflow-hidden rounded-2xl border border-line bg-surface sm:flex-row xl:min-h-[32.5rem]">
+            <article className="reveal flex flex-col overflow-hidden rounded-2xl border border-line bg-surface sm:flex-row">
                 <div className={`flex h-52 shrink-0 items-center justify-center p-4 sm:h-auto sm:w-44 lg:w-56 xl:w-44 ${logoBackground}`}>{logo}</div>
 
                 <div className="flex min-w-0 grow flex-col p-5 sm:p-6">
@@ -208,10 +208,9 @@ function Project({ title, logo, logoBackground, url, parceiros, footer, text }: 
                     {subtitleLine}
                     <p className="mt-4 text-[0.9375rem] leading-6">{paragraphs[0]}</p>
                     {highlight}
-                    <LogosParceiros parceiros={parceiros} />
-                    {footer}
+                    <LogosParceiros projeto={slug} className="mb-5" />
                     <div className="mt-auto flex flex-wrap gap-2.5">
-                        {url && <Button href={url} data-transicao={url.startsWith("/") || undefined} size="small">{t.confira}</Button>}
+                        <Button href={url} data-transicao size="small">{t.confira}</Button>
                         <Button
                             variant="secondary"
                             size="small"
@@ -232,9 +231,9 @@ function Project({ title, logo, logoBackground, url, parceiros, footer, text }: 
                     {subtitleLine}
                     <div className="mt-5 space-y-4 leading-7">{paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
                     {highlight}
-                    <LogosParceiros parceiros={parceiros} />
+                    <LogosParceiros projeto={slug} className="mb-5" />
                     {footer}
-                    {url && <Button href={url} data-transicao={url.startsWith("/") || undefined} className="w-full sm:w-auto">{t.confira}</Button>}
+                    <Button href={url} data-transicao className="w-full sm:w-auto">{t.confira}</Button>
                 </div>
             </Modal>
         </>
@@ -246,13 +245,12 @@ export default function Projects() {
 
     return (
         <Section id="projeto" title={t.titulo}>
-            <div className="grid items-start gap-6 xl:grid-cols-2">
+            <div className="grid auto-rows-fr gap-6 xl:grid-cols-2">
                 <Project
                     title="LÍS"
                     logo={<img src={logoLis} alt={t.lis.logoAlt} loading="lazy" className="h-full w-auto sm:h-auto sm:w-32" />}
                     logoBackground="bg-[#6b1f3d]"
-                    url="/projetos/lis"
-                    parceiros={["porto", "unit"]}
+                    slug="lis"
                     text={t.lis}
                 />
 
@@ -260,8 +258,7 @@ export default function Projects() {
                     title="ControlDesk"
                     logo={<img src={logoControlDesk} alt={t.controldesk.logoAlt} loading="lazy" className="w-52 sm:w-full" />}
                     logoBackground="bg-[#e9eff4]"
-                    url="/projetos/controldesk"
-                    parceiros={["edx", "porto", "unit"]}
+                    slug="controldesk"
                     text={t.controldesk}
                 />
 
@@ -269,8 +266,7 @@ export default function Projects() {
                     title="Tech Voz"
                     logo={<img src={logoNossaVoz} alt={t.techvoz.logoAlt} width={866} height={354} loading="lazy" className="w-64 sm:w-full" />}
                     logoBackground="bg-[#051d3f]"
-                    url="/projetos/techvoz"
-                    parceiros={["unit"]}
+                    slug="techvoz"
                     text={t.techvoz}
                 />
 
@@ -278,8 +274,7 @@ export default function Projects() {
                     title="RomeuConnect"
                     logo={<img src={logoObrasSociais} alt={t.romeuconnect.logoAlt} width={880} height={980} loading="lazy" className="h-full w-auto sm:h-auto sm:w-full" />}
                     logoBackground="bg-[#f5f5f5]"
-                    url="/projetos/romeuconnect"
-                    parceiros={["unit"]}
+                    slug="romeuconnect"
                     footer={
                         <figure className="mb-5 flex items-center gap-4 border-t border-line pt-4">
                             <img

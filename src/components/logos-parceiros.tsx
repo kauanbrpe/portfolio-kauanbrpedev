@@ -12,13 +12,18 @@ const PARCEIROS = {
     unit: { nome: "Unit", altura: "h-8", claro: { src: unit, width: 404, height: 175 }, escuro: { src: unitBranco, width: 404, height: 175 } },
 };
 
-export type Parceiro = keyof typeof PARCEIROS;
+const PROJETOS: Record<string, (keyof typeof PARCEIROS)[]> = {
+    lis: ["porto", "unit"],
+    controldesk: ["edx", "porto", "unit"],
+    techvoz: ["unit"],
+    romeuconnect: ["unit"],
+};
 
 /** Logos de quem participou do projeto: coloridos no tema claro, brancos no escuro. */
-export default function LogosParceiros({ parceiros }: { parceiros: Parceiro[] }) {
+export default function LogosParceiros({ projeto, className = "" }: { projeto: string; className?: string }) {
     return (
-        <ul className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-            {parceiros.map((id) => {
+        <ul className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
+            {PROJETOS[projeto].map((id) => {
                 const { nome, altura, claro, escuro } = PARCEIROS[id];
                 return (
                     <li key={id}>

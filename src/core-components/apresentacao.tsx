@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { APRESENTACOES, type Slide } from "../data/apresentacoes";
 import Button from "../components/button";
+import LogosParceiros from "../components/logos-parceiros";
 import TopoPagina from "../components/topo-pagina";
 import { useLanguage } from "../hooks/use-language";
 import { useTituloPagina } from "../hooks/use-titulo-pagina";
@@ -212,6 +213,7 @@ export default function Apresentacao({ slug }: { slug: string }) {
                                 </div>
                             ))}
                         </dl>
+                        <LogosParceiros projeto={slug} className="mt-8" />
                         {links && (
                             <div className="mt-8 flex flex-wrap gap-2.5">
                                 {links.map(({ nome, url }, i) => <Button key={url} href={url} size="small" variant={i === 0 ? "primary" : "secondary"}>{nome}</Button>)}
