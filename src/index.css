@@ -151,6 +151,8 @@
 }
 
 @theme inline {
+    /* Letra de máquina de escrever */
+    --font-maquina: "Special Elite", "Courier New", monospace;
     --color-page: var(--page);
     --color-surface: var(--surface);
     --color-line: var(--line);

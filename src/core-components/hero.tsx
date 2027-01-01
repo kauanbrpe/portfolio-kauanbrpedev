@@ -3,7 +3,7 @@ import imgKauan from "../assets/images/1768418275548.jpg";
 import BinaryRain from "../components/binary-rain";
 import Button from "../components/button";
 import Text from "../components/text";
-import { useLanguage } from "../hooks/use-language";
+import { useLanguage, type Translated } from "../hooks/use-language";
 import { useTypewriter, type Passo } from "../hooks/use-typewriter";
 import { calcularIdade } from "../utils/calcular-idade";
 
@@ -54,6 +54,37 @@ const ROTEIRO = [
     erro("Cauã"), CERTO, APAGADO,
 ];
 
+const CARACTERISTICAS: Translated<string[]> = {
+    pt: ["Desenvolvedor ServiceNow", "Estudante de ADS", "Pernambucano", "Torcedor do Náutico", "Fã de Linkin Park", "Padrinho de duas meninas", "Apaixonado por computação"],
+    en: ["ServiceNow Developer", "Systems Analysis student", "From Pernambuco, Brazil", "Náutico supporter", "Linkin Park fan", "Godfather of two girls", "Passionate about computing"],
+    es: ["Desarrollador ServiceNow", "Estudiante de Sistemas", "De Pernambuco, Brasil", "Hincha del Náutico", "Fan de Linkin Park", "Padrino de dos niñas", "Fanático de la computación"],
+};
+
+const digitarLista = (lista: string[]): Passo[] => lista.flatMap((texto) => [{ texto, pausa: 1800 }, { texto: "", pausa: 300 }]);
+
+const ROTEIRO_CARACTERISTICAS: Translated<Passo[]> = {
+    pt: digitarLista(CARACTERISTICAS.pt),
+    en: digitarLista(CARACTERISTICAS.en),
+    es: digitarLista(CARACTERISTICAS.es),
+};
+
+/** Etiqueta com a letra de máquina de escrever. Os textos invisíveis guardam a largura do maior. */
+function CaracteristicasDigitadas() {
+    const { language } = useLanguage();
+    const lista = CARACTERISTICAS[language];
+
+    return (
+        <figcaption className="absolute -bottom-5 -left-3 flex sm:-left-5 items-center gap-2.5 rounded-full border border-white/15 bg-[#0f1413] py-2.5 pl-4 pr-5 font-maquina text-sm leading-5 whitespace-nowrap text-white shadow-xl lg:-left-8 lg:text-base lg:leading-6">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[#3fe0c0]" />
+            <span className="sr-only">{lista.join(", ")}</span>
+            <span aria-hidden="true" className="grid *:col-start-1 *:row-start-1">
+                {lista.map((texto) => <span key={texto} className="invisible pr-1">{texto}</span>)}
+                <span data-digitado>{useTypewriter(ROTEIRO_CARACTERISTICAS[language])}<span className="caret bg-[#3fe0c0]!" /></span>
+            </span>
+        </figcaption>
+    );
+}
+
 /** Separado do Hero para só o nome ser redesenhado a cada letra. */
 function NomeDigitado() {
     return <>{useTypewriter(ROTEIRO)}<span className="caret" /></>;
@@ -97,13 +128,10 @@ export default function Hero() {
                     </Text>
                 </div>
 
-                <img
-                    src={imgKauan}
-                    alt="Kauan Lima"
-                    width={800}
-                    height={800}
-                    className="mx-auto h-auto w-full max-w-72 rounded-3xl border border-line md:w-72 lg:w-88 lg:max-w-none"
-                />
+                <figure className="relative mx-auto mb-5 w-full max-w-72 md:w-72 lg:w-88 lg:max-w-none">
+                    <img src={imgKauan} alt="Kauan Lima" width={800} height={800} className="h-auto w-full rounded-3xl border border-line" />
+                    <CaracteristicasDigitadas />
+                </figure>
             </div>
         </section>
     );
