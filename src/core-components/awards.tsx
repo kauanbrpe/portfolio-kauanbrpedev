@@ -9,21 +9,21 @@ const TEXTOS = {
         titulo: "Condecorações",
         itens: [
             { title: "7º lugar entre 56 competidores no Demoday do Kickoff", detail: "LÍS, 2025.1" },
-            { title: "Aluno Destaque da Residência Tecnológica do Porto Digital", detail: "2025.2" },
+            { title: "Aluno Destaque da Residência Tecnológica do Porto Digital", detail: "EDX, 2025.2" },
         ],
     },
     en: {
         titulo: "Awards",
         itens: [
             { title: "7th place out of 56 competitors at the Kickoff Demoday", detail: "LÍS, 2025.1" },
-            { title: "Outstanding Student, Porto Digital Technology Residency", detail: "2025.2" },
+            { title: "Outstanding Student, Porto Digital Technology Residency", detail: "EDX, 2025.2" },
         ],
     },
     es: {
         titulo: "Reconocimientos",
         itens: [
             { title: "7.º lugar entre 56 competidores en el Demoday del Kickoff", detail: "LÍS, 2025.1" },
-            { title: "Alumno Destacado de la Residencia Tecnológica de Porto Digital", detail: "2025.2" },
+            { title: "Alumno Destacado de la Residencia Tecnológica de Porto Digital", detail: "EDX, 2025.2" },
         ],
     },
 };
