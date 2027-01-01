@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FaDownload } from "react-icons/fa";
 import Button from "../components/button";
 import TopoPagina from "../components/topo-pagina";
-import { CURRICULO, NOME, linkDoProjeto } from "../data/curriculo";
+import { CURRICULO, NOME, SITE, linkDoProjeto } from "../data/curriculo";
 import { useLanguage } from "../hooks/use-language";
 import { useTituloPagina } from "../hooks/use-titulo-pagina";
 import { useTrecho } from "../hooks/use-trecho";
@@ -74,7 +74,8 @@ export default function Curriculo() {
                     <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{NOME}</h1>
                     <p className="mt-1 text-xl font-semibold text-accent">{cargo}</p>
                     <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
-                        {contatos.map(({ nome, texto, href }) => (
+                        {/* O endereço do site só aparece no PDF: aqui a pessoa já está nele */}
+                        {contatos.filter(({ href }) => href !== SITE.href).map(({ nome, texto, href }) => (
                             <li key={nome}>
                                 <strong>{nome}:</strong>{" "}
                                 {href ? (
