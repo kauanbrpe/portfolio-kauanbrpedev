@@ -7,6 +7,7 @@ import logoObrasSociais from "../assets/images/romeuconnect-logo.webp";
 import Button from "../components/button";
 import LogosParceiros from "../components/logos-parceiros";
 import Modal from "../components/modal";
+import Resumo from "../components/resumo";
 import Section from "../components/section";
 import Text from "../components/text";
 import { useLanguage } from "../hooks/use-language";
@@ -180,7 +181,7 @@ interface ProjectProps {
     slug: string;
     /** Conteúdo extra no fim da janela de "Ler mais". */
     footer?: ReactNode;
-    /** O primeiro parágrafo fica sempre visível; o texto completo abre na janela de "Ler mais". */
+    /** O cartão mostra o começo do texto; completo, ele abre na janela de "Ler mais". */
     text: ProjectText;
 }
 
@@ -206,10 +207,10 @@ function Project({ title, logo, logoBackground, slug, footer, text }: ProjectPro
                 <div className="flex min-w-0 grow flex-col p-5 sm:p-6">
                     <Text as="h3" variant="body-bold-title-pages">{title}</Text>
                     {subtitleLine}
-                    <p className="mt-4 text-[0.9375rem] leading-6">{paragraphs[0]}</p>
+                    <Resumo texto={paragraphs.join(" ")} />
                     {highlight}
                     <LogosParceiros projeto={slug} className="mb-5" />
-                    <div className="mt-auto flex flex-wrap gap-2.5">
+                    <div className="flex flex-wrap gap-2.5">
                         <Button href={url} data-transicao size="small">{t.confira}</Button>
                         <Button
                             variant="secondary"
