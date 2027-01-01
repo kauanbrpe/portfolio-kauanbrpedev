@@ -69,6 +69,7 @@ export interface Apresentacao {
     conteudo: Translated<Conteudo>;
 }
 
+const CODIGO = "https://github.com/breno-nlima/projeto-extensionista-ll";
 const EQUIPE = "Breno Nascimento Lima, Dayanne Thaís da Silva e Souza, Fábio Pereira de Sousa, Gustavo Rufino Barros, Kauan Henrique Silva de Lima, Nicholas Bradlay Nery Galvão";
 
 /** As fotos são as mesmas nos três idiomas; só a descrição e o crédito mudam. */
@@ -109,6 +110,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     { nome: "Disciplinas", texto: "Inglês para Computação IV, Inteligência Artificial e Experiência Extensionista II - Centro Universitário Tiradentes de Pernambuco" },
                     { nome: "Minha parte", texto: "estrutura do projeto, escolha das tecnologias, back-end, chatbot com IA e a ponte entre a equipe e a organização" },
                 ],
+                links: [{ nome: "Ver código no GitHub", url: CODIGO }],
                 slides: [
                     {
                         titulo: "Quem foi Padre Romeu da Fonte?",
@@ -184,6 +186,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     { nome: "Courses", texto: "English for Computing IV, Artificial Intelligence and Community Outreach Project II - Centro Universitário Tiradentes de Pernambuco" },
                     { nome: "My role", texto: "project structure, choice of tech stack, back end, AI chatbot and liaison between the team and the organization" },
                 ],
+                links: [{ nome: "View code on GitHub", url: CODIGO }],
                 slides: [
                     {
                         titulo: "Who was Father Romeu da Fonte?",
@@ -259,6 +262,7 @@ export const APRESENTACOES: Record<string, Apresentacao> = {
                     { nome: "Asignaturas", texto: "Inglés para Computación IV, Inteligencia Artificial y Experiencia de Extensión Universitaria II - Centro Universitário Tiradentes de Pernambuco" },
                     { nome: "Mi parte", texto: "estructura del proyecto, elección de las tecnologías, back-end, chatbot con IA y enlace entre el equipo y la organización" },
                 ],
+                links: [{ nome: "Ver código en GitHub", url: CODIGO }],
                 slides: [
                     {
                         titulo: "¿Quién fue el Padre Romeu da Fonte?",
